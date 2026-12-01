@@ -182,7 +182,11 @@ def extract_body_paragraphs(xml_text: str) -> List[Dict[str, str]]:
         return []
 
     parent = {child: node for node in root.iter() for child in node}
-    body_roots = [e for e in root.iter() if local_name(e.tag) == "body"]
+    # Some publishers (MDPI, NIH manuscripts) put every figure and table in a
+    # <floats-group> after <back> instead of inline in <body>; read it as body.
+    body_roots = [
+        e for e in root.iter() if local_name(e.tag) in {"body", "floats-group"}
+    ]
     containers = body_roots or [root]
 
     records: List[Dict[str, str]] = []

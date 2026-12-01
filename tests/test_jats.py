@@ -39,3 +39,24 @@ def test_supplementary_sec_type_is_dropped(sec_type: str) -> None:
 </body></article>"""
     titles = [r["section_title"] for r in extract_body_paragraphs(xml)]
     assert titles == ["Results"]
+
+
+def test_floats_group_figures_and_tables_are_read() -> None:
+    # MDPI's bucket JATS (e.g. PMC8307698) keeps every figure and table in a
+    # <floats-group> after <back>; Europe PMC serves the same paper inline.
+    xml = """<article><body>
+<sec><title>Results</title><p>Drug X reduced tumour volume (Figure 1, Table 1).</p></sec>
+</body><back><ack><p>We thank the lab.</p></ack></back>
+<floats-group>
+<fig id="f1"><label>Figure 1</label><caption><p>Tumour volume over 30 days.</p></caption></fig>
+<table-wrap id="t1"><label>Table 1</label><caption><p>Primers</p></caption>
+<table><tr><th>Gene</th><th>Primer</th></tr><tr><td>ACTB</td><td>ACGT</td></tr></table>
+</table-wrap>
+</floats-group></article>"""
+    texts = [r["text"] for r in extract_body_paragraphs(xml)]
+    assert texts == [
+        "Drug X reduced tumour volume (Figure 1, Table 1).",
+        "Tumour volume over 30 days.",
+        "Table 1. Primers. Gene | Primer ; ACTB | ACGT",
+        "Primers",
+    ]
