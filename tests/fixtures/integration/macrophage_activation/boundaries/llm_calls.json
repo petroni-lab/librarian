@@ -2,13 +2,13 @@
   {
     "key": "query_generation",
     "max_tokens": 8192,
-    "response": "{\"queries\": [\"interferon-gamma macrophage inflammatory gene expression\", \"(IFN-gamma OR interferon-γ OR IFNG) macrophage activation inflammation\", \"(TITLE_ABS:\\\"interferon-gamma\\\" OR TITLE_ABS:IFNG) AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)\", \"GENE_PROTEIN:\\\"STAT1\\\" AND (TITLE_ABS:macrophage OR TITLE_ABS:\\\"interferon-gamma\\\")\", \"KW:\\\"Interferon-gamma\\\" AND (KW:macrophages OR KW:monocytes)\"], \"ranking_terms\": [\"STAT1\", \"IRF1\", \"JAK-STAT\", \"CXCL9\", \"CXCL10\", \"interferon-stimulated gene\", \"ISG\", \"gasdermin\", \"antigen presentation\", \"MHC class II\"]}",
+    "response": "```json\n{\n  \"queries\": [\n    \"interferon-gamma macrophage inflammatory gene expression\",\n    \"(IFN-gamma OR \\\"interferon gamma\\\") AND (macrophage OR monocyte) signaling\",\n    \"GENE_PROTEIN:\\\"IFNG\\\" AND (TITLE_ABS:\\\"macrophage\\\" OR TITLE_ABS:\\\"monocyte\\\")\"\n  ],\n  \"ranking_terms\": [\n    \"JAK1\",\n    \"JAK2\",\n    \"STAT1\",\n    \"gamma-activated factor\",\n    \"GAS element\",\n    \"ISGF3\",\n    \"IRF1\",\n    \"phosphorylation\"\n  ]\n}\n```",
     "temperature": 0.3
   },
   {
     "key": "judge:paragraph_0,paragraph_1,paragraph_2,paragraph_3,paragraph_4,paragraph_5,paragraph_6",
     "max_tokens": 8192,
-    "response": "{\"relevant_ids\": [\"paragraph_2_C\", \"paragraph_0_C\", \"paragraph_0_A\", \"paragraph_0_B\", \"paragraph_1_B\", \"paragraph_3_F\"]}",
+    "response": "{\"relevant_ids\": [\"paragraph_0_D\", \"paragraph_0_C\", \"paragraph_2_B\", \"paragraph_0_B\", \"paragraph_0_E\", \"paragraph_2_A\"]}",
     "temperature": 0.0
   }
 ]

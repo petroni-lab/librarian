@@ -1,24 +1,24 @@
 [
   {
     "paragraphs": [
-      "42985020 | p450000 w0-92 | 92 words | body:As a “pioneer factor” for chromatin modification | IRF1 (Interferon Regulatory Factor 1) is recognized as a pioneer transcription f",
-      "42985020 | p730000 w0-134 | 134 words | body:Making IRF1 stronger to fight infection and tumors | IFN-gamma has potential as a method of enhancing IRF1 through a direct administr",
-      "42756851 | p510000 w0-149 | 149 words | discussion:Discussion | Proteomic analysis of the M0 to M1-like macrophage polarization revealed strongl"
+      "42985020 | p810000 w200-315 | 115 words | body:Utilizing multi-omics technologies to decipher the IRF1 regulatory network | view of how IRF1 integrates metabolic signals with epigenetic modifications to d",
+      "42756851 | p540000 w0-146 | 146 words | discussion:Discussion | Due to all the known effects of WARS1, its suppression as observed with fucoidan",
+      "42985020 | p730000 w0-134 | 134 words | body:Making IRF1 stronger to fight infection and tumors | IFN-gamma has potential as a method of enhancing IRF1 through a direct administr"
     ],
     "query": "interferon-gamma macrophage inflammatory gene expression"
   },
   {
     "paragraphs": [
-      "42838721 | p0 w0-191 | 191 words | abstract:Abstract | Macrophages function as professional antigen-presenting cells that integrate inf",
-      "42632271 | p0 w0-179 | 179 words | abstract:Abstract | Pro-inflammatory macrophage cell death is essential for resolving inflammation, "
+      "42612341 | p0 w0-157 | 157 words | abstract:Abstract | Therapeutic resistance remains a major obstacle in cancer treatment and limits t",
+      "43063776 | p0 w0-220 | 220 words | abstract:Abstract | Mesenchymal stem cells (MSCs) possess potent immunoregulatory properties and are"
     ],
-    "query": "(IFN-gamma OR interferon-γ OR IFNG) macrophage activation inflammation"
+    "query": "(IFN-gamma OR \"interferon gamma\") AND (macrophage OR monocyte) signaling"
   },
   {
     "paragraphs": [
-      "41042227 | p0 w0-242 | 242 words | abstract:Abstract | Release of interferon-gamma (IFNG), a pro-inflammatory type II interferon, by th",
-      "40285696 | p0 w0-102 | 102 words | abstract:Abstract | We examined whether interferon-γ (IFNG) restricts Mycobacterium tuberculosis gro"
+      "42749362 | p0 w0-244 | 244 words | abstract:Abstract | <h4>Background</h4>Hepatitis B virus (HBV) induces hepatic immunosuppressive mac",
+      "42880261 | p0 w0-150 | 150 words | abstract:Abstract | Monocyte-to-macrophage differentiation is a central process that shapes immune r"
     ],
-    "query": "(TITLE_ABS:\"interferon-gamma\" OR TITLE_ABS:IFNG) AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)"
+    "query": "GENE_PROTEIN:\"IFNG\" AND (TITLE_ABS:\"macrophage\" OR TITLE_ABS:\"monocyte\")"
   }
 ]

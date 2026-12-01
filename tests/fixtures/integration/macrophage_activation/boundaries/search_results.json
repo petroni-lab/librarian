@@ -1,54 +1,24 @@
 {
-  "(IFN-gamma OR interferon-γ OR IFNG) macrophage activation inflammation": [
+  "(IFN-gamma OR \"interferon gamma\") AND (macrophage OR monocyte) signaling": [
     {
-      "abstract": "Macrophages function as professional antigen-presenting cells that integrate inflammatory signals with metabolic reprogramming to shape immune responses. Itaconate, an immunometabolite derived from ACOD1/IRG1 activity in activated macrophages, has been implicated in the regulation of inflammatory responses, yet its role in interferon γ (IFN-γ)-driven antigen presentation programs remains incompletely understood. Here, we demonstrate that the itaconate derivative 4-octyl itaconate (4-OI) suppresses IFN-γ-induced antigen presentation programs in bone marrow-derived macrophages. 4-OI reduced surface major histocompatibility complex class II (MHC II) expression and downregulated key components of the antigen presentation machinery, including CIITA, H2-Ab1, and H2-Eb1. Transcriptomic analysis revealed broad suppression of IFN-γ-responsive immune pathways, particularly those associated with antigen processing and inflammatory signaling. Mechanistically, 4-OI attenuated IFN-γ-induced phosphorylation of JAK1, JAK2, and STAT1, and pharmacological inhibition of JAK signaling phenocopied its effects on MHC II expression, implicating involvement of the IFN-γ-JAK-STAT1-CIITA axis. In vivo, 4-OI similarly reduced IFN-γ-induced MHC II expression in splenic macrophages, accompanied by decreased PD-L1 expression as a parallel marker of macrophage activation. Together, these findings identify 4-OI as an immunometabolic regulator of IFN-γ-driven macrophage activation, associated with modulation of the JAK-STAT1-CIITA signaling axis and suppression of antigen presentation programs.",
+      "abstract": "Therapeutic resistance remains a major obstacle in cancer treatment and limits the durability of immunotherapy, chemotherapy, and targeted therapy. Tumor-associated macrophages (TAMs) contribute to resistance through spatially and functionally heterogeneous programs shaped by hypoxia, vascular niches, metabolic stress, tumor-derived signals, and therapy-induced inflammation. Chronic IFN-γ exposure can also promote adaptive resistance through checkpoint induction, altered antigen presentation, suppressive feedback signaling, metabolic rewiring, and epigenetic remodeling. This review examines how TAM heterogeneity and IFN-γ signaling intersect to support therapy evasion, with emphasis on macrophage niches, phagocytosis resistance, lactate-associated epigenetic regulation, and clinically relevant feedback loops. We also discuss why several TAM-directed strategies, including CSF1R inhibition, have shown stronger activity in preclinical models than in clinical trials. Finally, we evaluate emerging approaches such as macrophage reprogramming, CD47/SIRPα blockade, CAR-macrophage engineering, and biomarker-guided combination therapy. A clearer understanding of TAM states, spatial context, and IFN-γ dynamics may improve patient stratification and support more rational translational strategies to overcome therapeutic resistance.",
       "authorFullNames": [
-        "Zhiying Zhou",
-        "Yixiu Ni",
-        "Shanshan Huang",
-        "Yijia Lin",
-        "Mingkun Yang",
-        "Yingwei Wu",
-        "Guolong Cai",
-        "Zhouxin Yang"
+        "HongMei Li",
+        "Xiaoqiang Dai"
       ],
-      "authors": "Zhou Z, Ni Y, Huang S, Lin Y, Yang M, Wu Y, Cai G, Yang Z.",
+      "authors": "Li H, Dai X.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Affiliated Zhejiang Hospital, Zhejiang University School of Medicine, Hangzhou, Zhejiang, China.",
-          "name": "Zhiying Zhou"
+          "affiliation": "Xianyang Central Hospital, Xianyang 712000, China. Electronic address: 15353761375@163.com.",
+          "name": "HongMei Li"
         },
         {
-          "affiliation": "Affiliated Zhejiang Hospital, Zhejiang University School of Medicine, Hangzhou, Zhejiang, China.",
-          "name": "Yixiu Ni"
-        },
-        {
-          "affiliation": "Department of Critical Care Medicine, Ningbo Medical Center Lihuili Hospital, Ningbo, Zhejiang, China.",
-          "name": "Shanshan Huang"
-        },
-        {
-          "affiliation": "Affiliated Zhejiang Hospital, Zhejiang University School of Medicine, Hangzhou, Zhejiang, China.",
-          "name": "Yijia Lin"
-        },
-        {
-          "affiliation": "Department of Second Clinical Medical College, Zhejiang Chinese Medicine University, Hangzhou, Zhejiang, China.",
-          "name": "Mingkun Yang"
-        },
-        {
-          "affiliation": "Department of Second Clinical Medical College, Zhejiang Chinese Medicine University, Hangzhou, Zhejiang, China.",
-          "name": "Yingwei Wu"
-        },
-        {
-          "affiliation": "Affiliated Zhejiang Hospital, Zhejiang University School of Medicine, Hangzhou, Zhejiang, China.",
-          "name": "Guolong Cai"
-        },
-        {
-          "affiliation": "Affiliated Zhejiang Hospital, Zhejiang University School of Medicine, Hangzhou, Zhejiang, China.",
-          "name": "Zhouxin Yang"
+          "affiliation": "Xianyang Central Hospital, Xianyang 712000, China. Electronic address: daixiaoqiang2009@yeah.net.",
+          "name": "Xiaoqiang Dai"
         }
       ],
-      "doi": "10.1093/jimmun/vkag255",
-      "epmcId": "42838721",
+      "doi": "10.1016/j.prp.2026.156658",
+      "epmcId": "42612341",
       "epmcSource": "MED",
       "fullTextIds": [],
       "fullTextUrls": [
@@ -57,71 +27,76 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1093/jimmun/vkag255"
+          "url": "https://doi.org/10.1016/j.prp.2026.156658"
         }
       ],
       "hasFreeFullText": false,
       "hasPDF": false,
       "inEPMC": false,
       "isOpenAccess": false,
-      "journal": "Journal of immunology (Baltimore, Md. : 1950)",
+      "journal": "Pathology, research and practice",
       "pmcid": "",
-      "pmid": "42838721",
+      "pmid": "42612341",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "4-Octyl itaconate suppresses IFN-γ-induced MHC II expression in bone marrow-derived macrophages.",
-      "url": "https://europepmc.org/article/MED/42838721",
+      "title": "Reprogramming tumor-associated macrophages and interferon-gamma signaling to overcome therapeutic resistance in cancer.",
+      "url": "https://europepmc.org/article/MED/42612341",
       "year": "2026"
     },
     {
-      "abstract": "Pro-inflammatory macrophage cell death is essential for resolving inflammation, yet the subtype-specific mechanisms governing this cell death remained unclear. Herein, THP-1-derived macrophages were polarized into pro-inflammatory (M1) or anti-inflammatory (M2) subtypes and exposed to lipopolysaccharide. M1 cells exhibited higher DNA fragmentation, caspase-3 cleavage, and lactate dehydrogenase release. Pharmacologic inhibition or genetic knockdown of caspase-2 effectively attenuated LPS-triggered M1 macrophage cell death. Mechanistic analyses excluded contributions of the mitochondrial apoptotic pathway, as no Bid cleavage, mitochondrial membrane potential dissipation, or rescue effect of cyclosporin A were detected. IFN-γ pretreatment enhanced caspase-8 cleavage, while caspase-2 deficiency consistently blocked caspase-8 activation under diverse death stimuli: LPS, etoposide, tumor necrosis factor-related apoptosis-inducing ligand, and hydrogen peroxide. IFN-γ priming alone triggered caspase-2 cleavage without inducing cell death, and this pre-activated caspase-2 pool strongly amplified subsequent LPS-mediated caspase-8 activation. Collectively, our work identifies a non-canonical, mitochondria-independent caspase-2/caspase-8 axis that selectively drives LPS-induced cell death in IFN-γ-primed THP-1 macrophages. This pathway acts as a self-regulatory feedback loop to eliminate hyper-inflammatory macrophages and maintain immune homeostasis, providing a novel mechanistic framework for understanding subtype-specific macrophage cell death.",
+      "abstract": "Mesenchymal stem cells (MSCs) possess potent immunoregulatory properties and are emerging as a promising therapeutic approach for host-directed therapies. However, their microenvironment-dependent effects can constrain their efficacy in infectious diseases such as tuberculosis. Here, we investigated whether cytokine priming with interleukin-1β (IL-1β) or interferon-γ (IFN-γ) enhances MSCs-mediated modulation of macrophages antimicrobial responses against Mycobacterium tuberculosis (M. tb). M. tb-infected THP-1-derived macrophages were co-cultured with cytokine primed MSCs in a transwell system, followed by assessment of cytokine secretion, reactive oxygen species (ROS) production, intracellular bacterial load, apoptosis, pyroptosis and transcriptional changes. IL-1β-primed MSCs significantly reduced intracellular bacterial load relative to the unprimed MSCs, selectively increased TNF-α expression, ROS production, early and late apoptosis and upregulated NLRP3, caspase-1 and GSDMD-N as well as induced host-defense, antigen presentation, NOD-like receptor signaling and tuberculosis-associated and phagosome-related transcriptional programs. IFN-γ-primed MSCs also significantly reduced intracellular bacterial load relative to unprimed MSCs, increased IL-1β, IL-6, IL-18 and TNF-α but without a significant change in ROS production reduced NLRP3, caspase-1 and GSDMD-N and inducedantigen-presentation, lysosomal, NOD-like receptor, tuberculosis-associated and JAK-STAT-associated responses. RT-qPCR confirmed upregulation of selected differentially expressed genes, including NOXO1, TP53AIP1, GBP1, GBP4, CXCL9, and CXCL10 to confirm transcriptomic profiling. Collectively, IL-1β or IFN-γ priming potentiates MSC-driven enhancement of macrophage antimicrobial functions, supporting cytokine-priming as a promising strategy to optimize MSCs for host-directed therapies against tuberculosis.",
       "authorFullNames": [
-        "Yushuang Liu",
-        "Fei Ding",
-        "Xuemei Cao",
-        "Jie Chen",
-        "Yuling Yang",
-        "Jie Shen",
-        "Zhuan Li",
-        "Shujun Zhang"
+        "Waqas Farooq",
+        "Yiqun Zhou",
+        "Qianwei Yang",
+        "Qimiao Liu",
+        "Yating Zhang",
+        "Hong Wang",
+        "Changxin Wu",
+        "Mingyuan Hao",
+        "Li Dong"
       ],
-      "authors": "Liu Y, Ding F, Cao X, Chen J, Yang Y, Shen J, Li Z, Zhang S.",
+      "authors": "Farooq W, Zhou Y, Yang Q, Liu Q, Zhang Y, Wang H, Wu C, Hao M, Dong L.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China.",
-          "name": "Yushuang Liu"
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Waqas Farooq"
         },
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China.",
-          "name": "Fei Ding"
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Yiqun Zhou"
         },
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China.",
-          "name": "Xuemei Cao"
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Qianwei Yang"
         },
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China.",
-          "name": "Jie Chen"
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Qimiao Liu"
         },
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China.",
-          "name": "Yuling Yang"
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Yating Zhang"
         },
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China.",
-          "name": "Jie Shen"
+          "affiliation": "The Second People's Hospital in Hulunbuir, Zaerdong, 162650, China.",
+          "name": "Hong Wang"
         },
         {
-          "affiliation": "The Key Laboratory of Study and Discovery of Small Targeted Molecules of Hunan Province, Hunan Normal University School of Medicine, Changsha, Hunan, China.",
-          "name": "Zhuan Li"
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Changxin Wu"
         },
         {
-          "affiliation": "Key Laboratory of Infectious Diseases and Parasitic Diseases of Chongqing, Department of Infectious Diseases, the First Affiliated Hospital of Chongqing Medical University, Chongqing, China. Electronic address: sjzhang@hospital.cqmu.edu.cn.",
-          "name": "Shujun Zhang"
+          "affiliation": "The Second People's Hospital in Hulunbuir, Zaerdong, 162650, China.",
+          "name": "Mingyuan Hao"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China. Electronic address: dongli@sxu.edu.cn.",
+          "name": "Li Dong"
         }
       ],
-      "doi": "10.1016/j.humimm.2026.112055",
-      "epmcId": "42632271",
+      "doi": "10.1016/j.bbrc.2026.154873",
+      "epmcId": "43063776",
       "epmcSource": "MED",
       "fullTextIds": [],
       "fullTextUrls": [
@@ -130,154 +105,51 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1016/j.humimm.2026.112055"
+          "url": "https://doi.org/10.1016/j.bbrc.2026.154873"
         }
       ],
       "hasFreeFullText": false,
       "hasPDF": false,
       "inEPMC": false,
       "isOpenAccess": false,
-      "journal": "Human immunology",
+      "journal": "Biochemical and biophysical research communications",
       "pmcid": "",
-      "pmid": "42632271",
+      "pmid": "43063776",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "Caspase-2 is involved in IFN-γ primed THP-1 derived macrophages cell death through regulating caspase-8 activation.",
-      "url": "https://europepmc.org/article/MED/42632271",
+      "title": "Cytokine-primed mesenchymal stem cells enhance macrophage defense against Mycobacterium tuberculosis.",
+      "url": "https://europepmc.org/article/MED/43063776",
       "year": "2026"
     }
   ],
-  "(TITLE_ABS:\"interferon-gamma\" OR TITLE_ABS:IFNG) AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)": [
+  "GENE_PROTEIN:\"IFNG\" AND (TITLE_ABS:\"macrophage\" OR TITLE_ABS:\"monocyte\")": [
     {
-      "abstract": "Release of interferon-gamma (IFNG), a pro-inflammatory type II interferon, by the early conceptus is critical for pregnancy establishment in the pig. Yet, the cellular and molecular mechanisms underpinning conceptus-derived IFNG actions in maternal peripheral immune cells and at the embryo-maternal interface remain unclear. Here we show that pregnancy status up-regulates expression of IRF1, an IFNG target-gene, in peripheral blood mononuclear cells on day 15 of pregnancy in the pig. In a second study, loss-of-function IFNG (IFNG-/-) embryos were generated by using CRISPR/Cas9 gene editing and somatic cell nuclear transfer. Single-nuclei RNA sequencing of endometrium from gilts carrying wild-type (Control) or IFNG-/- conceptuses on day 15 of pregnancy revealed cell-type-specific signatures at the embryo-maternal interface in response to conceptus IFNG. Changes in the transcriptome of epithelial and IFNG receptor-expressing immune cells were evident between Control and IFNG-/- samples, along with a downregulation of IFNG target-genes involved in chemotaxis and immune cell differentiation in IFNG-/- recipient endometria. A notable reduction in monocytes and macrophages was observed in IFNG-/- samples, confirmed by immunohistochemistry for AIF1. Differential gene expression (DEG) analysis revealed 391 DEGs in monocytes, implicating IFNG in macrophage polarization, with evidence suggesting a shift toward an M2 phenotype. The study concludes that conceptus IFNG plays an important role in monocyte recruitment and macrophage polarization at the embryo-maternal interface for regulation of inflammation upon conceptus attachment. Insufficient numbers or skewed IFNG-activated macrophages within the endometrium may contribute to pregnancy failure in the IFNG-/- pig model.",
+      "abstract": "Monocyte-to-macrophage differentiation is a central process that shapes immune responses across diverse contexts, yet how inflammatory cues engage metabolism to instruct monocyte fate commitment remains unclear. Here, using a CRISPR-based metabolic screen combined with monocyte-specific perturbations in bacterial lung infection, we identified lactate dehydrogenase A (LDHA) as a key metabolic regulator of monocyte commitment to the nitric oxide synthase 2 (NOS2)<sup>+</sup> macrophage fate in vivo. LDHA-dependent cytosolic nicotinamide adenine dinucleotide (NAD<sup>+</sup>) regeneration enabled selective hypoxia-inducible factor 1-alpha (HIF1α) translation through its 5' untranslated region (UTR) and is associated with structural remodeling of this region. HIF1α then functioned as a downstream effector that promoted the NOS2<sup>+</sup> macrophage fate. Granulocyte-macrophage colony-stimulating factor (GM-CSF) further acted as an upstream metabolic priming signal that enhanced LDHA-dependent HIF1α regulation and supported this differentiation process. Together, these findings suggest that metabolic redox state regulates monocyte fate commitment through selective mRNA translation coupled to RNA structural remodeling.",
       "authorFullNames": [
-        "Mariana Sponchiado",
-        "Weihong Gu",
-        "Darling Melany de C Madrid",
-        "Rachel A Carroll",
-        "Kimberly M Davenport",
-        "Caroline G Lucas",
-        "Riley M Sullivan",
-        "Kevin D Wells",
-        "John P Driver",
-        "Wesley C Warren",
-        "Randall S Prather",
-        "Rodney D Geisert"
+        "Ning Yang",
+        "Huixia He",
+        "Xin Liu"
       ],
-      "authors": "Sponchiado M, Gu W, Madrid DMC, Carroll RA, Davenport KM, Lucas CG, Sullivan RM, Wells KD, Driver JP, Warren WC, Prather RS, Geisert RD.",
+      "authors": "Yang N, He H, Liu X.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Mariana Sponchiado"
+          "affiliation": "Department of Biochemistry, Case Western Reserve University, Cleveland, OH 44106, USA.",
+          "name": "Ning Yang"
         },
         {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Weihong Gu"
+          "affiliation": "Department of Biochemistry, Case Western Reserve University, Cleveland, OH 44106, USA.",
+          "name": "Huixia He"
         },
         {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Darling Melany de C Madrid"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Rachel A Carroll"
-        },
-        {
-          "affiliation": "Department of Animal Sciences, Washington State University, Pullman, WA, USA.",
-          "name": "Kimberly M Davenport"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Caroline G Lucas"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Riley M Sullivan"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Kevin D Wells"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "John P Driver"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Wesley C Warren"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Randall S Prather"
-        },
-        {
-          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
-          "name": "Rodney D Geisert"
+          "affiliation": "Department of Biochemistry, Case Western Reserve University, Cleveland, OH 44106, USA. Electronic address: xxl1436@case.edu.",
+          "name": "Xin Liu"
         }
       ],
-      "doi": "10.1093/biolre/ioaf221",
-      "epmcId": "41042227",
-      "epmcSource": "MED",
-      "fullTextIds": [],
-      "fullTextUrls": [
-        {
-          "availability": "Subscription required",
-          "availabilityCode": "S",
-          "documentStyle": "doi",
-          "site": "DOI",
-          "url": "https://doi.org/10.1093/biolre/ioaf221"
-        }
-      ],
-      "hasFreeFullText": false,
-      "hasPDF": false,
-      "inEPMC": false,
-      "isOpenAccess": false,
-      "journal": "Biology of reproduction",
-      "pmcid": "",
-      "pmid": "41042227",
-      "source": "Europe PMC",
-      "sourceCode": "MED",
-      "title": "Programming of the endometrial immune milieu by interferon gamma during early pregnancy in pigs†.",
-      "url": "https://europepmc.org/article/MED/41042227",
-      "year": "2025"
-    },
-    {
-      "abstract": "We examined whether interferon-γ (IFNG) restricts Mycobacterium tuberculosis growth in human macrophages across a range of conditions and methods. We observed an IFNG-dependent enhancement of bacterial replication in macrophage colony-stimulating factor-differentiated monocyte-derived macrophages (4.84 × 105 colony-forming units [CFU] IFNG stimulated vs 2.48 × 105 CFU untreated, P < .001) with 4 M. tuberculosis strains. M. tuberculosis replication was not restricted by IFNG treatment of alveolar macrophages. In agreement with previous studies, IFNG-stimulated murine bone marrow-derived macrophages effectively restricted M. tuberculosis replication. These data suggest that M. tuberculosis resists IFNG-stimulated immunity within human macrophages with implications for distinct host species immune responses.",
-      "authorFullNames": [
-        "Mark C Fernandez",
-        "Glenna J Peterson",
-        "Chris Le",
-        "Shawn J Skerrett",
-        "Thomas R Hawn"
-      ],
-      "authors": "Fernandez MC, Peterson GJ, Le C, Skerrett SJ, Hawn TR.",
-      "authorsWithAffiliations": [
-        {
-          "affiliation": "Department of Medicine, University of Washington School of Medicine, Seattle, Washington, USA.",
-          "name": "Mark C Fernandez"
-        },
-        {
-          "affiliation": "Department of Medicine, University of Washington School of Medicine, Seattle, Washington, USA.",
-          "name": "Glenna J Peterson"
-        },
-        {
-          "affiliation": "Department of Medicine, University of Washington School of Medicine, Seattle, Washington, USA.",
-          "name": "Chris Le"
-        },
-        {
-          "affiliation": "Department of Medicine, University of Washington School of Medicine, Seattle, Washington, USA.",
-          "name": "Shawn J Skerrett"
-        },
-        {
-          "affiliation": "Department of Medicine, University of Washington School of Medicine, Seattle, Washington, USA.",
-          "name": "Thomas R Hawn"
-        }
-      ],
-      "doi": "10.1093/infdis/jiaf220",
-      "epmcId": "40285696",
+      "doi": "10.1016/j.immuni.2026.09.022",
+      "epmcId": "42880261",
       "epmcSource": "MED",
       "fullTextIds": [
-        "PMC12455314"
+        "PMC13678578"
       ],
       "fullTextUrls": [
         {
@@ -285,42 +157,160 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1093/infdis/jiaf220"
+          "url": "https://doi.org/10.1016/j.immuni.2026.09.022"
         },
         {
           "availability": "Free",
           "availabilityCode": "F",
           "documentStyle": "html",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC12455314"
+          "url": "https://europepmc.org/articles/PMC13678578"
         },
         {
           "availability": "Free",
           "availabilityCode": "F",
           "documentStyle": "pdf",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC12455314?pdf=render"
+          "url": "https://europepmc.org/articles/PMC13678578?pdf=render"
         },
         {
           "availability": "Free",
           "availabilityCode": "F",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1093/infdis/jiaf220"
+          "url": "https://doi.org/10.1016/j.immuni.2026.09.022"
         }
       ],
       "hasFreeFullText": true,
       "hasPDF": true,
       "inEPMC": true,
       "isOpenAccess": false,
-      "journal": "The Journal of infectious diseases",
-      "pmcid": "PMC12455314",
-      "pmid": "40285696",
+      "journal": "Immunity",
+      "pmcid": "PMC13678578",
+      "pmid": "42880261",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "Interferon-γ Stimulation Fails to Restrict Mycobacterium tuberculosis Growth in Human Monocyte-Derived and Alveolar Macrophages.",
-      "url": "https://europepmc.org/article/MED/40285696",
-      "year": "2025"
+      "title": "Lactate dehydrogenase A-dependent redox control of selective mRNA translation directs monocyte fate commitment.",
+      "url": "https://europepmc.org/article/MED/42880261",
+      "year": "2026"
+    },
+    {
+      "abstract": "<h4>Background</h4>Hepatitis B virus (HBV) induces hepatic immunosuppressive macrophages to facilitate chronic infection but the mechanisms remain unclear. Metabolic and epigenetic reprogramming during monocyte differentiation into macrophages has also been observed in bacterial infection and Bacillus Calmette-Guerin (BCG) vaccination, shaping tolerant or trained macrophages.<h4>Objective</h4>To investigate whether HBV modulates monocyte-to-macrophage differentiation via metabolic-epigenetic reprogramming.<h4>Design</h4>Monocytes from chronic HBV-infected patients, healthy controls and cord blood were differentiated into macrophages (monocyte-derived macrophages and cord blood monocyte-derived macrophages). Cytokine expression and secretion, metabolic and epigenetic changes and immunomodulatory functions were characterised by qRT-PCR, ELISA, Western blotting, immunofluorescence, multiplexed immunohistochemistry, immunoprecipitation, metabolite measurements, ChIP-seq, ChIP-qPCR assay, plasmid transfection, reanalysed scRNA-seq and flow cytometry.<h4>Results</h4>MDMs from CHB patients showed higher IL-10 and lower TNF-α than healthy donors ex vivo. HBV employed its surface antigen (HBsAg) to strongly influence cord blood but not adult monocyte differentiation into such an immunosuppressive macrophage in vitro. This occurred via post-translational modification of histone H3 on residue K18 (H3K18). HBsAg-pyruvate kinase M2 (PKM2) dimer interaction promoted PKM2/LDHA-driven lactate production, enhancing H3K18 lactylation at the IL-10 promoter and increasing IL-10 secretion. Meanwhile, phosphorylation of STAT1 is shifted with increased serine 727-phosphate but decreased tyrosine 701-phosphate via the p38/AKT pathway. It triggers the CD38/NAD<sup>+</sup>/SIRT1 axis, reducing H3K18 acetylation at the TNF-α promoter and suppressing TNF-α synthesis. Moreover, HBV-educated immunosuppressive macrophages inhibited NK cell IFN-γ production and promoted HBV replication in hepatocytes.<h4>Conclusions</h4>HBV controls monocyte-to-macrophage fate via HBsAg-mediated metabolic-epigenetic-immune cascades to facilitate chronic persistent infection. These metabolic-epigenetic axes represent potential therapeutic targets.",
+      "authorFullNames": [
+        "Zhengmin Wang",
+        "Nan Liu",
+        "Yongqi Li",
+        "Tianyang Li",
+        "Licong Ma",
+        "Zhongfeng Wang",
+        "Xinyang Li",
+        "Yun Dai",
+        "Tong Zhang",
+        "Zhiheng Guo",
+        "Yao Zhi",
+        "Faxiang Ma",
+        "Juan Lv",
+        "Yanhang Gao",
+        "Junqi Niu",
+        "Yang Yang",
+        "Zhengkun Tu"
+      ],
+      "authors": "Wang Z, Liu N, Li Y, Li T, Ma L, Wang Z, Li X, Dai Y, Zhang T, Guo Z, Zhi Y, Ma F, Lv J, Gao Y, Niu J, Yang Y, Tu Z.",
+      "authorsWithAffiliations": [
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Zhengmin Wang"
+        },
+        {
+          "affiliation": "Department of Infectious Diseases and Center of Infectious Diseases and Pathogen Biology, Key Laboratory of Organ, Regeneration and Transplantation of the Ministry of Education, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Nan Liu"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yongqi Li"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Tianyang Li"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Licong Ma"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Zhongfeng Wang"
+        },
+        {
+          "affiliation": "Institute of Translational Medicine, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Xinyang Li"
+        },
+        {
+          "affiliation": "Laboratory of Cancer Precision Medicine, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yun Dai"
+        },
+        {
+          "affiliation": "Department of Abdominal Ultrasound, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Tong Zhang"
+        },
+        {
+          "affiliation": "Department of Obstetrics, Obstetrics and Gynecology Center, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Zhiheng Guo"
+        },
+        {
+          "affiliation": "Department of Hepatobiliary and Pancreatic Surgery, General Surgery Center, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yao Zhi"
+        },
+        {
+          "affiliation": "Dalian Center for Disease Control and Prevention, Dalian, Liaoning, China.",
+          "name": "Faxiang Ma"
+        },
+        {
+          "affiliation": "Department of Critical Care Medicine, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Juan Lv"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yanhang Gao"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Junqi Niu"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China yy86825@jlu.edu.cn tuzhengkun@hotmail.com.",
+          "name": "Yang Yang"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China yy86825@jlu.edu.cn tuzhengkun@hotmail.com.",
+          "name": "Zhengkun Tu"
+        }
+      ],
+      "doi": "10.1136/gutjnl-2025-337367",
+      "epmcId": "42749362",
+      "epmcSource": "MED",
+      "fullTextIds": [],
+      "fullTextUrls": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1136/gutjnl-2025-337367"
+        }
+      ],
+      "hasFreeFullText": false,
+      "hasPDF": false,
+      "inEPMC": false,
+      "isOpenAccess": false,
+      "journal": "Gut",
+      "pmcid": "",
+      "pmid": "42749362",
+      "source": "Europe PMC",
+      "sourceCode": "MED",
+      "title": "HBV induces immunosuppressive macrophages via metabolic and epigenetic reprogramming to facilitate the establishment of chronic persistent infection.",
+      "url": "https://europepmc.org/article/MED/42749362",
+      "year": "2026"
     }
   ],
   "interferon-gamma macrophage inflammatory gene expression": [

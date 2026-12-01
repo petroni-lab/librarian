@@ -1,41 +1,17 @@
 [
   {
-    "affiliation": "Section for Translational Surgical Oncology and Biobanking, Department of Surgery, University of Luebeck, Luebeck, Kiel, Germany.",
-    "authors": "Ostermann J, Gemoll T, Schnüttgen T, Tischhöfer MT, Plötze-Martin K, Fleckner J, Bruchhage KL, Alban S, Pries R.",
-    "doi": "10.3389/fimmu.2026.1868665",
-    "epmcId": "42756851",
-    "epmcSource": "MED",
-    "evidence_sections": [
-      "Discussion"
-    ],
-    "evidence_snippets": [
-      "Signaling by the IFN-γ receptor activates the STAT1 pathway to induce the expression of classical interferon-stimulated pro-inflammatory genes (49)."
-    ],
-    "fulltext_from_pdf": false,
-    "fulltext_note": "",
-    "fulltext_status": "extracted",
-    "has_fulltext": true,
-    "journal": "Frontiers in immunology",
-    "paper_id": "42756851",
-    "pmcid": "PMC13583666",
-    "pmid": "42756851",
-    "title": "Decreased expression of immune activator WARS1 and other pro-inflammatory mediators in type 1-like macrophages as an associated mode of action in response to fucoidan from marine brown algae.",
-    "url": "https://europepmc.org/article/MED/42756851",
-    "year": "2026"
-  },
-  {
     "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
     "authors": "Cao S, Feng S, Gao Y, Sun Z, Bai S, Su X.",
     "doi": "10.3389/fimmu.2026.1884705",
     "epmcId": "42985020",
     "epmcSource": "MED",
     "evidence_sections": [
-      "As a “pioneer factor” for chromatin modification",
-      "Making IRF1 stronger to fight infection and tumors"
+      "Making IRF1 stronger to fight infection and tumors",
+      "Utilizing multi-omics technologies to decipher the IRF1 regulatory network"
     ],
     "evidence_snippets": [
-      "IRF1 (Interferon Regulatory Factor 1) is recognized as a pioneer transcription factor, which plays a fundamental role in initiating the inflammatory gene program in macrophages in response to a stimulus. Because of its pioneering ability to bind to condensed or inactive chromatin domains, IRF1 induces a series of epigenetic changes that lead to the transcriptional activation of these genes. A recent study showed that TLR4 activation of IRF1 in human macrophages is necessary to promote opening of ISG (interferon-stimulated gene) loci, which is an important first step in the ISG response (89).",
-      "IFN-gamma induces IRF1 via the JAK-STAT signaling pathway in murine macrophages; in addition to being a potent inducer of IRF1, it also up-regulates the expression of Samhd1 through an IRF1 dependent mechanism by releasing a repressor complex from the promoter of Samhd1 (32)."
+      "IFN-gamma has potential as a method of enhancing IRF1 through a direct administration approach, but the caution one has with this approach is also in regards to the possibility of systemic inflammatory side effects due to the use of the IFN-gamma molecule. IFN-gamma induces IRF1 via the JAK-STAT signaling pathway in murine macrophages; in addition to being a potent inducer of IRF1, it also up-regulates the expression of Samhd1 through an IRF1 dependent mechanism by releasing a repressor complex from the promoter of Samhd1 (32).",
+      "By employing epigenomic analysis (e.g., ATAC-seq), we demonstrate that the function of IRF1 is fundamentally connected to chromatin accessibility. How accessible chromatin is in IFN-gamma primed human macrophages lets us know how JAK inhibitors (JAKi) will affect the gene expression of a cell. Gene expression regulated by IRF1-STAT1 at locations where chromatin is accessible are inhibited by JAKi, while gene expression regulated by AP-1 and other factors are unaffected by JAKi (127). Further, IRF1 contributes to the development of innate immune memory by creating new accessible DNA regions and aiding in the production of new enhancers with ISGF3."
     ],
     "fulltext_from_pdf": false,
     "fulltext_note": "",
@@ -47,30 +23,6 @@
     "pmid": "42985020",
     "title": "Interferon regulatory factor 1: a key transcriptional node orchestrating macrophage polarization: mechanisms and therapeutic potential.",
     "url": "https://europepmc.org/article/MED/42985020",
-    "year": "2026"
-  },
-  {
-    "affiliation": "Affiliated Zhejiang Hospital, Zhejiang University School of Medicine, Hangzhou, Zhejiang, China.",
-    "authors": "Zhou Z, Ni Y, Huang S, Lin Y, Yang M, Wu Y, Cai G, Yang Z.",
-    "doi": "10.1093/jimmun/vkag255",
-    "epmcId": "42838721",
-    "epmcSource": "MED",
-    "evidence_sections": [
-      "Abstract"
-    ],
-    "evidence_snippets": [
-      "Mechanistically, 4-OI attenuated IFN-γ-induced phosphorylation of JAK1, JAK2, and STAT1, and pharmacological inhibition of JAK signaling phenocopied its effects on MHC II expression, implicating involvement of the IFN-γ-JAK-STAT1-CIITA axis."
-    ],
-    "fulltext_from_pdf": false,
-    "fulltext_note": "Abstract only: full text not hosted by Europe PMC",
-    "fulltext_status": "not_in_epmc",
-    "has_fulltext": false,
-    "journal": "Journal of immunology (Baltimore, Md. : 1950)",
-    "paper_id": "42838721",
-    "pmcid": "",
-    "pmid": "42838721",
-    "title": "4-Octyl itaconate suppresses IFN-γ-induced MHC II expression in bone marrow-derived macrophages.",
-    "url": "https://europepmc.org/article/MED/42838721",
     "year": "2026"
   }
 ]
