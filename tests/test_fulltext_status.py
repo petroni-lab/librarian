@@ -3,10 +3,14 @@
 uv run --extra supplementary pytest tests
 """
 
+import json
+import re
+from unittest.mock import Mock
+
 import pytest
 
 from librarian import LibrarianAgent, load_runtime_config
-from librarian.literature_search import Fulltext
+from librarian.literature_search import EuropePmcSource, Fulltext
 
 _JATS = (
     "<article><body><sec><title>Results</title>"
@@ -62,3 +66,31 @@ def test_enrichment_off_is_its_own_status():
     record = agent._passage_from_paper(paper)
     assert record["fulltext_status"] == "enrichment_disabled"
     assert record["fulltext_from_pdf"] is False
+
+
+def test_detached_captions_are_citable_in_a_short_full_text() -> None:
+    xml = (
+        "<article><body><p>Brief introduction.</p></body><floats-group>"
+        "<fig><caption><p>Fin length doubled in two weeks.</p></caption></fig>"
+        "<fig><caption><p>Fin length was measured daily.</p></caption></fig>"
+        "</floats-group></article>"
+    )
+    source = Mock(spec=EuropePmcSource)
+    source.search.return_value = [{"pmid": "1", **_OA}]
+    source.fetch_fulltext_many.return_value = {"PMC1": Fulltext("PMC1", xml=xml)}
+
+    def complete(messages: list[dict[str, str]], **kwargs: object) -> str:
+        prompt = messages[-1]["content"]
+        if '"sentences"' not in prompt:
+            return json.dumps({"queries": ["fin length"]})
+        ids = re.findall(r'"id": "(paragraph_\d+_[A-Z]+)",\s*"text": "Fin length', prompt)
+        return json.dumps({"relevant_ids": ids})
+
+    llm = Mock()
+    llm.chat_completion.side_effect = complete
+    agent = LibrarianAgent(load_runtime_config(), llm_client=llm, literature_source=source)
+
+    [record] = agent.run("How quickly did fin length increase?").papers
+    assert "Fin length doubled in two weeks." in " ".join(record["evidence_snippets"])
+    assert record["has_fulltext"] is True
+    assert record["fulltext_status"] == "short_body"

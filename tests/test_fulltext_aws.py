@@ -5,6 +5,7 @@ uv run pytest tests
 
 from unittest import mock
 
+import pytest
 import requests
 
 from librarian.jats import extract_body_paragraphs
@@ -95,13 +96,25 @@ def test_the_bucket_jats_is_read_without_asking_europe_pmc():
     assert not _europe_pmc_asked(asked)
 
 
-def test_a_bodyless_jats_is_replaced_by_the_bucket_pdf():
+@pytest.mark.parametrize(
+    "xml",
+    [
+        _BODYLESS_XML,
+        "<article><body><p>Brief introduction.</p></body><floats-group>"
+        "<fig><caption><p>Figure caption one.</p></caption></fig>"
+        "<fig><caption><p>Figure caption two.</p></caption></fig>"
+        "<fig><caption><p>Figure caption three.</p></caption></fig>"
+        "</floats-group></article>",
+    ],
+    ids=["bodyless", "short-body-with-captions"],
+)
+def test_jats_without_enough_body_text_is_replaced_by_the_bucket_pdf(xml: str) -> None:
     lines = []
     for heading in ("Introduction", "Methods", "Results"):
         lines += [heading, f"{_PROSE}In {heading.lower()}.", ""]
     fulltext, asked = _fetch(
         {
-            "PMC1.1/PMC1.1.xml": _BODYLESS_XML.encode(),
+            "PMC1.1/PMC1.1.xml": xml.encode(),
             "PMC1.1/PMC1.1.pdf": _pdf(lines),
         }
     )

@@ -52,7 +52,7 @@ from librarian.config import LibrarianRuntimeConfig
 from librarian.fulltext_cache import default_literature_source
 from librarian.jats import (
     _MIN_BODY_PARAGRAPHS,
-    extract_body_paragraphs,
+    extract_fulltext_records,
     extract_supplementary_captions,
 )
 from librarian.literature_search import (
@@ -1377,10 +1377,10 @@ class LibrarianAgent:
                 self._log(f"full-text unavailable for {pmcid}: {error}")
             paper["fulltext_status"] = "no_body" if no_xml else "fetch_failed"
             return []
-        records = extract_body_paragraphs(fulltext.xml)
+        records, body_count = extract_fulltext_records(fulltext.xml)
         if not records:
             paper["fulltext_status"] = "no_body"
-        elif len(records) < _MIN_BODY_PARAGRAPHS:
+        elif body_count < _MIN_BODY_PARAGRAPHS:
             paper["fulltext_status"] = "short_body"
         else:
             paper["fulltext_status"] = "extracted"

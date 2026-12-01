@@ -463,8 +463,11 @@ sub-query count can't oversubscribe a small container).
 Each sub-query searches the live Europe PMC service (up to `papers_per_subquery`
 records), and every returned paper is decomposed into paragraph records: its abstract,
 plus — for open-access papers — its full-text body paragraphs (JATS by PMCID from the
-PMC Open Access bucket on AWS, or its PDF there converted to JATS when the JATS has no
-body, else Europe PMC's `fullTextXML`; `literature_search.py` + `jats.py`). Paragraphs longer than
+PMC Open Access bucket on AWS, or its PDF there converted to JATS when the JATS body
+is too short, else Europe PMC's `fullTextXML`; `literature_search.py` + `jats.py`). JATS
+figure caption paragraphs and table text are read inline and from detached
+`<floats-group>` elements. Detached records are eligible as evidence, while the
+body length determines whether the AWS source tries the PDF. Paragraphs longer than
 `max_paragraph_words` are split into overlapping word windows so a long paragraph
 can't out-rank a short one on length alone. Every record's BM25 document mixes in its
 section title/type and the paper's own metadata (title/authors/journal/year on the
@@ -477,6 +480,10 @@ top `paragraphs_per_subquery` are kept. Because complementary sub-queries often 
 the same or overlapping paragraphs, the per-sub-query pools are then merged: identical
 or overlapping selections from the same source paragraph are unioned into one record,
 so a paragraph relevant to several sub-queries costs the downstream judge budget once.
+
+For direct JATS callers, [`extract_body_paragraphs`](librarian/jats.py) includes
+detached records. Use the second value returned by
+`extract_fulltext_records(xml_text)` for the body record count.
 
 </details>
 
@@ -642,8 +649,8 @@ Worth knowing before you plug Librarian into a pipeline:
 - **Single retrieval round.** Librarian issues multiple complementary sub-queries to
   improve recall, but it does not loop. Multi-hop questions are left to the downstream
   agent. Letting Librarian decide whether to keep searching is future work.
-- **Text only.** Figures are ignored and tables are handled as text, so evidence living
-  in them is currently inaccessible. This is why our LAB-Bench evaluation excludes FigQA,
+- **Text only.** Librarian reads caption paragraphs and table text. It cannot interpret
+  figure images or visual table layout. Our LAB-Bench evaluation excludes FigQA,
   TableQA, and SuppQA.
 - **Supplementary material is experimental and off by default.** `--supplementary` (or
   `supplementary_stage` in `config.toml`) also reads, after the relevance judge, the

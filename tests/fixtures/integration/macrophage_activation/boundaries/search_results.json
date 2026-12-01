@@ -1,309 +1,293 @@
 {
-  "(IFN-gamma OR interferon-gamma) macrophage signaling JAK-STAT": [
+  "(IFN-gamma OR \"interferon gamma\") AND (macrophage OR monocyte) signaling": [
     {
-      "abstract": "",
+      "abstract": "Therapeutic resistance remains a major obstacle in cancer treatment and limits the durability of immunotherapy, chemotherapy, and targeted therapy. Tumor-associated macrophages (TAMs) contribute to resistance through spatially and functionally heterogeneous programs shaped by hypoxia, vascular niches, metabolic stress, tumor-derived signals, and therapy-induced inflammation. Chronic IFN-γ exposure can also promote adaptive resistance through checkpoint induction, altered antigen presentation, suppressive feedback signaling, metabolic rewiring, and epigenetic remodeling. This review examines how TAM heterogeneity and IFN-γ signaling intersect to support therapy evasion, with emphasis on macrophage niches, phagocytosis resistance, lactate-associated epigenetic regulation, and clinically relevant feedback loops. We also discuss why several TAM-directed strategies, including CSF1R inhibition, have shown stronger activity in preclinical models than in clinical trials. Finally, we evaluate emerging approaches such as macrophage reprogramming, CD47/SIRPα blockade, CAR-macrophage engineering, and biomarker-guided combination therapy. A clearer understanding of TAM states, spatial context, and IFN-γ dynamics may improve patient stratification and support more rational translational strategies to overcome therapeutic resistance.",
       "authorFullNames": [
-        "Qianqian Chen",
-        "Yuhan Li",
-        "Yiming Chen",
-        "Yuhua Su",
-        "Xiaodong Wang",
-        "Chunxiao Guan"
+        "HongMei Li",
+        "Xiaoqiang Dai"
       ],
-      "authors": "Chen Q, Li Y, Chen Y, Su Y, Wang X, Guan C.",
+      "authors": "Li H, Dai X.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University",
-          "name": "Qianqian Chen"
+          "affiliation": "Xianyang Central Hospital, Xianyang 712000, China. Electronic address: 15353761375@163.com.",
+          "name": "HongMei Li"
         },
         {
-          "affiliation": "Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University",
-          "name": "Yuhan Li"
-        },
-        {
-          "affiliation": "Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University",
-          "name": "Yiming Chen"
-        },
-        {
-          "affiliation": "Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University",
-          "name": "Yuhua Su"
-        },
-        {
-          "affiliation": "Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University",
-          "name": "Xiaodong Wang"
-        },
-        {
-          "affiliation": "Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University",
-          "name": "Chunxiao Guan"
+          "affiliation": "Xianyang Central Hospital, Xianyang 712000, China. Electronic address: daixiaoqiang2009@yeah.net.",
+          "name": "Xiaoqiang Dai"
         }
       ],
-      "doi": "",
-      "epmcId": "PMC13640525",
-      "epmcSource": "PMC",
-      "fullTextIds": [
-        "PMC13640525"
-      ],
-      "fullTextUrls": [
-        {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "html",
-          "site": "PubMedCentral",
-          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13640525/?tool=EBI"
-        },
-        {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "pdf",
-          "site": "PubMedCentral",
-          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13640525/pdf/?tool=EBI"
-        },
-        {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "html",
-          "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13640525"
-        },
-        {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "pdf",
-          "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13640525?pdf=render"
-        }
-      ],
-      "hasFreeFullText": true,
-      "hasPDF": true,
-      "inEPMC": true,
-      "isOpenAccess": true,
-      "journal": "Immunity, inflammation and disease",
-      "pmcid": "PMC13640525",
-      "pmid": "",
-      "source": "Europe PMC",
-      "sourceCode": "PMC",
-      "title": "IFN‐γ‐Associated Signaling Networks in Interstitial Lung Disease Associated With Sjögren's Disease",
-      "url": "https://europepmc.org/article/PMC/PMC13640525",
-      "year": "2026"
-    },
-    {
-      "abstract": "Preclinical drug development suffers from a persistent translational gap, as conventional animal models fail to reproduce the human immune response, contributing to high attrition rates of drug candidates in clinical trials. To address this, we previously established an in vitro high-density culture (HDC) model of acute monocytic leukemia (AML) cells that recapitulates an aseptic pro-inflammatory microenvironment using acute monocytic leukemia (AMoL) THP-1 cells. In the present study, using RNA-seq, quantitative RT-PCR, flow cytometry, Western blotting, and multiplex cytokine analysis, we characterized how this biomimetic microenvironment shapes Type I and II interferon signaling in THP-1 cells that acquire resistance to apoptosis under HDC conditions. The model revealed predominant activation of the Type II interferon pathway, marked by elevated interferon-gamma expression, STAT1 activation, and increased production of interferon-stimulated chemokines. Protein-protein interaction network analysis identified key interferon-induced hub genes and regulatory transcription factors driving this response. Notably, the interferon-stimulated gene profile generated by this in vitro platform, including the Interferon-Related DNA Damage Resistance Signature, closely resembled gene expression patterns observed in clinical samples from patients with refractory AMoL, supporting the relevance of the HDC biomimetic system as a research model of inflammatory adaptation in leukemia cells and associated resistance. These findings support further investigation of the HDC biomimetic system as a research model of inflammatory adaptation in leukemia cells and associated resistance.",
-      "authorFullNames": [
-        "Kirill Krasnov",
-        "Margarita Kobyakova",
-        "Elena Meshcheriakova",
-        "Yana Lomovskaya",
-        "Yuliya Baburina",
-        "Olga Krestinina",
-        "Anatoly Senotov",
-        "Irina Fadeeva",
-        "Raif Vasilov",
-        "Roman Fadeev"
-      ],
-      "authors": "Krasnov K, Kobyakova M, Meshcheriakova E, Lomovskaya Y, Baburina Y, Krestinina O, Senotov A, Fadeeva I, Vasilov R, Fadeev R.",
-      "authorsWithAffiliations": [
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Kirill Krasnov"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Margarita Kobyakova"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Elena Meshcheriakova"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Yana Lomovskaya"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Yuliya Baburina"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Olga Krestinina"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Anatoly Senotov"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Irina Fadeeva"
-        },
-        {
-          "affiliation": "National Research Center \"Kurchatov Institute\", 123182 Moscow, Russia.",
-          "name": "Raif Vasilov"
-        },
-        {
-          "affiliation": "Institute of Theoretical and Experimental Biophysics, Russian Academy of Sciences, 142290 Pushchino, Russia.",
-          "name": "Roman Fadeev"
-        }
-      ],
-      "doi": "10.3390/biology15201876",
-      "epmcId": "42939477",
+      "doi": "10.1016/j.prp.2026.156658",
+      "epmcId": "42612341",
       "epmcSource": "MED",
-      "fullTextIds": [
-        "PMC13701761"
-      ],
+      "fullTextIds": [],
       "fullTextUrls": [
         {
           "availability": "Subscription required",
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.3390/biology15201876"
-        },
-        {
-          "availability": "Open access",
-          "availabilityCode": "OA",
-          "documentStyle": "html",
-          "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13701761"
-        },
-        {
-          "availability": "Open access",
-          "availabilityCode": "OA",
-          "documentStyle": "pdf",
-          "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13701761?pdf=render"
+          "url": "https://doi.org/10.1016/j.prp.2026.156658"
         }
       ],
-      "hasFreeFullText": true,
-      "hasPDF": true,
-      "inEPMC": true,
-      "isOpenAccess": true,
-      "journal": "Biology",
-      "pmcid": "PMC13701761",
-      "pmid": "42939477",
+      "hasFreeFullText": false,
+      "hasPDF": false,
+      "inEPMC": false,
+      "isOpenAccess": false,
+      "journal": "Pathology, research and practice",
+      "pmcid": "",
+      "pmid": "42612341",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "A Biomimetic In Vitro Model of the Pro-Inflammatory Microenvironment Recapitulates Type I/II Interferon Signaling and Refractory Acute Monocytic Leukemia.",
-      "url": "https://europepmc.org/article/MED/42939477",
+      "title": "Reprogramming tumor-associated macrophages and interferon-gamma signaling to overcome therapeutic resistance in cancer.",
+      "url": "https://europepmc.org/article/MED/42612341",
+      "year": "2026"
+    },
+    {
+      "abstract": "Mesenchymal stem cells (MSCs) possess potent immunoregulatory properties and are emerging as a promising therapeutic approach for host-directed therapies. However, their microenvironment-dependent effects can constrain their efficacy in infectious diseases such as tuberculosis. Here, we investigated whether cytokine priming with interleukin-1β (IL-1β) or interferon-γ (IFN-γ) enhances MSCs-mediated modulation of macrophages antimicrobial responses against Mycobacterium tuberculosis (M. tb). M. tb-infected THP-1-derived macrophages were co-cultured with cytokine primed MSCs in a transwell system, followed by assessment of cytokine secretion, reactive oxygen species (ROS) production, intracellular bacterial load, apoptosis, pyroptosis and transcriptional changes. IL-1β-primed MSCs significantly reduced intracellular bacterial load relative to the unprimed MSCs, selectively increased TNF-α expression, ROS production, early and late apoptosis and upregulated NLRP3, caspase-1 and GSDMD-N as well as induced host-defense, antigen presentation, NOD-like receptor signaling and tuberculosis-associated and phagosome-related transcriptional programs. IFN-γ-primed MSCs also significantly reduced intracellular bacterial load relative to unprimed MSCs, increased IL-1β, IL-6, IL-18 and TNF-α but without a significant change in ROS production reduced NLRP3, caspase-1 and GSDMD-N and inducedantigen-presentation, lysosomal, NOD-like receptor, tuberculosis-associated and JAK-STAT-associated responses. RT-qPCR confirmed upregulation of selected differentially expressed genes, including NOXO1, TP53AIP1, GBP1, GBP4, CXCL9, and CXCL10 to confirm transcriptomic profiling. Collectively, IL-1β or IFN-γ priming potentiates MSC-driven enhancement of macrophage antimicrobial functions, supporting cytokine-priming as a promising strategy to optimize MSCs for host-directed therapies against tuberculosis.",
+      "authorFullNames": [
+        "Waqas Farooq",
+        "Yiqun Zhou",
+        "Qianwei Yang",
+        "Qimiao Liu",
+        "Yating Zhang",
+        "Hong Wang",
+        "Changxin Wu",
+        "Mingyuan Hao",
+        "Li Dong"
+      ],
+      "authors": "Farooq W, Zhou Y, Yang Q, Liu Q, Zhang Y, Wang H, Wu C, Hao M, Dong L.",
+      "authorsWithAffiliations": [
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Waqas Farooq"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Yiqun Zhou"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Qianwei Yang"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Qimiao Liu"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Yating Zhang"
+        },
+        {
+          "affiliation": "The Second People's Hospital in Hulunbuir, Zaerdong, 162650, China.",
+          "name": "Hong Wang"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
+          "name": "Changxin Wu"
+        },
+        {
+          "affiliation": "The Second People's Hospital in Hulunbuir, Zaerdong, 162650, China.",
+          "name": "Mingyuan Hao"
+        },
+        {
+          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China. Electronic address: dongli@sxu.edu.cn.",
+          "name": "Li Dong"
+        }
+      ],
+      "doi": "10.1016/j.bbrc.2026.154873",
+      "epmcId": "43063776",
+      "epmcSource": "MED",
+      "fullTextIds": [],
+      "fullTextUrls": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1016/j.bbrc.2026.154873"
+        }
+      ],
+      "hasFreeFullText": false,
+      "hasPDF": false,
+      "inEPMC": false,
+      "isOpenAccess": false,
+      "journal": "Biochemical and biophysical research communications",
+      "pmcid": "",
+      "pmid": "43063776",
+      "source": "Europe PMC",
+      "sourceCode": "MED",
+      "title": "Cytokine-primed mesenchymal stem cells enhance macrophage defense against Mycobacterium tuberculosis.",
+      "url": "https://europepmc.org/article/MED/43063776",
       "year": "2026"
     }
   ],
-  "GENE_PROTEIN:\"IFNG\" AND TITLE_ABS:macrophage": [
+  "GENE_PROTEIN:\"IFNG\" AND (TITLE_ABS:\"macrophage\" OR TITLE_ABS:\"monocyte\")": [
     {
-      "abstract": "Macrophage-based immunotherapy holds promise for solid tumors, yet critical limitations remain such as narrow insight into their in vivo localization and persistence of therapeutic macrophages for assessing their treatment efficacy. We report an immunostimulatory macrophage nanotagging strategy for image-guided optimization of macrophage-based solid tumor immunotherapy. Nanotags employ the branched gold nanostructure for efficient absorption in the near-infrared range for photoacoustic contrast. Subsequent conjugation with interferon gamma (IFNγ) confers macrophage polarization capability into an antitumor phenotype that is superior to free IFNγ without sacrificing the viability. Following systemic administration, nanotagged macrophages are non-invasively monitored using ultrasound-guided photoacoustic (US/PA) imaging enabling localization of the infused macrophages and their persistence in the solid tumor mass in real-time. Based on the observed limited persistence of systemically administered macrophages, lipopolysaccharide is introduced as a local supportive agent. The combination approach enhances macrophage retention and therapeutic efficacy. Rechallenged mice remain tumor-free, indicating adaptive immune memory. Together, this approach offers a platform for longitudinal monitoring of therapeutic macrophages and imaging-guided optimization of macrophage-based solid tumor immunotherapy.",
+      "abstract": "Monocyte-to-macrophage differentiation is a central process that shapes immune responses across diverse contexts, yet how inflammatory cues engage metabolism to instruct monocyte fate commitment remains unclear. Here, using a CRISPR-based metabolic screen combined with monocyte-specific perturbations in bacterial lung infection, we identified lactate dehydrogenase A (LDHA) as a key metabolic regulator of monocyte commitment to the nitric oxide synthase 2 (NOS2)<sup>+</sup> macrophage fate in vivo. LDHA-dependent cytosolic nicotinamide adenine dinucleotide (NAD<sup>+</sup>) regeneration enabled selective hypoxia-inducible factor 1-alpha (HIF1α) translation through its 5' untranslated region (UTR) and is associated with structural remodeling of this region. HIF1α then functioned as a downstream effector that promoted the NOS2<sup>+</sup> macrophage fate. Granulocyte-macrophage colony-stimulating factor (GM-CSF) further acted as an upstream metabolic priming signal that enhanced LDHA-dependent HIF1α regulation and supported this differentiation process. Together, these findings suggest that metabolic redox state regulates monocyte fate commitment through selective mRNA translation coupled to RNA structural remodeling.",
       "authorFullNames": [
-        "Seoyoon Song",
-        "Melissa Cadena",
-        "Myeongsoo Kim",
-        "Euisuk Chung",
-        "Jeungyoon Lee",
-        "Zlata Brushevich",
-        "Seonghun Shin",
-        "Paul S Pelkowski",
-        "Stanislav Y Emelianov"
+        "Ning Yang",
+        "Huixia He",
+        "Xin Liu"
       ],
-      "authors": "Song S, Cadena M, Kim M, Chung E, Lee J, Brushevich Z, Shin S, Pelkowski PS, Emelianov SY.",
+      "authors": "Yang N, He H, Liu X.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University School of Medicine, Atlanta, Georgia, USA.",
-          "name": "Seoyoon Song"
+          "affiliation": "Department of Biochemistry, Case Western Reserve University, Cleveland, OH 44106, USA.",
+          "name": "Ning Yang"
         },
         {
-          "affiliation": "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University School of Medicine, Atlanta, Georgia, USA.",
-          "name": "Melissa Cadena"
+          "affiliation": "Department of Biochemistry, Case Western Reserve University, Cleveland, OH 44106, USA.",
+          "name": "Huixia He"
         },
         {
-          "affiliation": "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University School of Medicine, Atlanta, Georgia, USA.",
-          "name": "Myeongsoo Kim"
-        },
-        {
-          "affiliation": "School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, Georgia, USA.",
-          "name": "Euisuk Chung"
-        },
-        {
-          "affiliation": "School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, Georgia, USA.",
-          "name": "Jeungyoon Lee"
-        },
-        {
-          "affiliation": "School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, Georgia, USA.",
-          "name": "Zlata Brushevich"
-        },
-        {
-          "affiliation": "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University School of Medicine, Atlanta, Georgia, USA.",
-          "name": "Seonghun Shin"
-        },
-        {
-          "affiliation": "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University School of Medicine, Atlanta, Georgia, USA.",
-          "name": "Paul S Pelkowski"
-        },
-        {
-          "affiliation": "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University School of Medicine, Atlanta, Georgia, USA.",
-          "name": "Stanislav Y Emelianov"
+          "affiliation": "Department of Biochemistry, Case Western Reserve University, Cleveland, OH 44106, USA. Electronic address: xxl1436@case.edu.",
+          "name": "Xin Liu"
         }
       ],
-      "doi": "10.1002/adma.74976",
-      "epmcId": "42733235",
+      "doi": "10.1016/j.immuni.2026.09.022",
+      "epmcId": "42880261",
       "epmcSource": "MED",
-      "fullTextIds": [],
+      "fullTextIds": [
+        "PMC13678578"
+      ],
       "fullTextUrls": [
         {
           "availability": "Subscription required",
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1002/adma.74976"
+          "url": "https://doi.org/10.1016/j.immuni.2026.09.022"
+        },
+        {
+          "availability": "Free",
+          "availabilityCode": "F",
+          "documentStyle": "html",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC13678578"
+        },
+        {
+          "availability": "Free",
+          "availabilityCode": "F",
+          "documentStyle": "pdf",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC13678578?pdf=render"
+        },
+        {
+          "availability": "Free",
+          "availabilityCode": "F",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1016/j.immuni.2026.09.022"
         }
       ],
-      "hasFreeFullText": false,
-      "hasPDF": false,
-      "inEPMC": false,
+      "hasFreeFullText": true,
+      "hasPDF": true,
+      "inEPMC": true,
       "isOpenAccess": false,
-      "journal": "Advanced materials (Deerfield Beach, Fla.)",
-      "pmcid": "",
-      "pmid": "42733235",
+      "journal": "Immunity",
+      "pmcid": "PMC13678578",
+      "pmid": "42880261",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "Photoacoustic Nanotagging for In Vivo Tracking and Optimization of Macrophage Immunotherapy in Solid Tumors.",
-      "url": "https://europepmc.org/article/MED/42733235",
+      "title": "Lactate dehydrogenase A-dependent redox control of selective mRNA translation directs monocyte fate commitment.",
+      "url": "https://europepmc.org/article/MED/42880261",
       "year": "2026"
     },
     {
-      "abstract": "<h4>Background</h4>Pulmonary macrophages are central orchestrators of inflammatory resolution and tissue repair in the lung. Whether vaping-associated macrophage dysregulation is spatially organized, sex-dimorphic, or detectable by bulk transcriptomic approaches remains poorly understood.<h4>Methods</h4>We performed a targeted re-analysis of a published spatial transcriptomics dataset of vaping-exposed murine lung, isolating macrophage-associated spots and applying unsupervised Leiden clustering to identify transcriptionally distinct macrophage microenvironments. Macrophage polarization was assessed using SMaRTspot, a novel adaptation of the validated SMaRT framework enabling polarization scoring at the spatial microenvironment level. Cell-type-specific differential gene expression analysis was performed against a purpose-built curated macrophage gene universe.<h4>Results</h4>In the vaped animals, the conserved homeostatic macrophage program of non-vaped lung was replaced with multiple transcriptionally distinct microenvironments. These microenvironments exhibited strong sexual dimorphism and were undetectable by bulk transcriptomic analysis. Vaped male microenvironments showed progressive homeostatic identity loss, inflammatory polarization signatures, senescence-associated biology, and fibrotic remodeling potential. Suppression of IFN-γ-responsive genes, including Ciita was a consistent feature of all vaped male-containing microenvironments regardless of polarization state. Vaped female macrophage microenvironments showed preserved homeostatic identity with alternative activation marked by a de novo lipid synthesis signature. A shared cross-sex microenvironment exhibited TLR4-associated inflammasome priming, senescence-associated secretory phenotype activation, and estrogen receptor upregulation in both sexes. Spatially distinct distributions between sexes suggested convergent responses to distinct local stimuli rather than a shared paracrine mechanism.<h4>Conclusions</h4>Vaping was associated with spatially organized, sex-dimorphic macrophage microenvironmental reprogramming invisible to bulk approaches. SMaRTspot extends validated macrophage polarization scoring to spatial transcriptomics and reveals opposing sex-specific polarization trajectories: male-associated suppression of IFN-γ responsiveness and antigen presentation capacity, and female-associated lipid-reprogrammed alternative activation with preserved homeostatic identity. These alterations may play a key role in vaping-associated pulmonary injury. As a re-analysis of a single-animal-per-condition dataset, these findings define testable hypotheses for confirmation in larger cohorts.",
+      "abstract": "<h4>Background</h4>Hepatitis B virus (HBV) induces hepatic immunosuppressive macrophages to facilitate chronic infection but the mechanisms remain unclear. Metabolic and epigenetic reprogramming during monocyte differentiation into macrophages has also been observed in bacterial infection and Bacillus Calmette-Guerin (BCG) vaccination, shaping tolerant or trained macrophages.<h4>Objective</h4>To investigate whether HBV modulates monocyte-to-macrophage differentiation via metabolic-epigenetic reprogramming.<h4>Design</h4>Monocytes from chronic HBV-infected patients, healthy controls and cord blood were differentiated into macrophages (monocyte-derived macrophages and cord blood monocyte-derived macrophages). Cytokine expression and secretion, metabolic and epigenetic changes and immunomodulatory functions were characterised by qRT-PCR, ELISA, Western blotting, immunofluorescence, multiplexed immunohistochemistry, immunoprecipitation, metabolite measurements, ChIP-seq, ChIP-qPCR assay, plasmid transfection, reanalysed scRNA-seq and flow cytometry.<h4>Results</h4>MDMs from CHB patients showed higher IL-10 and lower TNF-α than healthy donors ex vivo. HBV employed its surface antigen (HBsAg) to strongly influence cord blood but not adult monocyte differentiation into such an immunosuppressive macrophage in vitro. This occurred via post-translational modification of histone H3 on residue K18 (H3K18). HBsAg-pyruvate kinase M2 (PKM2) dimer interaction promoted PKM2/LDHA-driven lactate production, enhancing H3K18 lactylation at the IL-10 promoter and increasing IL-10 secretion. Meanwhile, phosphorylation of STAT1 is shifted with increased serine 727-phosphate but decreased tyrosine 701-phosphate via the p38/AKT pathway. It triggers the CD38/NAD<sup>+</sup>/SIRT1 axis, reducing H3K18 acetylation at the TNF-α promoter and suppressing TNF-α synthesis. Moreover, HBV-educated immunosuppressive macrophages inhibited NK cell IFN-γ production and promoted HBV replication in hepatocytes.<h4>Conclusions</h4>HBV controls monocyte-to-macrophage fate via HBsAg-mediated metabolic-epigenetic-immune cascades to facilitate chronic persistent infection. These metabolic-epigenetic axes represent potential therapeutic targets.",
       "authorFullNames": [
-        "Joy A Phillips",
-        "Ashley V Schwartz",
-        "Anh D Nguyen",
-        "Oscar Echeagaray",
-        "Mark A Sussman",
-        "Uduak Z George"
+        "Zhengmin Wang",
+        "Nan Liu",
+        "Yongqi Li",
+        "Tianyang Li",
+        "Licong Ma",
+        "Zhongfeng Wang",
+        "Xinyang Li",
+        "Yun Dai",
+        "Tong Zhang",
+        "Zhiheng Guo",
+        "Yao Zhi",
+        "Faxiang Ma",
+        "Juan Lv",
+        "Yanhang Gao",
+        "Junqi Niu",
+        "Yang Yang",
+        "Zhengkun Tu"
       ],
-      "authors": "Phillips JA, Schwartz AV, Nguyen AD, Echeagaray O, Sussman MA, George UZ.",
+      "authors": "Wang Z, Liu N, Li Y, Li T, Ma L, Wang Z, Li X, Dai Y, Zhang T, Guo Z, Zhi Y, Ma F, Lv J, Gao Y, Niu J, Yang Y, Tu Z.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "College of Sciences, San Diego State University, San Diego, CA, United States; Department of Biology, San Diego State University, San Diego, CA, United States. Electronic address: jphillips@sdsu.edu.",
-          "name": "Joy A Phillips"
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Zhengmin Wang"
         },
         {
-          "affiliation": "Department of Mathematics and Biostatistics, San Diego State University, San Diego, CA, United States.",
-          "name": "Ashley V Schwartz"
+          "affiliation": "Department of Infectious Diseases and Center of Infectious Diseases and Pathogen Biology, Key Laboratory of Organ, Regeneration and Transplantation of the Ministry of Education, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Nan Liu"
         },
         {
-          "affiliation": "Department of Mathematics and Biostatistics, San Diego State University, San Diego, CA, United States.",
-          "name": "Anh D Nguyen"
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yongqi Li"
         },
         {
-          "affiliation": "Department of Biology, San Diego State University, San Diego, CA, United States.",
-          "name": "Oscar Echeagaray"
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Tianyang Li"
         },
         {
-          "affiliation": "Department of Biology, San Diego State University, San Diego, CA, United States.",
-          "name": "Mark A Sussman"
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Licong Ma"
         },
         {
-          "affiliation": "Department of Mathematics and Biostatistics, San Diego State University, San Diego, CA, United States.",
-          "name": "Uduak Z George"
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Zhongfeng Wang"
+        },
+        {
+          "affiliation": "Institute of Translational Medicine, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Xinyang Li"
+        },
+        {
+          "affiliation": "Laboratory of Cancer Precision Medicine, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yun Dai"
+        },
+        {
+          "affiliation": "Department of Abdominal Ultrasound, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Tong Zhang"
+        },
+        {
+          "affiliation": "Department of Obstetrics, Obstetrics and Gynecology Center, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Zhiheng Guo"
+        },
+        {
+          "affiliation": "Department of Hepatobiliary and Pancreatic Surgery, General Surgery Center, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yao Zhi"
+        },
+        {
+          "affiliation": "Dalian Center for Disease Control and Prevention, Dalian, Liaoning, China.",
+          "name": "Faxiang Ma"
+        },
+        {
+          "affiliation": "Department of Critical Care Medicine, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Juan Lv"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Yanhang Gao"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China.",
+          "name": "Junqi Niu"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China yy86825@jlu.edu.cn tuzhengkun@hotmail.com.",
+          "name": "Yang Yang"
+        },
+        {
+          "affiliation": "Department of Hepatology, The First Hospital of Jilin University, Changchun, Jilin, China yy86825@jlu.edu.cn tuzhengkun@hotmail.com.",
+          "name": "Zhengkun Tu"
         }
       ],
-      "doi": "10.1016/j.molimm.2026.08.013",
-      "epmcId": "42697123",
+      "doi": "10.1136/gutjnl-2025-337367",
+      "epmcId": "42749362",
       "epmcSource": "MED",
       "fullTextIds": [],
       "fullTextUrls": [
@@ -312,104 +296,102 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1016/j.molimm.2026.08.013"
+          "url": "https://doi.org/10.1136/gutjnl-2025-337367"
         }
       ],
       "hasFreeFullText": false,
       "hasPDF": false,
       "inEPMC": false,
       "isOpenAccess": false,
-      "journal": "Molecular immunology",
+      "journal": "Gut",
       "pmcid": "",
-      "pmid": "42697123",
+      "pmid": "42749362",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "Vaping reorganizes the pulmonary macrophage landscape into multiple sex-dimorphic microenvironments.",
-      "url": "https://europepmc.org/article/MED/42697123",
+      "title": "HBV induces immunosuppressive macrophages via metabolic and epigenetic reprogramming to facilitate the establishment of chronic persistent infection.",
+      "url": "https://europepmc.org/article/MED/42749362",
       "year": "2026"
     }
   ],
   "interferon-gamma macrophage inflammatory gene expression": [
     {
-      "abstract": "",
+      "abstract": "Macrophageexhibit remarkable functional plasticity and adopt M1-like pro-inflammatory or M2-like anti-inflammatory/pro-resolving states in response to microenvironmental stimuli. Notably, this binary functional classification originates largely from <i>in-vitro</i> experimental systems; tissue-resident macrophages <i>in vivo</i> display a continuous spectrum of activation phenotypes rather than discrete subsets. Dysregulated macrophage polarization drives the pathogenesis of infectious diseases, malignancies, and metabolic-inflammatory disorders. Interferon regulatory factor 1 (IRF1) is a pivotal transcription factor governing macrophage fate, yet its multilayered regulatory circuits and context-dependent dual impacts on M1-like and M2-like transcriptional programs remain to be systematically summarized. This review synthesizes recent advances in IRF1-centered regulatory networks of macrophage polarization. We recapitulate IRF1 crosstalk with core signaling cascades including JAK/STAT, TLR/MyD88 and IFN-γ pathways, as well as its transcriptional control of target genes such as iNOS, IL-12, and CXCL10. Multi-layer regulatory mechanisms modulating IRF1 activity are outlined, including transcriptional, epigenetic, non-coding-RNA-mediated post-transcriptional, and post-translational modifications. We further dissect IRF1-linked immunometabolic reprogramming and epigenetic remodeling, and describe its versatile pathophysiological roles in infection, cancer and metabolic inflammatory diseases based on multi-omics and single-cell sequencing evidence. Collectively, this review illustrates IRF1 as a key transcriptional node that orchestrates macrophage polarization, and highlights prospective therapeutic targets and intervention strategies for IRF1-associated immune-mediated disorders.",
       "authorFullNames": [
-        "Taoli Suo",
-        "Jing Zhang",
-        "Yanli Chen",
-        "Hongyu Shi",
-        "Haiyan Lu"
+        "Shuqi Cao",
+        "Shuang Feng",
+        "Yue Gao",
+        "Zhiyuan Sun",
+        "Shiyao Bai",
+        "Xinming Su"
       ],
-      "authors": "Suo T, Zhang J, Chen Y, Shi H, Lu H.",
+      "authors": "Cao S, Feng S, Gao Y, Sun Z, Bai S, Su X.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Department of Hematology, Children’s Hospital of Shanxi, Women Health Center of Shanxi , , , ",
-          "name": "Taoli Suo"
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Shuqi Cao"
         },
         {
-          "affiliation": "Department of Hematology, Children’s Hospital of Shanxi, Women Health Center of Shanxi , , , ",
-          "name": "Jing Zhang"
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Shuang Feng"
         },
         {
-          "affiliation": "Department of Hematology, Children’s Hospital of Shanxi, Women Health Center of Shanxi , , , ",
-          "name": "Yanli Chen"
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Yue Gao"
         },
         {
-          "affiliation": "Department of Hematology, Children’s Hospital of Shanxi, Women Health Center of Shanxi , , , ",
-          "name": "Hongyu Shi"
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Zhiyuan Sun"
         },
         {
-          "affiliation": "Department of Hematology, Children’s Hospital of Shanxi, Women Health Center of Shanxi , , , ",
-          "name": "Haiyan Lu"
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Shiyao Bai"
+        },
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Xinming Su"
         }
       ],
-      "doi": "",
-      "epmcId": "PMC13668529",
-      "epmcSource": "PMC",
+      "doi": "10.3389/fimmu.2026.1884705",
+      "epmcId": "42985020",
+      "epmcSource": "MED",
       "fullTextIds": [
-        "PMC13668529"
+        "PMC13732450"
       ],
       "fullTextUrls": [
         {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "html",
-          "site": "PubMedCentral",
-          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13668529/?tool=EBI"
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.3389/fimmu.2026.1884705"
         },
         {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "pdf",
-          "site": "PubMedCentral",
-          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13668529/pdf/?tool=EBI"
-        },
-        {
-          "availability": "Free",
-          "availabilityCode": "F",
+          "availability": "Open access",
+          "availabilityCode": "OA",
           "documentStyle": "html",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13668529"
+          "url": "https://europepmc.org/articles/PMC13732450"
         },
         {
-          "availability": "Free",
-          "availabilityCode": "F",
+          "availability": "Open access",
+          "availabilityCode": "OA",
           "documentStyle": "pdf",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13668529?pdf=render"
+          "url": "https://europepmc.org/articles/PMC13732450?pdf=render"
         }
       ],
       "hasFreeFullText": true,
       "hasPDF": true,
       "inEPMC": true,
       "isOpenAccess": true,
-      "journal": "Frontiers in cellular and infection microbiology",
-      "pmcid": "PMC13668529",
-      "pmid": "",
+      "journal": "Frontiers in immunology",
+      "pmcid": "PMC13732450",
+      "pmid": "42985020",
       "source": "Europe PMC",
-      "sourceCode": "PMC",
-      "title": "Transcriptomic evidence of an IFN-gamma-associated inflammatory state in active visceral leishmaniasis: an exploratory comparison with pediatric HLH",
-      "url": "https://europepmc.org/article/PMC/PMC13668529",
-      "year": ""
+      "sourceCode": "MED",
+      "title": "Interferon regulatory factor 1: a key transcriptional node orchestrating macrophage polarization: mechanisms and therapeutic potential.",
+      "url": "https://europepmc.org/article/MED/42985020",
+      "year": "2026"
     },
     {
       "abstract": "<h4>Background/aim</h4>Macrophages are key regulators of innate and adaptive immune responses through antigen presentation and the production of inflammatory mediators and growth factors. Imbalances in the activation and inhibition of pro-inflammatory type 1-like macrophages (M1) and anti-inflammatory type 2-like macrophages (M2) are closely associated with various autoimmune and chronic inflammatory diseases, underscoring the need for targeted therapeutic approaches. Numerous studies have shown that sulfated polysaccharides from marine algae, especially fucoidans from brown algae, exhibit a wide range of anti-inflammatory activities. This study aims to investigate the anti-inflammatory mode of action of algae-derived fucoidans in monocyte-derived macrophages and to identify the key regulatory proteins and inflammatory mediators involved.<h4>Materials and methods</h4>We applied data-independent mass spectrometry to comprehensively evaluate protein profiles of monocyte-derived M1/M2-like macrophages under the influence of sulfated polysaccharides from different algae species, namely fucoidans from the brown algae <i>Saccharina latissima</i>, <i>Fucus evanescens</i>, and <i>Laminaria digitata</i>, as well as the sulfated xylogalactan from the red alga <i>Delesseria sanguinea</i>. Furthermore, a series of gradually depolymerized fractions of the fucoidan from <i>Saccharina latissima</i> was investigated to elucidate the impact of molecular weight (MW) on protein expression levels and cytokine secretion patterns using membrane-based cytokine arrays and ELISA measurements.<h4>Results</h4>Among the tested sulfated polysaccharides, especially the fucoidan from <i>Saccharina latissima</i> showed anti-inflammatory effects. They significantly reduced expression levels of pro-inflammatory tryptophanyl-tRNA synthetase (WARS1), the cytokines interferon gamma-induced protein 10 (IP-10, syn. CXCL10) and macrophage migration inhibitory factor (MIF), as well as urokinase-type plasminogen activator receptor (uPAR) in pro-inflammatory M1-like macrophages, whereby their effects turned out to be independent of the MW.<h4>Conclusion</h4>Our study provides novel insights into the anti-inflammatory mode of action of fucoidan from <i>Saccharina latissimima</i> on monocyte-derived macrophages. Further <i>in vitro</i> and <i>in vivo</i> studies are required to better understand the underlying molecular pathways, the associated mechanism and to evaluate potential medical applications.",

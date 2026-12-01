@@ -43,7 +43,7 @@ from urllib.parse import quote
 
 import requests
 
-from librarian.jats import _MIN_BODY_PARAGRAPHS, extract_body_paragraphs
+from librarian.jats import _MIN_BODY_PARAGRAPHS, extract_fulltext_records
 from librarian.pdf_jats import pdf_to_jats
 from librarian.supplementary import extract_supplementary_records
 
@@ -318,7 +318,8 @@ def _attempt_fulltext(pmcid: str) -> Fulltext:
 
 def _has_body(xml: str) -> bool:
     # True when the JATS yields a full body, not a scan's lone caption.
-    return len(extract_body_paragraphs(xml)) >= _MIN_BODY_PARAGRAPHS
+    _, body_count = extract_fulltext_records(xml)
+    return body_count >= _MIN_BODY_PARAGRAPHS
 
 
 def _aws_fulltext(pmcid: str) -> "Fulltext | None":
