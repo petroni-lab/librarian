@@ -225,8 +225,8 @@ def extract_fulltext_records(xml_text: str) -> Tuple[List[Dict[str, str]], int]:
                 continue
             if not text:
                 continue
-            # Captions and tables from detached floats can be cited even if the
-            # article needs a PDF fallback to recover its narrative.
+            # Count only records outside detached floats for the PDF fallback.
+            # When the source uses this JATS, all records are eligible as evidence.
             if element not in detached_elements:
                 body_texts.add(text)
             if text in records:

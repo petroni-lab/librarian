@@ -481,6 +481,10 @@ the same or overlapping paragraphs, the per-sub-query pools are then merged: ide
 or overlapping selections from the same source paragraph are unioned into one record,
 so a paragraph relevant to several sub-queries costs the downstream judge budget once.
 
+For direct JATS callers, [`extract_body_paragraphs`](librarian/jats.py) includes
+detached records. Use the second value returned by
+`extract_fulltext_records(xml_text)` for the body record count.
+
 </details>
 
 <details>

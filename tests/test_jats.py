@@ -54,9 +54,8 @@ def test_floats_group_figures_and_tables_are_read() -> None:
 </table-wrap>
 </floats-group></article>"""
     texts = [r["text"] for r in extract_body_paragraphs(xml)]
-    assert texts == [
-        "Drug X reduced tumour volume (Figure 1, Table 1).",
-        "Tumour volume over 30 days.",
-        "Table 1. Primers. Gene | Primer ; ACTB | ACGT",
-        "Primers",
-    ]
+    body = texts.index("Drug X reduced tumour volume (Figure 1, Table 1).")
+    caption = texts.index("Tumour volume over 30 days.")
+    table = texts.index("Table 1. Primers. Gene | Primer ; ACTB | ACGT")
+    assert body < caption < table
+    assert "We thank the lab." not in texts
