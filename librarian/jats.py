@@ -1,9 +1,9 @@
 """JATS full-text XML → body paragraph records.
 
 Europe PMC serves open-access full text as JATS (Journal Article Tag Suite) XML.
-``extract_body_paragraphs`` walks that tree and returns one record per body
-paragraph or table, in document order, skipping front/back matter, references,
-and boilerplate sections (funding, supplementary material, …).
+``extract_body_paragraphs`` walks that tree and returns prose and table records
+from the body and detached floats, in document order. It skips front/back
+matter, references, and boilerplate sections (funding, supplementary material, …).
 """
 
 from __future__ import annotations
@@ -173,24 +173,45 @@ def extract_body_paragraphs(xml_text: str) -> List[Dict[str, str]]:
     readably (label + caption + rows with ``|`` between cells, ``;`` between
     rows) instead of mashed into one blob; a table embedded inside a ``<p>`` is
     stripped out of that paragraph's prose and emitted as its own record.
+
+    :param xml_text: The JATS document.
+    :returns: The extracted body and detached float records in document order.
+    """
+    records, _ = extract_fulltext_records(xml_text)
+    return records
+
+
+def extract_fulltext_records(xml_text: str) -> Tuple[List[Dict[str, str]], int]:
+    """Extract evidence records and count the records outside detached floats.
+
+    :param xml_text: The JATS document.
+    :returns: The ordered evidence records and the number of unique body
+        records used to check whether the article body is complete enough.
     """
     if not xml_text:
-        return []
+        return [], 0
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError:
-        return []
+        return [], 0
 
     parent = {child: node for node in root.iter() for child in node}
-    # Some publishers (MDPI, NIH manuscripts) put every figure and table in a
-    # <floats-group> after <back> instead of inline in <body>; read it as body.
-    body_roots = [
-        e for e in root.iter() if local_name(e.tag) in {"body", "floats-group"}
-    ]
-    containers = body_roots or [root]
+    containers: List[ET.Element] = []
+    detached_elements: set[ET.Element] = set()
+    has_body = False
+    for element in root.iter():
+        local = local_name(element.tag)
+        if local == "body":
+            has_body = True
+            containers.append(element)
+        elif local == "floats-group":
+            containers.append(element)
+            detached_elements.update(element.iter())
+    if not has_body:
+        containers = [root]
 
-    records: List[Dict[str, str]] = []
-    seen: set = set()
+    records: Dict[str, Dict[str, str]] = {}
+    body_texts: set[str] = set()
     for container in containers:
         # Single document-order pass over prose paragraphs and tables, so a
         # cited table keeps its position relative to the surrounding text.
@@ -202,14 +223,21 @@ def extract_body_paragraphs(xml_text: str) -> List[Dict[str, str]]:
                 text = _render_table(element)
             else:
                 continue
-            if not text or text in seen:
+            if not text:
                 continue
-            seen.add(text)
+            # Captions and tables from detached floats can be cited even if the
+            # article needs a PDF fallback to recover its narrative.
+            if element not in detached_elements:
+                body_texts.add(text)
+            if text in records:
+                continue
             title, sec_type = _nearest_section(element, parent)
-            records.append(
-                {"text": text, "section_title": title, "section_type": sec_type}
-            )
-    return records
+            records[text] = {
+                "text": text,
+                "section_title": title,
+                "section_type": sec_type,
+            }
+    return list(records.values()), len(body_texts)
 
 
 _XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
