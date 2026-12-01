@@ -1,26 +1,24 @@
 [
   {
     "paragraphs": [
-      "42756851 | p540000 w0-146 | 146 words | discussion:Discussion | Due to all the known effects of WARS1, its suppression as observed with fucoidan",
-      "42756851 | p530000 w0-242 | 242 words | discussion:Discussion | This is thought to be an important result, since WARS1 is not only known to cata",
-      "PMC:PMC13668529 | p220000 w0-106 | 106 words | body:Differential expression and pathway-enrichment features in active visceral leishmaniasis | Over-representation analysis of the 268 strict ActiveCase-upregulated genes was "
+      "42985020 | p450000 w0-92 | 92 words | body:As a “pioneer factor” for chromatin modification | IRF1 (Interferon Regulatory Factor 1) is recognized as a pioneer transcription f",
+      "42985020 | p730000 w0-134 | 134 words | body:Making IRF1 stronger to fight infection and tumors | IFN-gamma has potential as a method of enhancing IRF1 through a direct administr",
+      "42756851 | p510000 w0-149 | 149 words | discussion:Discussion | Proteomic analysis of the M0 to M1-like macrophage polarization revealed strongl"
     ],
     "query": "interferon-gamma macrophage inflammatory gene expression"
   },
   {
     "paragraphs": [
-      "42939477 | p640000 w200-265 | 65 words | discussion:4. Discussion | of STAT pathway activation is observed in THP-1 HDC cells, presumably mediated b",
-      "42939477 | p410000 w0-218 | 218 words | body:3.1. Analysis of Interferon-Induced Signaling in Apoptosis-Resistant AMoL THP-1 Cells in In Vitro Model of a Pro-Inflammatory Microenvironment | Furthermore, an assessment of key proteins in the interferon-induced STAT signal",
-      "42939477 | p420000 w0-62 | 62 words | body:3.1. Analysis of Interferon-Induced Signaling in Apoptosis-Resistant AMoL THP-1 Cells in In Vitro Model of a Pro-Inflammatory Microenvironment | Thus, for apoptosis-resistant THP-1 cells in an in vitro model of a pro-inflamma"
+      "42838721 | p0 w0-191 | 191 words | abstract:Abstract | Macrophages function as professional antigen-presenting cells that integrate inf",
+      "42632271 | p0 w0-179 | 179 words | abstract:Abstract | Pro-inflammatory macrophage cell death is essential for resolving inflammation, "
     ],
-    "query": "(IFN-gamma OR interferon-gamma) macrophage signaling JAK-STAT"
+    "query": "(IFN-gamma OR interferon-γ OR IFNG) macrophage activation inflammation"
   },
   {
     "paragraphs": [
-      "42733235 | p0 w0-169 | 169 words | abstract:Abstract | Macrophage-based immunotherapy holds promise for solid tumors, yet critical limi",
-      "42697123 | p0 w0-250 | 250 words | abstract:Abstract | <h4>Background</h4>Pulmonary macrophages are central orchestrators of inflammato",
-      "42697123 | p0 w200-292 | 92 words | abstract:Abstract | Spatially distinct distributions between sexes suggested convergent responses to"
+      "41042227 | p0 w0-242 | 242 words | abstract:Abstract | Release of interferon-gamma (IFNG), a pro-inflammatory type II interferon, by th",
+      "40285696 | p0 w0-102 | 102 words | abstract:Abstract | We examined whether interferon-γ (IFNG) restricts Mycobacterium tuberculosis gro"
     ],
-    "query": "GENE_PROTEIN:\"IFNG\" AND TITLE_ABS:macrophage"
+    "query": "(TITLE_ABS:\"interferon-gamma\" OR TITLE_ABS:IFNG) AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)"
   }
 ]

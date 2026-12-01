@@ -1,5 +1,5 @@
 [
   "interferon-gamma macrophage inflammatory gene expression",
-  "(IFN-gamma OR interferon-gamma) macrophage signaling JAK-STAT",
-  "GENE_PROTEIN:\"IFNG\" AND TITLE_ABS:macrophage"
+  "(IFN-gamma OR interferon-γ OR IFNG) macrophage activation inflammation",
+  "(TITLE_ABS:\"interferon-gamma\" OR TITLE_ABS:IFNG) AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)"
 ]
