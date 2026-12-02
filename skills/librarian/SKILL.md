@@ -174,8 +174,9 @@ the user's existing authentication plan, not API calls from `.env`.
 
 The single command above runs the whole pipeline.
 
-Progress goes to stderr; stdout is `[Librarian] queries=N paragraphs=N relevant=N`
-followed by the report. Each paper's block carries a `Cite as:` line — the
+Progress goes to stderr; stdout is `[Librarian] queries=N paragraphs=N relevant=N`,
+an `UPDATE AVAILABLE` line when the installed copy is behind (see Updates), and
+then the report. Each paper's block carries a `Cite as:` line — the
 author-year markdown link Step 2 cites it with.
 
 Claude child sessions run with thinking off
@@ -194,6 +195,23 @@ Antigravity bakes the reasoning tier into the model slug, so it defaults to
 `-high` tier, at roughly two thirds of its judge recall. Set the variable to
 `gemini-3.7-flash-high` when a question is worth the fuller evidence sweep, or
 to an empty value to use the account default.
+
+## Updates
+
+Each run compares the installed files with the repository's `main` branch. When
+they differ, stdout carries `[Librarian] UPDATE AVAILABLE`. Finish the answer
+first, then add one short line telling the user an update is available and the
+command for their host. Do not run it yourself: updating changes the user's
+installation.
+
+- Claude Code: `claude plugin marketplace update librarian`, then
+  `claude plugin update librarian@librarian`, then restart. To stop seeing this,
+  turn on auto-update in `/plugin` → Marketplaces → librarian.
+- Codex: `codex plugin marketplace upgrade librarian`, then restart.
+- A git clone (Antigravity, opencode): `git pull` in the clone.
+
+No line means the copy is current or the check could not reach GitHub; say
+nothing about updates then.
 
 ## Step 1 — search
 

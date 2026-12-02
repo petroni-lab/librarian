@@ -199,6 +199,26 @@ uv managed-Python link once using the reported directory's working `python.exe`.
 If Python setup still fails, the agent can select a working interpreter through
 `UV_PYTHON` or reuse a provisioned environment through `LIBRARIAN_PYTHON`.
 
+### Keeping the skill up to date
+
+An installed plugin is a cached copy: a change pushed to `main` reaches you only
+when your agent refreshes that copy, and a plugin cannot switch that on for you.
+Each run compares the skill's files with `main` on GitHub, and the agent tells you
+when your copy is behind and which command updates it.
+
+- **Claude Code:** turn on auto-update once: run `/plugin`, open **Marketplaces**,
+  select `librarian`, and enable auto-update. To update by hand instead:
+  ```bash
+  claude plugin marketplace update librarian && claude plugin update librarian@librarian
+  ```
+- **Codex:** there is no auto-update setting; refresh with:
+  ```bash
+  codex plugin marketplace upgrade librarian
+  ```
+- **Antigravity / opencode (clone):** `git pull` in the clone.
+
+Restart the agent after updating.
+
 <details>
 <summary><b>Child model and effort controls</b></summary>
 
@@ -604,7 +624,7 @@ pyproject.toml                 project metadata + dependencies (managed by uv)
 main.py                        CLI entrypoint (synthesis by default, --retrieval-only, --research-loop)
 orchestrator.py                minimal FastAPI server (blocking + SSE endpoints)
 .agents/skills/librarian       symlink to skills/librarian (workspace discovery for Antigravity/opencode)
-.claude-plugin/                Claude plugin manifest + Claude marketplace
+.claude-plugin/                Claude plugin manifest + Claude marketplace (no `version`: installs track commits)
 .codex-plugin/                 Codex plugin manifest
 .agents/plugins/               Codex marketplace index
 skills/librarian/
