@@ -24,11 +24,10 @@ import argparse
 import sys
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from _direct_session import PROVIDERS, CliSessionError, _require_cli, run_direct_session
-from _update_check import check_for_update
+from _update_check import start_update_check
 
 import librarian
 from librarian import LibrarianAgent, load_runtime_config
@@ -98,7 +97,7 @@ def main() -> int:
         raise SystemExit(f"[Librarian] Model/CLI setup: {exc}") from None
 
     # Runs alongside the search so the GitHub request adds no wall-clock time.
-    update_check = ThreadPoolExecutor(max_workers=1).submit(check_for_update, ROOT)
+    wait_for_update_notice = start_update_check(ROOT)
     client = CliClient(args.provider)
     agent = LibrarianAgent(runtime_config=load_runtime_config(), llm_client=client)
     try:
@@ -123,7 +122,7 @@ def main() -> int:
     # paragraph_count is absent when the agent returns early on no paragraphs.
     queries, paragraphs = len(debug["search_queries"]), debug.get("paragraph_count", 0)
     print(f"[Librarian] queries={queries} paragraphs={paragraphs} relevant={len(evidence)}")
-    update_notice = update_check.result()
+    update_notice = wait_for_update_notice()
     if update_notice:
         print(update_notice)
     if not paragraphs:
