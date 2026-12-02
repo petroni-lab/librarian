@@ -211,7 +211,8 @@ when your copy is behind and which command updates it.
   ```bash
   claude plugin marketplace update librarian && claude plugin update librarian@librarian
   ```
-- **Codex:** there is no auto-update setting; refresh with:
+- **Codex:** Codex refreshes Git marketplaces in the background when it starts,
+  so restarting it is usually enough. To refresh right away:
   ```bash
   codex plugin marketplace upgrade librarian
   ```

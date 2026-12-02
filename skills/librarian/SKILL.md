@@ -207,7 +207,8 @@ installation.
 - Claude Code: `claude plugin marketplace update librarian`, then
   `claude plugin update librarian@librarian`, then restart. To stop seeing this,
   turn on auto-update in `/plugin` → Marketplaces → librarian.
-- Codex: `codex plugin marketplace upgrade librarian`, then restart.
+- Codex: restart Codex, which refreshes plugin marketplaces when it starts; or
+  run `codex plugin marketplace upgrade librarian`, then start a new session.
 - A git clone (Antigravity, opencode): `git pull` in the clone.
 
 No line means the copy is current or the check could not reach GitHub; say
