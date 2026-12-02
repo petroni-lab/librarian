@@ -27,7 +27,6 @@ import time
 from pathlib import Path
 
 from _direct_session import PROVIDERS, CliSessionError, _require_cli, run_direct_session
-from _update_check import start_update_check
 
 import librarian
 from librarian import LibrarianAgent, load_runtime_config
@@ -35,8 +34,6 @@ from librarian.citations import render_report
 from librarian.literature_search import LiteratureSearchError
 
 SUMMARIZER = Path(librarian.__file__).parent / "prompts" / "summarizer.md"
-# skills/librarian/scripts/search.py -> repository root.
-ROOT = Path(__file__).resolve().parents[3]
 
 
 # Whole-run wall clock, under the 600 s host timeout SKILL.md asks for. The
@@ -96,8 +93,6 @@ def main() -> int:
     except CliSessionError as exc:
         raise SystemExit(f"[Librarian] Model/CLI setup: {exc}") from None
 
-    # Runs alongside the search so the GitHub request adds no wall-clock time.
-    wait_for_update_notice = start_update_check(ROOT)
     client = CliClient(args.provider)
     agent = LibrarianAgent(runtime_config=load_runtime_config(), llm_client=client)
     try:
@@ -122,9 +117,6 @@ def main() -> int:
     # paragraph_count is absent when the agent returns early on no paragraphs.
     queries, paragraphs = len(debug["search_queries"]), debug.get("paragraph_count", 0)
     print(f"[Librarian] queries={queries} paragraphs={paragraphs} relevant={len(evidence)}")
-    update_notice = wait_for_update_notice()
-    if update_notice:
-        print(update_notice)
     if not paragraphs:
         return 0  # SKILL.md Step 1 says what to do on paragraphs=0.
     summary = (

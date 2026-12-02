@@ -203,8 +203,6 @@ If Python setup still fails, the agent can select a working interpreter through
 
 An installed plugin is a cached copy: a change pushed to `main` reaches you only
 when your agent refreshes that copy, and a plugin cannot switch that on for you.
-Each run compares the skill's files with `main` on GitHub, and the agent tells you
-when your copy is behind and which command updates it.
 
 - **Claude Code:** turn on auto-update once: run `/plugin`, open **Marketplaces**,
   select `librarian`, and enable auto-update. To update by hand instead:
