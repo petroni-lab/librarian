@@ -106,6 +106,13 @@ def test_a_cited_supplementary_span_is_appended_to_the_kept_papers_evidence():
     assert result.debug["supplementary_stage"]["records"] == 1
 
 
+def test_each_snippet_carries_its_section_type():
+    # A consumer tells a supplementary span from body prose by its type, without
+    # parsing the "Supplementary: <file>" label in evidence_sections.
+    source = _Source([_record("Table S2: fins regrew 95% by day 14 CITE.")])
+    [passage] = _run(source).papers
+    assert passage["evidence_section_types"] == ["", "supplementary"]
+
 def test_a_failed_supplementary_judge_keeps_stage_3s_evidence():
     source = _Source([_record("Table S2: fins regrew 95% by day 14 CITE.")])
     result = _run(source, llm=_LLM(fail_on_supplementary=True))

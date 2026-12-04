@@ -531,6 +531,10 @@ The result is a list of passage dicts:
 ```python
 {
   "evidence_snippets": ["...cited sentence span...", ...],
+  # Parallel to evidence_snippets, one entry per span:
+  "evidence_sections": ["Results", "Supplementary: Table S1.xlsx", ...],  # where it was cited from
+  "evidence_section_types": ["results", "supplementary", ...],  # JATS sec-type ("" if none),
+                                                               # "abstract" or "supplementary"
   "paper_id": "12345678",
   "title": "...", "authors": "...", "journal": "...", "year": "2023",
   "pmid": "12345678", "doi": "10.xxxx/...", "epmcId": "...", "epmcSource": "MED",
