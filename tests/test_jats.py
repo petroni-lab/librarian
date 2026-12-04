@@ -55,7 +55,75 @@ def test_floats_group_figures_and_tables_are_read() -> None:
 </floats-group></article>"""
     texts = [r["text"] for r in extract_body_paragraphs(xml)]
     body = texts.index("Drug X reduced tumour volume (Figure 1, Table 1).")
-    caption = texts.index("Tumour volume over 30 days.")
+    caption = texts.index("Figure 1. Tumour volume over 30 days.")
     table = texts.index("Table 1. Primers. Gene | Primer ; ACTB | ACGT")
     assert body < caption < table
     assert "We thank the lab." not in texts
+
+
+@pytest.mark.parametrize("label", ["Figure 1", "Figure 1."])
+@pytest.mark.parametrize("inline", [False, True])
+def test_figure_caption_is_one_labelled_record(inline: bool, label: str) -> None:
+    # A <fig>'s caption reached the evidence as a bare paragraph: its <label>
+    # and caption <title> were dropped, so a cited caption could not be traced
+    # to its figure (PMC3258128, whose labels end in a full stop). A <fig>
+    # inside a <p> also leaked its caption into that paragraph's prose.
+    fig = (
+        f'<fig id="f1"><label>{label}</label>'
+        "<caption><title>Tumour growth.</title><p>Volume over 30 days.</p></caption>"
+        '<graphic href="f1.jpg"/></fig>'
+    )
+    prose = f"<p>Drug X reduced tumour volume.{fig if inline else ''}</p>"
+    xml = f"""<article><body><sec sec-type="results"><title>Results</title>
+{prose}{"" if inline else fig}
+</sec></body></article>"""
+    assert extract_body_paragraphs(xml) == [
+        {
+            "text": "Drug X reduced tumour volume.",
+            "section_title": "Results",
+            "section_type": "results",
+        },
+        {
+            "text": "Figure 1. Tumour growth. Volume over 30 days.",
+            "section_title": "Results",
+            "section_type": "fig-caption",
+        },
+    ]
+
+
+@pytest.mark.parametrize(
+    "fig, expected",
+    [
+        # Elsevier repeats the label in <alt-text>; it is not caption prose.
+        (
+            '<fig id="f1"><label>Fig. 3</label>'
+            "<caption><p><bold>Schematic of X</bold>. Details here.</p></caption>"
+            '<alt-text id="a1">Fig. 3</alt-text><graphic xlink:href="gr3.jpg"/></fig>',
+            "Fig. 3. Schematic of X. Details here.",
+        ),
+        # Non-breaking space between word and number (both recorded fixtures).
+        (
+            '<fig id="f1"><label>Figure 1</label>'
+            "<caption><p>Caption text.</p></caption></fig>",
+            "Figure 1. Caption text.",
+        ),
+    ],
+)
+def test_figure_label_variants_seen_in_real_jats(fig: str, expected: str) -> None:
+    xml = (
+        '<article xmlns:xlink="http://www.w3.org/1999/xlink"><body>'
+        f"<sec><title>Results</title><p>Prose.</p>{fig}</sec></body></article>"
+    )
+    captions = [
+        r for r in extract_body_paragraphs(xml) if r["section_type"] == "fig-caption"
+    ]
+    assert [r["text"] for r in captions] == [expected]
+
+
+def test_figure_without_a_caption_yields_no_record() -> None:
+    # A bare graphic has nothing to cite; emitting a label-only record would
+    # put "Figure 1" into the evidence as if it were a passage.
+    xml = """<article><body><sec><title>Results</title><p>Prose.</p>
+<fig id="f1"><label>Figure 1</label><graphic href="f1.jpg"/></fig>
+</sec></body></article>"""
+    assert [r["text"] for r in extract_body_paragraphs(xml)] == ["Prose."]
