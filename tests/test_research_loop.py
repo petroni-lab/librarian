@@ -39,6 +39,7 @@ def _paper(pmid: str) -> dict:
         "pmid": pmid,
         "evidence_snippets": [f"evidence {pmid}"],
         "evidence_sections": ["Abstract"],
+        "evidence_section_types": ["abstract"],
     }
 
 
@@ -288,15 +289,22 @@ def test_failed_retrieval_is_shown_and_can_be_asked_again():
         _run(loop)
 
 
-def test_retriever_without_aligned_sections_stops_the_run():
-    paper = {"pmid": "1", "evidence_snippets": ["a"], "evidence_sections": []}
+@pytest.mark.parametrize("short", ["evidence_sections", "evidence_section_types"])
+def test_retriever_without_aligned_sections_stops_the_run(short: str):
+    paper = {
+        "pmid": "1",
+        "evidence_snippets": ["a"],
+        "evidence_sections": ["Abstract"],
+        "evidence_section_types": ["abstract"],
+        short: [],
+    }
     unaligned = SimpleNamespace(run=lambda query: RunResult(papers=[paper], debug={}))
     retrievers = {"seed": unaligned, "context": unaligned, "specific": unaligned}
     config = load_research_loop_config()
     planner = ScriptedPlanner([])
     loop = ResearchLoop(retrievers, planner, TEMPLATE, config)
     # A wiring bug: the seed raises at once, before any planner call is paid for.
-    with pytest.raises(ValueError, match="evidence_sections not aligned"):
+    with pytest.raises(ValueError, match=f"{short} not aligned"):
         _run(loop)
     assert planner.prompts == []
 
@@ -325,17 +333,25 @@ def test_only_retrieval_errors_fail_a_question():
 
 
 def test_merge_keeps_each_snippet_with_its_section():
-    first = {"pmid": "1", "evidence_snippets": ["a"], "evidence_sections": ["Abstract"]}
+    first = {
+        "pmid": "1",
+        "evidence_snippets": ["a"],
+        "evidence_sections": ["Abstract"],
+        "evidence_section_types": ["abstract"],
+    }
     second = {
         "pmid": "1",
         "evidence_snippets": ["a", "b"],
         "evidence_sections": ["Abstract", "Supplementary: S1.pdf"],
+        "evidence_section_types": ["abstract", "supplementary"],
     }
     (merged,) = merge_passages([[first], [second]])
     assert merged["evidence_snippets"] == ["a", "b"]
     assert merged["evidence_sections"] == ["Abstract", "Supplementary: S1.pdf"]
+    assert merged["evidence_section_types"] == ["abstract", "supplementary"]
     # The per-question record is untouched.
     assert first["evidence_sections"] == ["Abstract"]
+    assert first["evidence_section_types"] == ["abstract"]
 
 
 def test_prompt_contract_and_config():
