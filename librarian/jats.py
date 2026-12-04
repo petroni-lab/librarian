@@ -1,9 +1,10 @@
 """JATS full-text XML → body paragraph records.
 
 Europe PMC serves open-access full text as JATS (Journal Article Tag Suite) XML.
-``extract_body_paragraphs`` walks that tree and returns prose and table records
-from the body and detached floats, in document order. It skips front/back
-matter, references, and boilerplate sections (funding, supplementary material, …).
+``extract_body_paragraphs`` walks that tree and returns prose, table and
+figure-caption records from the body and detached floats, in document order. It
+skips front/back matter, references, and boilerplate sections (funding,
+supplementary material, …).
 """
 
 from __future__ import annotations
@@ -117,10 +118,11 @@ def _nearest_section(
 
 
 def _prose_text(element: ET.Element) -> str:
-    """itertext of a paragraph, but skipping any embedded table subtree.
+    """itertext of a paragraph, but skipping any embedded table or figure subtree.
 
-    Tables are rendered separately by ``_render_table``; pulling their cells in
-    here would mash them into the prose as an unsplittable blob.
+    Tables and figures are rendered separately by ``_render_table`` and
+    ``_render_figure``; pulling them in here would mash a table's cells or a
+    figure's caption into the prose.
     """
     parts: List[str] = []
 
@@ -128,8 +130,10 @@ def _prose_text(element: ET.Element) -> str:
         if node.text:
             parts.append(node.text)
         for child in node:
-            if local_name(child.tag) not in {"table", "table-wrap"}:
+            if local_name(child.tag) not in {"table", "table-wrap", "fig"}:
                 walk(child)
+            else:
+                parts.append(" ")
             if child.tail:
                 parts.append(child.tail)
 
@@ -163,8 +167,53 @@ def _render_table(table_wrap: ET.Element) -> str:
     return _norm(". ".join(pieces))
 
 
+def _caption_blocks(caption: ET.Element) -> List[str]:
+    # Split on block children (<title>, <p>) so they don't run together,
+    # while preserving direct text and inline tags (<italic>, <bold>, ...).
+    blocks: List[str] = []
+    inline: List[str] = [caption.text] if caption.text else []
+    for sub in caption:
+        if local_name(sub.tag) in {"title", "p"}:
+            if inline:
+                blocks.append(_norm("".join(inline)))
+                inline = []
+            blocks.append(_norm("".join(sub.itertext())))
+        else:
+            inline.append("".join(sub.itertext()))
+        if sub.tail:
+            inline.append(sub.tail)
+    if inline:
+        blocks.append(_norm("".join(inline)))
+    return [block for block in blocks if block]
+
+
+def _render_figure(fig: ET.Element) -> str:
+    # Label, then the caption's title and paragraphs, so a cited caption names
+    # its figure the way _render_table's header names a table.
+    label = ""
+    caption_blocks: List[str] = []
+    for child in fig:
+        name = local_name(child.tag)
+        if name == "label":
+            # "Figure 1." and "Figure 1:" labels exist; ": " below ends it.
+            label = _norm("".join(child.itertext())).rstrip(".: ")
+        elif name == "caption":
+            caption_blocks.extend(_caption_blocks(child))
+    # A figure with no caption text is a bare graphic: nothing to cite.
+    if not caption_blocks:
+        return ""
+    # Separate blocks cleanly when a <title> omits a trailing period.
+    caption_parts = [
+        block if block[-1] in ".!?:" else f"{block}." for block in caption_blocks[:-1]
+    ] + caption_blocks[-1:]
+    caption = " ".join(caption_parts)
+    # ": " keeps the label attached to the opening sentence in pySBD (a "."
+    # splits "Figure 1." into its own sentence, which the judge can omit).
+    return ": ".join(part for part in (label, caption) if part)
+
+
 def extract_body_paragraphs(xml_text: str) -> List[Dict[str, str]]:
-    """Body paragraph/table records: ``{text, section_title, section_type}``.
+    """Body paragraph/table/figure records: ``{text, section_title, section_type}``.
 
     Skips front/back matter, references, and boilerplate sections
     (acknowledgements, funding, supplementary, …) whether marked by sec-type or
@@ -173,6 +222,9 @@ def extract_body_paragraphs(xml_text: str) -> List[Dict[str, str]]:
     readably (label + caption + rows with ``|`` between cells, ``;`` between
     rows) instead of mashed into one blob; a table embedded inside a ``<p>`` is
     stripped out of that paragraph's prose and emitted as its own record.
+    A figure becomes one record, its label then its caption, with
+    ``section_type`` ``"fig-caption"``; like a table, a figure inside a ``<p>``
+    is stripped out of that paragraph's prose.
 
     :param xml_text: The JATS document.
     :returns: The extracted body and detached float records in document order.
@@ -209,20 +261,33 @@ def extract_fulltext_records(xml_text: str) -> Tuple[List[Dict[str, str]], int]:
             detached_elements.update(element.iter())
     if not has_body:
         containers = [root]
+    # A figure's caption paragraphs belong to its single fig-caption record.
+    inside_figures = {
+        node
+        for figure in root.iter()
+        if local_name(figure.tag) == "fig"
+        for node in figure.iter()
+        if node is not figure
+    }
 
     records: Dict[str, Dict[str, str]] = {}
     body_texts: set[str] = set()
     for container in containers:
-        # Single document-order pass over prose paragraphs and tables, so a
-        # cited table keeps its position relative to the surrounding text.
+        # Single document-order pass over prose paragraphs, tables and
+        # figures, so a cited float keeps its position relative to the text.
         for element in container.iter():
             local = local_name(element.tag)
-            if local == "p" and not _is_excluded(element, parent):
-                text = _prose_text(element)
-            elif local == "table-wrap" and not _is_excluded(element, parent):
-                text = _render_table(element)
+            if local == "p" and element not in inside_figures:
+                render = _prose_text
+            elif local == "table-wrap":
+                render = _render_table
+            elif local == "fig":
+                render = _render_figure
             else:
                 continue
+            if _is_excluded(element, parent):
+                continue
+            text = render(element)
             if not text:
                 continue
             # Count only records outside detached floats for the PDF fallback.
@@ -232,6 +297,9 @@ def extract_fulltext_records(xml_text: str) -> Tuple[List[Dict[str, str]], int]:
             if text in records:
                 continue
             title, sec_type = _nearest_section(element, parent)
+            # Marks a caption as a caption, whatever section the figure sits in.
+            if local == "fig":
+                sec_type = "fig-caption"
             records[text] = {
                 "text": text,
                 "section_title": title,
