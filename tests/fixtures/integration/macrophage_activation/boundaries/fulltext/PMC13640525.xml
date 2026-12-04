@@ -1,0 +1,1191 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article id="iid370547" xml:lang="en" article-type="review-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Immun Inflamm Dis</journal-id><journal-id journal-id-type="iso-abbrev">Immun Inflamm Dis</journal-id><journal-id journal-id-type="pmc-domain-id">2617</journal-id><journal-id journal-id-type="pmc-domain">iid</journal-id><journal-id journal-id-type="nlm-id">101635460</journal-id><journal-id journal-id-type="publisher-id">IID3</journal-id><journal-title-group><journal-title>Immunity, Inflammation and Disease</journal-title></journal-title-group><issn pub-type="epub">2050-4527</issn><publisher><publisher-name>Wiley</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC13640525</article-id><article-id pub-id-type="pmcid-ver">PMC13640525.1</article-id><article-id pub-id-type="pmcaid">13640525</article-id><article-id pub-id-type="pmcaiid">13640525</article-id><article-id pub-id-type="pmid">42836588</article-id><article-id pub-id-type="doi">10.1002/iid3.70547</article-id><article-id pub-id-type="publisher-id">IID370547</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Review Article</subject></subj-group><subj-group subj-group-type="heading"><subject>Review Article</subject></subj-group></article-categories><title-group><article-title>IFN‐γ‐Associated Signaling Networks in Interstitial Lung Disease Associated With Sjögren's Disease</article-title></title-group><contrib-group><contrib id="iid370547-cr-0001" contrib-type="author"><name name-style="western"><surname>Chen</surname><given-names initials="Q">Qianqian</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0009-0006-2859-675X</contrib-id><xref rid="iid370547-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="iid370547-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="iid370547-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="iid370547-cr-0002" contrib-type="author"><name name-style="western"><surname>Li</surname><given-names initials="Y">Yuhan</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0009-0004-3494-826X</contrib-id><xref rid="iid370547-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="iid370547-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="iid370547-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="iid370547-cr-0003" contrib-type="author"><name name-style="western"><surname>Chen</surname><given-names initials="Y">Yiming</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0009-0000-4203-9278</contrib-id><xref rid="iid370547-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="iid370547-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="iid370547-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="iid370547-cr-0004" contrib-type="author"><name name-style="western"><surname>Su</surname><given-names initials="Y">Yuhua</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0009-0009-9093-3069</contrib-id><xref rid="iid370547-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="iid370547-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="iid370547-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="iid370547-cr-0005" contrib-type="author" corresp="yes"><name name-style="western"><surname>Wang</surname><given-names initials="X">Xiaodong</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0003-4838-1466</contrib-id><xref rid="iid370547-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="iid370547-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="iid370547-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref><address><email>wxdongdoctor@126.com</email><email>fywxdongdoctor@sdsmu.edu.cn</email></address></contrib><contrib id="iid370547-cr-0006" contrib-type="author" corresp="yes"><name name-style="western"><surname>Guan</surname><given-names initials="C">Chunxiao</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0009-0007-7868-3672</contrib-id><xref rid="iid370547-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="iid370547-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="iid370547-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref><address><email>775013144@qq.com</email><email>chunxiaoguan@sdsmu.edu.cn</email></address></contrib></contrib-group><aff id="iid370547-aff-0001">
+<label>
+<sup>1</sup>
+</label>
+<named-content content-type="organisation-division">Department of Rheumatology and Immunology</named-content>
+<institution>Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University</institution>
+<city>Weifang</city>
+<country country="CN">China</country>
+</aff><aff id="iid370547-aff-0002">
+<label>
+<sup>2</sup>
+</label>
+<institution>Key Laboratory of Rheumatology and Immunology</institution>
+<city>Weifang</city>
+<country country="CN">China</country>
+</aff><aff id="iid370547-aff-0003">
+<label>
+<sup>3</sup>
+</label>
+<named-content content-type="organisation-division">Department of Clinical Research Center</named-content>
+<institution>Affiliated Hospital of Shandong Second Medical University</institution>
+<city>Weifang</city>
+<country country="CN">China</country>
+</aff><author-notes><corresp id="correspondenceTo">
+<label>*</label>
+<bold>Correspondence:</bold> Xiaodong Wang (<email>wxdongdoctor@126.com</email>; <email>fywxdongdoctor@sdsmu.edu.cn</email>)<break/>
+Chunxiao Guan (<email>775013144@qq.com</email>; <email>chunxiaoguan@sdsmu.edu.cn</email>)<break/>
+</corresp></author-notes><pub-date pub-type="epub"><day>06</day><month>10</month><year>2026</year></pub-date><pub-date pub-type="collection"><month>10</month><year>2026</year></pub-date><volume>14</volume><issue seq="20">10</issue><issue-id pub-id-type="pmc-issue-id">522869</issue-id><issue-id pub-id-type="doi">10.1002/iid3.v14.10</issue-id><elocation-id>e70547</elocation-id><history><date date-type="rev-recd"><day>05</day><month>9</month><year>2026</year></date><date date-type="received"><day>30</day><month>1</month><year>2026</year></date><date date-type="accepted"><day>25</day><month>9</month><year>2026</year></date></history><pub-history><event event-type="pmc-release"><date><day>06</day><month>10</month><year>2026</year></date></event><event event-type="pmc-live"><date><day>07</day><month>10</month><year>2026</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-11-19 19:01:23.660"><day>19</day><month>11</month><year>2026</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2026 The Author(s). <italic toggle="yes">Immunity, Inflammation and Disease</italic> published by John Wiley &amp; Sons Ltd.</copyright-statement><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="IID3-14-e70547.pdf"/><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:IID3-14-e70547.pdf"/><abstract><title>ABSTRACT</title><sec id="iid370547-sec-0010"><title>Background</title><p>Sjögren's disease (SD) is a chronic systemic autoimmune disorder that can affect multiple organ systems. Interstitial lung disease (ILD) is a clinically significant pulmonary manifestation of SD and is associated with impaired quality of life and increased mortality. Interferon‐γ (IFN‐γ), a major effector cytokine of Th1 immunity, has been implicated in immune dysregulation and chronic inflammation; however, its contribution to SD‐associated ILD (SD‐ILD) and its relationship with fibrotic remodeling remain incompletely understood.</p></sec><sec id="iid370547-sec-0020"><title>Materials and Methods</title><p>This pathway‐oriented narrative review synthesized evidence identified through a structured and iterative search of PubMed, Embase, and Web of Science, updated through August 2026. Priority was given to direct evidence from SD‐ILD. When disease‐specific evidence was limited, mechanistic findings from SD without characterized ILD, related connective tissue disease‐associated ILDs, fibrotic lung diseases, and experimental models were considered and interpreted as indirect or extrapolated evidence.</p></sec><sec id="iid370547-sec-0030"><title>Results</title><p>Available evidence supports a conceptual network in which IFN‐γ may function as a potential signaling node interacting with JAK/STAT, PI3K/AKT, NF‐κB, MAPK, WNT/β‐catenin, and IDO–kynurenine–AhR pathways. These pathways may contribute at different levels to immune‐cell activation, inflammatory amplification, immunometabolic regulation, epithelial injury, fibroblast activation, and fibrotic remodeling. Evidence is strongest for the biological relevance of IFN‐γ–JAK/STAT signaling, whereas support for PI3K/AKT, NF‐κB, and MAPK is more indirect, and the relevance of WNT/β‐catenin and particularly IDO–Kyn–AhR to SD‐ILD remains less well established.</p></sec><sec id="iid370547-sec-0040"><title>Discussion</title><p>The proposed IFN‐γ‐associated network should be regarded as a conceptual mechanistic framework rather than a fully validated signaling hierarchy in SD‐ILD. Distinguishing direct disease‐specific evidence from mechanistic extrapolation highlights important knowledge gaps and provides a rationale for future investigation of pathway‐informed biomarkers and stage‐specific therapeutic strategies. Prospective SD‐ILD studies integrating longitudinal clinical data with spatial and single‐cell approaches are needed to validate these relationships and clarify their translational relevance.</p></sec></abstract><funding-group><award-group id="funding-0001"><funding-source>
+<institution-wrap><institution>Natural Science Foundation of Shandong Province.</institution><institution-id institution-id-type="doi">10.13039/501100007129</institution-id></institution-wrap>
+</funding-source><award-id>ZR2017LH039</award-id></award-group><award-group id="funding-0002"><funding-source>
+<institution-wrap><institution>Weifang Science and Technology Development Plan.</institution></institution-wrap>
+</funding-source><award-id>2024YX045</award-id></award-group><award-group id="funding-0003"><funding-source>
+<institution-wrap><institution>Weifang Young Medical Talent Support Program.</institution></institution-wrap>
+</funding-source></award-group></funding-group><counts><fig-count count="2"/><table-count count="1"/><page-count count="12"/><word-count count="8680"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>October 2026</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:6.8.8 mode:remove_FC converted:06.10.2026</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec id="iid370547-sec-0050"><label>1</label><title>Introduction</title><p>Sjögren's disease (SD) is a chronic, systemic autoimmune disorder that principally targets the exocrine glands. Its hallmark clinical features—xerostomia and keratoconjunctivitis sicca—arise from progressive dysfunction of the salivary and lacrimal glands, respectively [<xref rid="iid370547-bib-0001" ref-type="bibr">1</xref>]. Beyond exocrine‐gland involvement, SD can affect the lungs, kidneys, liver, and nervous system, underscoring its systemic nature. Pulmonary manifestations, in particular, are recognized as major determinants of morbidity and mortality in these patients [<xref rid="iid370547-bib-0002" ref-type="bibr">2</xref>].</p><p>Interstitial lung disease (ILD) is the most common pulmonary manifestation of SD, with epidemiologic studies placing its prevalence at 3%–11% [<xref rid="iid370547-bib-0003" ref-type="bibr">3</xref>]. Once ILD develops, quality of life declines sharply; mortality rises to 16% at 5 years, and the 10‐year risk of death is quadrupled [<xref rid="iid370547-bib-0002" ref-type="bibr">2</xref>, <xref rid="iid370547-bib-0004" ref-type="bibr">4</xref>, <xref rid="iid370547-bib-0005" ref-type="bibr">5</xref>]. Although SD‐ILD carries major clinical consequences, its pathogenesis remains only partially defined. A prevailing view holds that dysregulated immune‐cell activation, sustained chronic inflammation, and the aberrant expression of multiple inflammatory cytokines converge to fuel pulmonary inflammation and tissue injury; consistent with this concept, studies have documented the aberrant infiltration of T and B lymphocytes into the lung parenchyma [<xref rid="iid370547-bib-0006" ref-type="bibr">6</xref>, <xref rid="iid370547-bib-0007" ref-type="bibr">7</xref>]. Sustained elevation of tumor necrosis factor‐α (TNF‐α), interleukins (ILs), and other pro‐inflammatory mediators may likewise play a pivotal role in the initiation and progression of SD‐ILD [<xref rid="iid370547-bib-0008" ref-type="bibr">8</xref>, <xref rid="iid370547-bib-0009" ref-type="bibr">9</xref>].</p><p>Among the plethora of inflammatory mediators, interferon‐γ (IFN‐γ)—the cardinal effector cytokine of Th1 cells—plays a major role in the immune dysregulation and tissue injury that characterize diverse autoimmune disorders [<xref rid="iid370547-bib-0010" ref-type="bibr">10</xref>]. IFN‐γ is a pleiotropic cytokine that not only underpins antiviral and antitumor immunity but also shapes the trajectory of autoimmune disease by modulating both innate and adaptive immune responses [<xref rid="iid370547-bib-0011" ref-type="bibr">11</xref>]. In patients with SD, elevated circulating IFN‐γ has been reported and associated with higher disease activity [<xref rid="iid370547-bib-0012" ref-type="bibr">12</xref>]. IFN‐γ engages the JAK‐STAT axis to transcriptionally up‐regulate a broad repertoire of pro‐inflammatory genes, thereby fueling immune‐cell activation and tissue infiltration. Concomitantly, it cross‐talks with NF‐κB, MAPK, and other signaling networks to amplify and perpetuate the inflammatory response [<xref rid="iid370547-bib-0010" ref-type="bibr">10</xref>, <xref rid="iid370547-bib-0011" ref-type="bibr">11</xref>, <xref rid="iid370547-bib-0012" ref-type="bibr">12</xref>, <xref rid="iid370547-bib-0013" ref-type="bibr">13</xref>]. Such immunologic and inflammatory derangements have been implicated in lung injury across broader pulmonary inflammatory settings [<xref rid="iid370547-bib-0014" ref-type="bibr">14</xref>].</p><p>Notably, the role of IFN‐γ in pulmonary fibrosis remains contentious. Early work suggested that the cytokine might exert anti‐fibrotic activity by curbing fibroblast proliferation and dampening collagen synthesis [<xref rid="iid370547-bib-0015" ref-type="bibr">15</xref>]. Emerging evidence suggests that, in certain chronic inflammatory settings, sustained IFN‐γ signaling may contribute indirectly to fibrotic progression by modifying inflammatory and tissue‐repair responses [<xref rid="iid370547-bib-0016" ref-type="bibr">16</xref>, <xref rid="iid370547-bib-0017" ref-type="bibr">17</xref>].</p><p>Nevertheless, mechanistic insight into how IFN‐γ governs immune dysregulation, inflammatory escalation, and fibro‐proliferative remodeling in SD‐ILD remains sparse, and a pathway‐level synthesis is still lacking. Mapping the signaling networks potentially associated with IFN‐γ should therefore refine our understanding of disease pathophysiology and highlight stage‐ and pathway‐specific therapeutic opportunities for future investigation Table <xref rid="iid370547-tbl-0001" ref-type="table">1</xref>.</p><table-wrap position="float" id="iid370547-tbl-0001" content-type="Table" orientation="portrait"><label>Table 1</label><caption><p>Proposed IFN‐γ‐associated signaling pathways potentially linking inflammation to fibrotic progression in SD‐ILD.</p></caption><table frame="hsides" rules="groups"><col style="border-right:solid 1px #000000; border-bottom:solid 1px #000000" align="left" span="1"/><col style="border-right:solid 1px #000000; border-bottom:solid 1px #000000" align="left" span="1"/><col style="border-right:solid 1px #000000; border-bottom:solid 1px #000000" align="left" span="1"/><col style="border-right:solid 1px #000000; border-bottom:solid 1px #000000" align="left" span="1"/><thead valign="bottom"><tr valign="bottom" style="border-bottom:solid 1px #000000"><th align="left" valign="bottom" rowspan="1" colspan="1">Pathway</th><th align="center" valign="bottom" rowspan="1" colspan="1">Core biological function</th><th align="center" valign="bottom" rowspan="1" colspan="1">Role in SD‐ILD progression</th><th align="center" valign="bottom" rowspan="1" colspan="1">Evidence source and level of relevance to SD‐ILD</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" rowspan="1" colspan="1">JAK/STAT (JAK1/2–STAT1)</td><td align="left" valign="top" rowspan="1" colspan="1">IFN‐γ downstream inflammatory signal transduction</td><td align="left" valign="top" rowspan="1" colspan="1">May contribute to immune activation, chemokine production, and pulmonary inflammation</td><td align="left" valign="top" rowspan="1" colspan="1">SD and CTD‐ILD evidence; relatively stronger mechanistic support</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">NF‐κB pathway</td><td align="left" valign="top" rowspan="1" colspan="1">Regulation of inflammatory gene expression and immune‐cell activation</td><td align="left" valign="top" rowspan="1" colspan="1">May contribute to inflammatory amplification and immune‐cell activation</td><td align="left" valign="top" rowspan="1" colspan="1">SD‐related immune evidence and chronic inflammatory disease models</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">PI3K/AKT pathway</td><td align="left" valign="top" rowspan="1" colspan="1">Immunometabolic regulation, cell survival, and signaling adaptation</td><td align="left" valign="top" rowspan="1" colspan="1">May contribute to immune‐cell activation, metabolic reprogramming, and B‐cell‐related immune responses</td><td align="left" valign="top" rowspan="1" colspan="1">Autoimmune disease and experimental mechanistic evidence</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">MAPK pathway (p38/JNK/ERK)</td><td align="left" valign="top" rowspan="1" colspan="1">Integration of inflammatory stress and cellular responses</td><td align="left" valign="top" rowspan="1" colspan="1">May contribute to inflammatory amplification, epithelial responses, and fibrotic remodeling</td><td align="left" valign="top" rowspan="1" colspan="1">Fibrotic lung disease and chronic inflammatory models</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">WNT/β‐catenin pathway</td><td align="left" valign="top" rowspan="1" colspan="1">Regulation of tissue remodeling and fibroblast responses</td><td align="left" valign="top" rowspan="1" colspan="1">May contribute to fibroblast activation and extracellular‐matrix remodeling</td><td align="left" valign="top" rowspan="1" colspan="1">SD glandular fibrosis and fibrotic lung disease evidence</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">IDO–Kyn–AhR axis</td><td align="left" valign="top" rowspan="1" colspan="1">Regulation of immune tolerance and tryptophan metabolism</td><td align="left" valign="top" rowspan="1" colspan="1">May influence immune regulation and immune–structural cell interactions relevant to fibrotic remodeling</td><td align="left" valign="top" rowspan="1" colspan="1">Predominantly indirect mechanistic evidence from immune and fibrotic disease models</td></tr></tbody></table><permissions><copyright-holder>John Wiley &amp; Sons, Ltd.</copyright-holder></permissions></table-wrap></sec><sec id="iid370547-sec-0060"><label>2</label><title>Literature Search Strategy</title><p>This article was designed as a pathway‐oriented narrative review rather than a systematic review. A structured and iterative literature search was conducted in PubMed, Embase, and Web of Science. The search primarily focused on studies published within the preceding 5 years, while earlier studies were also considered when they provided foundational mechanistic evidence or when more recent SD‐ILD‐specific evidence was limited. The search was updated through August 2026.</p><p>The literature search was performed in a stepwise manner. First, studies directly addressing interferon‐γ (IFN‐γ), related signaling pathways, or relevant molecular mediators in Sjögren's disease‐associated interstitial lung disease (SD‐ILD) were sought. Second, when direct evidence in SD‐ILD was unavailable or limited, studies investigating the same pathways or mediators in Sjögren's disease without specifically characterized ILD were considered. Third, to explore potentially relevant pulmonary mechanisms, evidence from other autoimmune disease‐associated interstitial lung diseases, connective tissue disease‐associated ILD, idiopathic pulmonary fibrosis, and related experimental models of chronic lung inflammation or fibrosis was examined.</p><p>The initial search combined terms related to IFN‐γ, Sjögren's disease, and interstitial lung disease, including “interferon‐gamma,” “IFN‐γ,” “Sjögren's disease,” “Sjögren syndrome,” “interstitial lung disease,” “ILD,” and “pulmonary fibrosis.” Additional pathway‐specific searches were subsequently performed using terms related to JAK/STAT, PI3K/AKT, NF‐κB, MAPK, WNT/β‐catenin, and IDO–kynurenine–AhR signaling, together with terms referring to Sjögren's disease, autoimmune disease, interstitial lung disease, pulmonary inflammation, and pulmonary fibrosis. Reference lists of relevant articles were also manually screened to identify additional publications.</p><p>Original research articles, reviews, and meta‐analyzes relevant to the proposed mechanistic framework were considered. Priority was given to studies providing direct evidence in SD‐ILD. Evidence derived from Sjögren's disease without ILD or from other autoimmune and fibrotic lung diseases was used only when SD‐ILD‐specific data were lacking and is interpreted as indirect or extrapolated evidence within the mechanistic framework presented here.</p><p>Because this was a narrative rather than a systematic review, study selection was conducted iteratively according to relevance to the mechanistic questions addressed in this review. Titles and abstracts were initially screened to identify potentially relevant studies, followed by full‐text assessment of articles considered informative for the proposed pathway framework. Particular emphasis was placed on mechanistic relevance, evidence directly related to SD‐ILD, and studies that could clarify the biological relationships among the signaling pathways discussed. Because the search and selection process was iterative and was not designed as a systematic review, no PRISMA‐based study‐selection flow or formal quantitative record of retrieved, excluded, and included studies was generated. The purpose of the search was to construct and critically evaluate a mechanistic framework rather than to provide an exhaustive systematic evidence synthesis.</p></sec><sec id="iid370547-sec-0070"><label>3</label><title>Clinical and Pathological Landscape of SD‐ILD</title><p>In SD‐ILD, the pulmonary histopathological spectrum encompasses several patterns. Nonspecific interstitial pneumonia (NSIP) is the most prevalent pattern, characterized by uniform alveolar septal inflammation and variable fibrosis. Usual interstitial pneumonia (UIP) pattern, marked by heterogeneous fibrosis with honeycombing and fibroblast foci, is less common but portends a worse prognosis. Lymphocytic interstitial pneumonia (LIP) and organizing pneumonia (OP) are also observed, particularly in patients with prominent lymphoproliferative features. The distribution of these patterns may have implications for disease behavior and prognosis [<xref rid="iid370547-bib-0018" ref-type="bibr">18</xref>]. More recently, a large cohort study of 558 patients with SD‐ILD showed that a radiological UIP pattern was associated with impaired pulmonary function and increased mortality compared with non‐UIP patterns [<xref rid="iid370547-bib-0019" ref-type="bibr">19</xref>]. High‐resolution computed tomography (HRCT) typically reveals ground‐glass opacities, reticulation, and traction bronchiectasis in NSIP‐predominant disease, whereas basal and peripheral honeycombing suggests UIP morphology. Pulmonary function tests consistently demonstrate restrictive ventilatory defect with disproportionate reduction in diffusing capacity for carbon monoxide (DLCO), reflecting alveolar‐capillary membrane dysfunction. Progressive annual decline in forced vital capacity (FVC) and DLCO identifies patients at heightened risk for respiratory failure [<xref rid="iid370547-bib-0020" ref-type="bibr">20</xref>]. Beyond systemic immune dysregulation, SD‐ILD may involve alveolar epithelial type II (AECII) cell injury and aberrant activation of lung‐resident fibroblasts [<xref rid="iid370547-bib-0021" ref-type="bibr">21</xref>, <xref rid="iid370547-bib-0022" ref-type="bibr">22</xref>]. AECII injury impairs surfactant production and epithelial repair, while activated myofibroblasts drive extracellular matrix deposition and tissue stiffening [<xref rid="iid370547-bib-0021" ref-type="bibr">21</xref>]. Lung‐resident macrophages may further contribute to the maintenance of local inflammatory responses [<xref rid="iid370547-bib-0023" ref-type="bibr">23</xref>]. These lung‐specific elements may provide the structural context within which IFN‐γ‐associated signaling networks contribute to disease progression.</p><p>Serum biomarkers such as Krebs von den Lungen‐6 (KL‐6) and surfactant protein D (SP‐D) have been associated with the presence and severity of interstitial lung involvement in connective tissue disease‐associated ILD [<xref rid="iid370547-bib-0024" ref-type="bibr">24</xref>]. More recently, a prospective multicenter cohort study of 395 patients with SD‐ILD identified higher serum CA125 levels as independently associated with adverse outcomes, including death or lung transplantation [<xref rid="iid370547-bib-0025" ref-type="bibr">25</xref>]. IFN‐γ‐responsive chemokines, including CXCL9 and CXCL10, show altered expression patterns in the serum and salivary gland tissues of patients with SD, supporting their involvement in systemic and tissue‐level immune activation [<xref rid="iid370547-bib-0026" ref-type="bibr">26</xref>].</p></sec><sec id="iid370547-sec-0080"><label>4</label><title>IFN‐γ: Fundamental Features and Pleiotropic Functions</title><p>IFN‐γ is classified as a type II interferon and is structurally and functionally distinct from both type I and type III interferons [<xref rid="iid370547-bib-0027" ref-type="bibr">27</xref>]. The cytokine circulates as a homodimer and signals through the high‐affinity IFN‐γ receptor (IFNGR), a tetrameric complex composed of two IFNGR1 (α) and two IFNGR2 (β) chains that is widely displayed on both immune and non‐immune cells [<xref rid="iid370547-bib-0028" ref-type="bibr">28</xref>]. IFN‐γ is produced chiefly by activated CD4<sup>+</sup> Th1 cells, CD8<sup>+</sup> T cells, and NK cells [<xref rid="iid370547-bib-0029" ref-type="bibr">29</xref>, <xref rid="iid370547-bib-0030" ref-type="bibr">30</xref>, <xref rid="iid370547-bib-0031" ref-type="bibr">31</xref>]. Additional cellular sources have also been reported to contribute to IFN‐γ production. These include KLRB1 + CD4 + T cells, mucosal‐associated invariant T (MAIT) cells, B cells, innate lymphoid cells (ILCs), and antigen‐presenting cells (APCs) [<xref rid="iid370547-bib-0032" ref-type="bibr">32</xref>, <xref rid="iid370547-bib-0033" ref-type="bibr">33</xref>]. Upon engagement of its heterotetrameric receptor complex, IFN‐γ launches a transcriptional program that touches virtually every arm of immunity. Its portfolio spans immunomodulation, antiviral defense, tumor surveillance, and the orchestration of inflammatory responses [<xref rid="iid370547-bib-0034" ref-type="bibr">34</xref>, <xref rid="iid370547-bib-0035" ref-type="bibr">35</xref>]. IFN‐γ serves as the principal macrophage‐activating factor, markedly enhancing macrophage phagocytic capacity, antigen‐presentation efficiency, and microbicidal activity [<xref rid="iid370547-bib-0036" ref-type="bibr">36</xref>]. IFN‐γ also licenses dendritic cells by up‐regulating surface MHC‐I/II and co‐stimulatory molecules (e.g., CD80/CD86), thereby accelerating antigen presentation and steering naïve T cells toward a Th1 fate while concurrently suppressing Th2 polarization to preserve the Th1/Th2 equilibrium [<xref rid="iid370547-bib-0037" ref-type="bibr">37</xref>]. Within the inflammatory microenvironment, IFN‐γ not only transcriptionally primes a panel of pro‐inflammatory mediators—including TNF‐α, IL‐12, and IL‐1β—but also synergizes with TLR signals to intensify macrophage responsiveness to pathogen‐associated molecular patterns. This cooperation may contribute to a self‐reinforcing inflammatory loop that can sustain and amplify inflammatory responses [<xref rid="iid370547-bib-0038" ref-type="bibr">38</xref>]. Additionally, IFN‐γ can induce IRF1 expression, while IRF1 has been implicated in PANoptosis, an inflammatory form of programmed cell death [<xref rid="iid370547-bib-0039" ref-type="bibr">39</xref>]. Whether this mechanism operates in SD‐ILD remains to be determined.</p></sec><sec id="iid370547-sec-0090"><label>5</label><title>Dysregulated IFN‐γ Expression in SD</title><p>IFN‐γ is markedly up‐regulated in Sjögren's disease and operates across multiple immunopathogenic circuits that contribute to disease activity [<xref rid="iid370547-bib-0040" ref-type="bibr">40</xref>]. An elevated Th1/Th2 ratio is significantly associated with SD‐ILD [<xref rid="iid370547-bib-0041" ref-type="bibr">41</xref>]. In SD, IFN‐γ‐associated immune activity has been observed in salivary gland tissue, with NK cells and T lymphocytes representing important cellular sources of IFN‐γ [<xref rid="iid370547-bib-0042" ref-type="bibr">42</xref>, <xref rid="iid370547-bib-0043" ref-type="bibr">43</xref>]. Concurrently, CXCL9, CXCL10, and CXCL11 are sharply up‐regulated, potentially recruiting additional T cells that may reinforce inflammatory amplification [<xref rid="iid370547-bib-0026" ref-type="bibr">26</xref>, <xref rid="iid370547-bib-0044" ref-type="bibr">44</xref>]. Histopathology reveals dense infiltrates of activated T cells within salivary and lacrimal glands of SD patients. Among these, Th1 cells secrete abundant IFN‐γ and TNF‐α, which may contribute to epithelial‐cell dysfunction, impaired glandular function, and B‐cell activation [<xref rid="iid370547-bib-0045" ref-type="bibr">45</xref>, <xref rid="iid370547-bib-0046" ref-type="bibr">46</xref>]. Metabolic rewiring of CD4<sup>+</sup>T cells has emerged as a pathogenic driver in multiple autoimmune disorders, including rheumatoid arthritis and systemic lupus erythematosus [<xref rid="iid370547-bib-0047" ref-type="bibr">47</xref>, <xref rid="iid370547-bib-0048" ref-type="bibr">48</xref>]. Genetic variation also shapes IFN‐γ output. Specifically, the rs2069705 polymorphism enhances STAT4 binding to the IFN‐γ promoter and is associated with increased susceptibility to Sjögren's disease [<xref rid="iid370547-bib-0049" ref-type="bibr">49</xref>]. IFN‐γ is further linked to a functional deficit of regulatory T cells (Treg); reduced Treg suppression may allow expansion of IFN‐γ‐producing Th1 cells and contribute to persistence of autoimmune responses [<xref rid="iid370547-bib-0050" ref-type="bibr">50</xref>]. In SD, both peripheral blood and salivary glands show reduced Treg numbers; the magnitude of this deficit inversely correlates with disease activity as quantified by ESSDAI [<xref rid="iid370547-bib-0051" ref-type="bibr">51</xref>]. Recent work shows that SD‐associated inflammation drives salivary‐gland epithelial‐cell (SGEC) death and consequent hypofunction, with IFN‐γ identified as a key pathogenic effector [<xref rid="iid370547-bib-0052" ref-type="bibr">52</xref>, <xref rid="iid370547-bib-0053" ref-type="bibr">53</xref>, <xref rid="iid370547-bib-0054" ref-type="bibr">54</xref>].</p></sec><sec id="iid370547-sec-0100"><label>6</label><title>Type I Interferon Signaling in SD: A Comparative Perspective</title><p>It is important to contextualize IFN‐γ within the broader interferon landscape of SD. Type I interferons (IFN‐α/β), signaling via the JAK1/TYK2–STAT1/STAT2–IRF9 axis, are widely recognized as important contributors to SD pathogenesis, particularly in subsets with prominent glandular dysfunction and autoantibody positivity [<xref rid="iid370547-bib-0028" ref-type="bibr">28</xref>, <xref rid="iid370547-bib-0040" ref-type="bibr">40</xref>, <xref rid="iid370547-bib-0055" ref-type="bibr">55</xref>]. Transcriptomic analyzes of salivary glands frequently reveal a robust type I interferon signature that partially overlaps with, yet is distinct from, the IFN‐γ response [<xref rid="iid370547-bib-0040" ref-type="bibr">40</xref>]. While type I interferons primarily sustain plasmacytoid dendritic cell activation and B‐cell maturation, IFN‐γ is strongly associated with Th1 polarization and macrophage activation [<xref rid="iid370547-bib-0040" ref-type="bibr">40</xref>, <xref rid="iid370547-bib-0055" ref-type="bibr">55</xref>]. The relative and potentially cooperative roles of type I and type II interferon signaling in SD‐ILD therefore warrant further investigation.</p></sec><sec id="iid370547-sec-0110"><label>7</label><title>IFN‐γ‐associated Signaling Networks Linking Inflammation to Fibrosis Progression in SD‐ILD</title><p>In the conceptual framework proposed in this review, IFN‐γ is considered a potential signaling node within an interconnected network involving the JAK/STAT, PI3K/AKT, NF‐κB, MAPK, WNT, and IDO–Kyn–AhR pathways. Importantly, the evidence supporting these pathways is heterogeneous. Direct mechanistic evidence in SD‐ILD is limited, whereas additional support is derived from studies in Sjögren's disease without characterized ILD, related connective tissue disease‐associated ILDs, fibrotic lung diseases, and experimental models. These different evidence levels are explicitly distinguished throughout the following sections. These pathways may collectively contribute to the connection between systemic immune dysregulation and sustained pulmonary inflammation and fibrotic remodeling. However, the extent to which IFN‐γ organizes or regulates this network specifically in SD‐ILD remains incompletely established. Accordingly, the proposed relationships should be regarded as a conceptual mechanistic model rather than a fully validated signaling hierarchy in SD‐ILD (Figure <xref rid="iid370547-fig-0001" ref-type="fig">1</xref>).</p><fig position="float" fig-type="Figure" id="iid370547-fig-0001" orientation="portrait"><label>Figure 1</label><caption><p>Proposed IFN‐γ‐associated signaling network potentially linking inflammation to fibrotic remodeling in SD‐ILD.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-1" orientation="portrait" xlink:href="IID3-14-e70547-g001.webp"/></fig><sec id="iid370547-sec-0120"><label>7.1</label><title>IFN‐γ–JAK/STAT Axis: A Potential Inflammatory Signaling Module in SD‐ILD</title><p>IFN‐γ exerts its immunoregulatory effects principally through the JAK/STAT pathway, with STAT1 phosphorylation mediated by JAK1/JAK2 representing the established downstream event [<xref rid="iid370547-bib-0055" ref-type="bibr">55</xref>, <xref rid="iid370547-bib-0056" ref-type="bibr">56</xref>]. Accordingly, IFN‐γ–JAK/STAT signaling may provide one mechanistic link between systemic immune dysregulation and pulmonary inflammation in SD‐ILD. Persistent activation of this axis could contribute to sustained inflammatory signaling and subsequent tissue remodeling [<xref rid="iid370547-bib-0057" ref-type="bibr">57</xref>, <xref rid="iid370547-bib-0058" ref-type="bibr">58</xref>].</p><p>Macrophages are well‐established cellular responders to IFN‐γ–JAK/STAT signaling. IFN‐γ can promote STAT1‐dependent transcriptional programs associated with macrophage activation, enhanced antigen‐presentation capacity, and increased inflammatory mediator production [<xref rid="iid370547-bib-0010" ref-type="bibr">10</xref>]. Their specific contribution to macrophage activation in SD‐ILD, however, remains to be directly demonstrated [<xref rid="iid370547-bib-0059" ref-type="bibr">59</xref>]. Experimental studies further indicate that IFN‐γ can promote macrophage polarization toward a pro‐inflammatory phenotype, providing a potential mechanism through which macrophages may contribute to the persistence of inflammatory responses [<xref rid="iid370547-bib-0044" ref-type="bibr">44</xref>].</p><p>CXCR3 ligands, particularly CXCL9 and CXCL10, are interferon‐responsive chemokines involved in the regulation of immune‐cell responses. In other inflammatory lung conditions, increased CXCL9/CXCL10 signaling has been associated with enhanced T‐cell responses and CXCR3 expression [<xref rid="iid370547-bib-0045" ref-type="bibr">45</xref>]. A comparable IFN‐γ–JAK/STAT–CXCR3 chemokine axis may contribute to immune‐cell recruitment and persistence in SD‐ILD [<xref rid="iid370547-bib-0048" ref-type="bibr">48</xref>] (Figure <xref rid="iid370547-fig-0002" ref-type="fig">2</xref>).</p><fig position="float" fig-type="Figure" id="iid370547-fig-0002" orientation="portrait"><label>Figure 2</label><caption><p>Proposed IFN‐γ‐associated immune amplification and chemokine‐mediated T‐cell recruitment in SD‐ILD.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-3" orientation="portrait" xlink:href="IID3-14-e70547-g002.webp"/></fig><p>At the network level, the IFN‐γ–JAK/STAT pathway engages in extensive cross‐talk with NF‐κB, PI3K/AKT, and MAPK cascades, creating a multi‐axis signaling web that amplifies and sustains the inflammatory output [<xref rid="iid370547-bib-0013" ref-type="bibr">13</xref>]. In other inflammatory disease models, STAT1‐dependent transcriptional programs can interact with additional cytokine‐driven pathways to reinforce inflammatory cellular states [<xref rid="iid370547-bib-0060" ref-type="bibr">60</xref>, <xref rid="iid370547-bib-0061" ref-type="bibr">61</xref>]. Such cross‐talk may provide a plausible mechanism for sustained inflammatory signaling in SD‐ILD.</p><p>Collectively, available evidence supports the biological plausibility of IFN‐γ–JAK/STAT signaling as one component of the inflammatory network potentially relevant to SD‐ILD. Through its effects on immune‐cell activation and interactions with other inflammatory pathways, persistent JAK/STAT signaling may contribute to disease chronicity and subsequent fibrotic remodeling.</p></sec></sec><sec id="iid370547-sec-0130"><label>8</label><title>IFN‐γ–PI3K/AKT Axis: A Potential Immunometabolic and Immune‐Amplification Pathway</title><p>The PI3K/AKT cascade governs cell survival, metabolism, and differentiation, serving as a critical signaling hub for immune‐cell homeostasis and autoimmune responses [<xref rid="iid370547-bib-0062" ref-type="bibr">62</xref>]. Although PI3K/AKT is not considered a canonical direct downstream pathway of IFN‐γ signaling, interactions between IFN‐γ‐associated inflammatory responses and PI3K/AKT signaling have been described in other immunological contexts, suggesting a potential mechanism by which this pathway could contribute to immune‐cell activation and inflammatory amplification [<xref rid="iid370547-bib-0063" ref-type="bibr">63</xref>]. Direct evidence linking IFN‐γ to PI3K/AKT activation in SD‐ILD is currently lacking and requires disease‐specific validation.</p><p>IFN‐γ can alter the activation state of human monocytes and modulate their inflammatory phenotype [<xref rid="iid370547-bib-0064" ref-type="bibr">64</xref>]. More broadly, PI3K/AKT signaling is closely linked to metabolic and survival programs in immune cells, while metabolic remodeling is increasingly recognized as an important feature of chronic inflammation [<xref rid="iid370547-bib-0062" ref-type="bibr">62</xref>]. Together, these observations support a potential interaction between IFN‐γ‐associated inflammation and PI3K/AKT‐dependent immunometabolic responses. PI3K/AKT signaling is an important regulator of B‐cell survival, activation, and differentiation. Studies in systemic autoimmune diseases, particularly lupus, have demonstrated interactions between IFN‐γ‐related inflammatory signals and PI3K‐dependent B‐cell responses [<xref rid="iid370547-bib-0065" ref-type="bibr">65</xref>]. A similar IFN‐γ–PI3K/AKT‐mediated B‐cell program may contribute to immune dysregulation in SD‐ILD. In SD, aberrant B‐cell activation and autoantibody production represent well‐recognized features of disease pathogenesis [<xref rid="iid370547-bib-0066" ref-type="bibr">66</xref>, <xref rid="iid370547-bib-0067" ref-type="bibr">67</xref>]. In connective tissue disease‐associated ILDs, persistent humoral immune activation has been proposed to contribute to pulmonary inflammation and tissue injury [<xref rid="iid370547-bib-0022" ref-type="bibr">22</xref>].</p><p>At the network level, PI3K/AKT signaling can interact with JAK/STAT, NF‐κB, and MAPK pathways, forming an interconnected regulatory network that may amplify inflammatory responses under chronic immune stimulation [<xref rid="iid370547-bib-0068" ref-type="bibr">68</xref>]. AKT signaling can interact with inflammatory transcriptional and metabolic programs, including mechanisms involving IKK activity, thereby potentially promoting immune‐cell survival and sustained responsiveness under chronic inflammatory conditions [<xref rid="iid370547-bib-0069" ref-type="bibr">69</xref>]. Such multi‐pathway interactions may contribute to persistent inflammatory signaling and influence subsequent tissue remodeling under chronic immune stimulation.</p><p>Accordingly, the IFN‐γ–PI3K/AKT axis may represent an amplification module linking inflammatory signaling, immunometabolic regulation, and B‐cell responses.</p></sec><sec id="iid370547-sec-0140"><label>9</label><title>IFN‐γ–NF‐κB Axis: A Potential Regulator of Chronic Inflammatory Responses in SD‐ILD</title><p>The NF‐κB pathway is a key regulator of inflammation and immune‐cell survival that integrates multiple inflammatory signals and may contribute to disease chronicity across autoimmune disorders [<xref rid="iid370547-bib-0013" ref-type="bibr">13</xref>]. Direct evidence of IFN‐γ‐driven NF‐κB amplification in SD‐ILD remains limited, with mechanistic support derived primarily from other chronic inflammatory disease models. In other chronic inflammatory conditions, IFN‐γ can cooperate with additional inflammatory stimuli to enhance NF‐κB‐associated responses, including in alveolar macrophages and epithelial cells [<xref rid="iid370547-bib-0070" ref-type="bibr">70</xref>, <xref rid="iid370547-bib-0071" ref-type="bibr">71</xref>], suggesting a potential mechanism for pulmonary inflammatory amplification in SD‐ILD. In monocytes and macrophages, IFN‐γ can modulate cellular responsiveness to additional inflammatory signals through cross‐regulation with other signaling pathways, including NF‐κB‐associated mechanisms [<xref rid="iid370547-bib-0072" ref-type="bibr">72</xref>]. Such interactions may contribute to the persistence of a pro‐inflammatory macrophage state in SD‐ILD.</p><p>Within the T‐cell compartment, NF‐κB signaling contributes to the regulation of immune‐cell activation, survival, and inflammatory responses [<xref rid="iid370547-bib-0073" ref-type="bibr">73</xref>]. IFN‐γ‐associated cytokine networks may influence T‐cell activity through interactions with multiple signaling pathways, potentially contributing to a T‐cell–macrophage inflammatory amplification loop in SD‐ILD.</p><p>At the signaling‐network level, NF‐κB interacts with multiple inflammatory pathways, including JAK/STAT and PI3K/AKT signaling, forming a broader regulatory network involved in immune‐cell activation and inflammatory regulation [<xref rid="iid370547-bib-0013" ref-type="bibr">13</xref>].</p><sec id="iid370547-sec-0150"><title>6.4 IFN‐γ–MAPK Axis: A Potential Regulator of Inflammatory Stress Responses and Fibrotic Remodeling</title><p>The MAPK cascade serves as an integrative signaling pathway that coordinates inflammatory signals, stress signals, and growth‐factor input to regulate cellular responses [<xref rid="iid370547-bib-0074" ref-type="bibr">74</xref>]. In fibrotic lung disease, it may function as an integrative pathway for multiple inflammatory signals and potentially contribute to disease progression [<xref rid="iid370547-bib-0021" ref-type="bibr">21</xref>]. Direct longitudinal or interventional studies of the IFN‐γ–MAPK axis in SD‐ILD are not yet available, with current mechanistic support derived from other chronic inflammatory and fibrotic lung disease models. In chronic inflammatory and fibrotic disease models, MAPK signaling has been implicated in inflammatory amplification and tissue‐remodeling processes [<xref rid="iid370547-bib-0062" ref-type="bibr">62</xref>, <xref rid="iid370547-bib-0075" ref-type="bibr">75</xref>], suggesting that IFN‐γ‐associated MAPK activation may contribute to the transition from inflammation to fibrotic remodeling in SD‐ILD.</p><p>In monocytes and macrophages, IFN‐γ can modulate responses to inflammatory stimuli through interactions with TLR‐related signaling networks and downstream inflammatory pathways [<xref rid="iid370547-bib-0076" ref-type="bibr">76</xref>]. In pulmonary epithelial models, MAPK signaling has been shown to regulate inflammatory mediator expression, including IL‐8 production, suggesting a potential role in sustaining inflammatory responses in chronic lung conditions [<xref rid="iid370547-bib-0077" ref-type="bibr">77</xref>]. These findings raise the possibility that similar MAPK‐dependent mechanisms may contribute to macrophage or epithelial‐cell dysfunction in SD‐ILD.</p><p>In alveolar epithelial cells, MAPK signaling can integrate cellular stress and inflammatory stimuli to regulate injury responses and phenotypic changes. Experimental studies have shown that MAPK activation contributes to epithelial‐cell injury under mechanical stress conditions [<xref rid="iid370547-bib-0078" ref-type="bibr">78</xref>]. In other inflammatory diseases, IFN‐γ‐associated p38/ERK activation has been linked to epithelial‐to‐mesenchymal transition, suggesting a potential connection between inflammatory signaling and pro‐fibrotic epithelial responses [<xref rid="iid370547-bib-0079" ref-type="bibr">79</xref>].</p><p>At the disease‐progression level, chronic MAPK activation may promote the production of multiple pro‐fibrotic mediators and interact with IFN‐γ‐associated JAK/STAT and NF‐κB pathways, potentially linking persistent inflammatory signals with fibroblast activation and tissue‐remodeling programs [<xref rid="iid370547-bib-0055" ref-type="bibr">55</xref>, <xref rid="iid370547-bib-0075" ref-type="bibr">75</xref>]. Thus, across diverse chronic‐inflammation models, MAPK signaling may function as an integrator of inflammatory stress and cellular responses, linking persistent inflammation with fibrotic remodeling [<xref rid="iid370547-bib-0075" ref-type="bibr">75</xref>]. The relevance of this IFN‐γ–MAPK interaction to inflammation‐to‐fibrosis progression in SD‐ILD requires direct validation.</p></sec><sec id="iid370547-sec-0160"><label>9.1</label><title>IFN‐γ–WNT Axis: A Potential Regulator of Fibroblast Activation and Fibrotic Remodeling</title><p>The WNT signaling cascade is a well‐established pathway governing cell proliferation, differentiation, and tissue development; in fibrotic disorders it has emerged as a key driver of pathological remodeling. Recent studies show that chronic inflammation can switch WNT from a developmental signal to a profibrotic remodeling program [<xref rid="iid370547-bib-0080" ref-type="bibr">80</xref>]. In SD and SD‐ILD, IFN‐γ is not considered a direct activator of WNT signaling; rather, it may influence WNT pathway activity indirectly through inflammatory‐cell and structural‐cell interactions. Altered WNT/β‐catenin signaling has been documented in SD salivary glands [<xref rid="iid370547-bib-0081" ref-type="bibr">81</xref>], whereas its role in SD‐ILD lung tissue remains poorly characterized. Evidence from IPF and other fibrotic lung diseases nevertheless supports the biological plausibility of WNT/β‐catenin signaling as a potential contributor to pulmonary fibrotic remodeling.</p><p>Across chronic lung diseases, WNT/β‐catenin components are consistently up‐regulated in lung tissue, and the magnitude of activation correlates tightly with fibroblast activation, collagen deposition, and tissue stiffness [<xref rid="iid370547-bib-0082" ref-type="bibr">82</xref>]. Together, these observations support the biological plausibility of WNT/β‐catenin signaling as a contributor to pulmonary fibrotic remodeling relevant to SD‐ILD.</p><p>Within a chronic inflammatory niche influenced by IFN‐γ signaling, macrophages, T cells, and injured alveolar epithelium may release TNF‐α, IL‐1β, and TGF‐β, contributing to a cytokine microenvironment associated with persistent tissue activation. These mediators have been reported to influence β‐catenin stability and nuclear translocation in fibrotic models. Chronic inflammatory stress concurrently represses multiple WNT antagonists, lifting negative restraint and allowing the pathway to shift from a transient repair signal to a persistent, pathological remodeling program [<xref rid="iid370547-bib-0083" ref-type="bibr">83</xref>].</p><p>Fibroblasts are important cellular responders to WNT signaling. In fibrotic disease models, aberrant WNT activation has been associated with fibroblast proliferation, myofibroblast differentiation, and increased extracellular‐matrix production [<xref rid="iid370547-bib-0080" ref-type="bibr">80</xref>]. Sustained β‐catenin activity may promote fibroblast activation and persistence, while interactions between WNT and TGF‐β signaling may further enhance profibrotic responses. Both canonical and non‐canonical WNT signaling may promote fibroblast activation and sustained extracellular‐matrix remodeling through effects on proliferation, differentiation, migration, and cytoskeletal dynamics [<xref rid="iid370547-bib-0084" ref-type="bibr">84</xref>]. Accordingly, WNT signaling may represent a downstream remodeling pathway through which persistent inflammatory signals are linked to fibroblast activation and structural remodeling. Its specific contribution to fibrotic progression in SD‐ILD, however, remains to be established.</p></sec><sec id="iid370547-sec-0170"><label>9.2</label><title>IDO–Kyn–AhR Axis: A Potential Regulator of Immune Adaptation and Fibrotic Remodeling</title><p>Direct evidence for the IDO–Kyn–AhR axis in SD‐ILD is currently lacking, and its inclusion here is based on mechanistic evidence from other chronic inflammatory and fibrotic disease contexts. Under persistent IFN‐γ exposure, IDO expression can be induced in monocyte–macrophages and dendritic cells, promoting tryptophan metabolism toward kynurenine production and subsequent AhR activation. This pathway has been associated with suppression of effector T‐cell responses and regulation of immune tolerance in several inflammatory contexts [<xref rid="iid370547-bib-0085" ref-type="bibr">85</xref>]. In chronic disease models, prolonged activation of this pathway may reshape local immune responses and cellular interactions. The IDO–Kyn–AhR axis may therefore influence immune regulation and immune–structural cell interactions within chronic inflammatory and fibrotic environments [<xref rid="iid370547-bib-0085" ref-type="bibr">85</xref>, <xref rid="iid370547-bib-0086" ref-type="bibr">86</xref>]. Accordingly, its relevance to SD‐ILD should be regarded as exploratory and hypothesis‐generating rather than as an established disease‐specific mechanism.</p></sec></sec><sec sec-type="discussion" id="iid370547-sec-0180"><label>10</label><title>Discussion and Perspectives</title><p>Collectively, the evidence synthesized in this review supports a conceptual model in which IFN‐γ may function in SD‐ILD not as an isolated pro‐inflammatory cytokine, but as a potential regulatory node within an interconnected pathogenic network.</p><p>The proposed organization of upstream inflammatory signals, intermediate amplification pathways, and downstream fibrotic remodeling processes represents a conceptual framework synthesized from pathway relationships observed across chronic inflammatory and fibrotic conditions. This framework is intended to guide hypothesis generation and therapeutic reasoning rather than to assert a fully validated biological sequence specific to SD‐ILD. Prospective validation in longitudinal SD‐ILD cohorts, ideally integrating spatial transcriptomics and single‐cell profiling, will be required to confirm the temporal sequence and relative contribution of individual pathways.</p><p>Within this framework, IFN‐γ may link systemic immune dysregulation to sustained pulmonary inflammation and, potentially, fibrotic remodeling through interactions with JAK/STAT, PI3K/AKT, NF‐κB, MAPK, WNT, and IDO–Kyn–AhR signaling. Rather than operating through a single linear cascade, IFN‐γ may participate in a multilayered signaling network in which upstream immune activation, intermediate amplification and maintenance modules, and downstream effector programs may collectively contribute to disease progression.</p><p>At the upstream level, the IFN‐γ–JAK/STAT axis may represent an important inflammatory signaling pathway that can influence activation states of monocytes, macrophages, and T cells. Chronic STAT1 activation may enhance antigen presentation and chemokine production, thereby potentially promoting immune‐cell recruitment and persistence within lung tissue in SD‐ILD. Importantly, cross‐talk between JAK/STAT and NF‐κB or PI3K/AKT signaling may contribute to the maintenance and amplification of inflammatory responses under chronic immune stimulation. This network‐level amplification may provide a mechanistic framework for understanding persistent inflammatory responses in SD‐ILD.</p><p>At the intermediate level, PI3K/AKT, NF‐κB, and MAPK pathways may function primarily as amplification and regulatory modules within the proposed IFN‐γ‐associated network rather than as independent disease initiators. Through effects on immunometabolic regulation, cell survival, and responsiveness to inflammatory signals, these pathways may contribute to sustained immune‐cell activation and prolonged inflammatory responses. In this context, MAPK signaling may represent an important integrator of inflammatory stress, linking immune‐derived signals to epithelial responses, repair processes, and epithelial–mesenchymal plasticity. Evidence from related autoimmune and fibrotic lung diseases supports the biological plausibility of MAPK signaling as a potential link between chronic inflammation and fibrotic remodeling within this framework.</p><p>Following persistent inflammation, fibrotic responses may become increasingly reinforced through interactions among immune, stromal, and tissue‐remodeling pathways. WNT/β‐catenin signaling may act as a fibroblast‐associated remodeling pathway that links inflammatory signals with structural changes. Aberrant WNT activation has been associated with fibroblast proliferation, myofibroblast differentiation, extracellular‐matrix deposition, and altered cellular persistence, which may contribute to sustained extracellular‐matrix remodeling in fibrotic conditions. Within this framework, fibrotic remodeling in SD‐ILD may become progressively less dependent on the initiating inflammatory signals as stromal and extracellular‐matrix remodeling pathways become established.</p><p>More speculatively, chronic IFN‐γ exposure may influence the IDO–Kyn–AhR axis, introducing a potential layer of immune modulation. In other chronic inflammatory settings, its effects on effector T‐cell responses and immune–stromal interactions provide a hypothesis for how this axis might connect immune regulation with fibrotic remodeling.</p><p>From a therapeutic perspective, this network‐based model may help identify pathways for future investigation. Among these pathways, the relatively well‐characterized JAK/STAT axis may represent a more immediate candidate for investigating modulation of upstream immune activation and inflammatory amplification. However, the extensive cross‐talk among downstream pathways suggests that single‐pathway inhibition may be insufficient to address the complexity of established fibrotic disease. The extensive pathway cross‐talk identified in this framework provides a conceptual rationale for investigating combinatorial approaches that address both inflammatory and fibrotic components of disease. These considerations underscore the importance of stage‐specific and pathway‐informed therapeutic approaches.</p><sec id="iid370547-sec-0190"><label>10.1</label><title>Evidence Grading</title><p>To enhance methodological rigor, we assessed the strength of evidence supporting the proposed signaling network using a qualitative evidence‐strength framework adapted for mechanistic reviews.</p><p>Relatively stronger evidence: The biological relevance of the IFN‐γ–JAK/STAT axis is supported by evidence of IFN‐γ‐associated immune activation in SD, mechanistic studies supporting STAT1‐dependent inflammatory and chemokine responses, and broader mechanistic evidence from related autoimmune and inflammatory conditions [<xref rid="iid370547-bib-0053" ref-type="bibr">53</xref>, <xref rid="iid370547-bib-0054" ref-type="bibr">54</xref>, <xref rid="iid370547-bib-0066" ref-type="bibr">66</xref>]. However, direct evidence establishing the activity and therapeutic relevance of this axis specifically in SD‐ILD remains limited.</p><p>Intermediate‐level evidence: The involvement of PI3K/AKT, NF‐κB, and MAPK pathways is supported by mechanistic studies demonstrating their roles in inflammatory signaling, immune‐cell regulation, and pathway cross‐talk, together with concordant findings from related autoimmune, inflammatory, and fibrotic disease models. However, direct mechanistic and interventional evidence for these pathways in SD‐ILD remains limited.</p><p>Lower‐level evidence: The potential relevance of WNT/β‐catenin signaling to SD‐ILD is supported by evidence from SD‐related tissues and mechanistic studies in idiopathic pulmonary fibrosis and other fibrotic lung diseases. Although the profibrotic role of WNT signaling is well established across fibrotic contexts, its disease‐specific contribution to SD‐ILD remains insufficiently characterized.</p><p>Exploratory‐level evidence: The relevance of the IDO–Kyn–AhR axis to SD‐ILD remains hypothesis‐generating and is supported primarily by mechanistic evidence from other chronic inflammatory and fibrotic disease contexts. In addition, the hierarchical organization into “upstream inflammatory signals,” “intermediate amplification pathways,” and “downstream fibrotic remodeling processes” represents a theoretical synthesis requiring prospective validation.</p><p>Implications: The relatively stronger mechanistic evidence supporting JAK/STAT signaling provides a rationale for further investigation of JAK/STAT‐targeted interventions in SD‐ILD. Pathways supported by intermediate‐ or lower‐level evidence represent rational but investigational targets. Fibrosis‐related pathways represent investigational therapeutic targets whose relevance should be evaluated according to disease stage and SD‐ILD‐specific evidence.</p><p>Several limitations should be acknowledged. Much of the mechanistic framework proposed here is derived from associative data, experimental models, or extrapolation from related autoimmune and fibrotic lung diseases. Direct longitudinal and interventional studies specifically focused on SD‐ILD remain scarce, particularly with respect to defining the temporal sequence and relative contribution of individual signaling pathways. Moreover, disease heterogeneity—including variability in immune‐cell composition, inflammatory burden, and genetic background—likely influences the relative contributions of specific pathways across patients and disease stages.</p><p>In summary, this review provides an integrated perspective on SD‐ILD by proposing a network‐based model in which IFN‐γ may function not merely as an inflammatory mediator, but as a potential regulatory node within a network involving immune activation, inflammatory amplification, metabolic reprogramming, and fibrotic remodeling. The present synthesis integrates JAK/STAT, PI3K/AKT, NF‐κB, MAPK, WNT, and IDO–Kyn–AhR signaling into a unified mechanistic framework. This integrative perspective emphasizes a shift from linear inflammatory cascades toward multidimensional signaling networks that may better reflect disease complexity.</p><p>From a translational perspective, this framework provides a basis for hypothesis‐driven therapeutic investigation. By distinguishing upstream inflammatory signals from downstream fibrotic remodeling processes, this framework may provide a conceptual rationale for stage‐specific therapeutic investigation and highlight potential combinatorial treatment strategies. The model further highlights the potential value of investigating pathway‐informed biomarkers for patient stratification and disease monitoring. If prospectively validated, this network‐based framework may ultimately contribute to more precise and individualized management of patients with SD‐ILD.</p><p>Future research integrating longitudinal clinical cohorts with spatial transcriptomics and single‐cell profiling will be critical to clarify the relative contributions of individual pathways across disease stages and refine therapeutic targeting strategies.</p></sec><sec id="iid370547-sec-0200"><label>10.2</label><title>Therapeutic Implications</title><p>The proposed signaling network may provide a conceptual framework for considering potential therapeutic strategies. JAK inhibitors (e.g., tofacitinib, baricitinib, and upadacitinib) represent a mechanistically plausible approach for modulating JAK/STAT signaling and may therefore influence IFN‐γ‐associated inflammatory responses [<xref rid="iid370547-bib-0056" ref-type="bibr">56</xref>, <xref rid="iid370547-bib-0068" ref-type="bibr">68</xref>]. Evidence from related autoimmune and inflammatory conditions provides a rationale for investigating JAK inhibition in SD‐ILD, particularly in inflammation‐dominant disease, although its clinical benefit in SD‐ILD remains to be established.</p><p>B‐cell–targeted therapies represent another therapeutic approach that may intersect with IFN‐γ‐associated immune networks. Agents such as rituximab and belimumab target distinct components of B‐cell biology and therefore provide a conceptual basis for investigating B‐cell–directed strategies within the broader immune network relevant to SD. Although neither agent has been specifically evaluated in SD‐ILD phase III trials, B‐cell–targeted therapy may warrant further investigation in SD‐ILD. Recent real‐world evidence from a multicenter European cohort of 191 patients with SD‐ILD showed that rituximab was used in 25.1% of patients, providing direct evidence of its use in contemporary clinical practice, although treatment efficacy cannot be established from these observational data [<xref rid="iid370547-bib-0087" ref-type="bibr">87</xref>].</p><p>In the setting of established fibrotic remodeling, therapeutic strategies may need to consider both inflammatory and fibrosis‐associated mechanisms. Among antifibrotic agents used in fibrotic lung disease, nintedanib has demonstrated efficacy in patients with progressive fibrosing ILDs across a range of underlying diagnoses [<xref rid="iid370547-bib-0088" ref-type="bibr">88</xref>]. Within the proposed IFN‐γ‐associated network, WNT/β‐catenin and MAPK signaling are among the pathways implicated in fibrotic remodeling [<xref rid="iid370547-bib-0021" ref-type="bibr">21</xref>, <xref rid="iid370547-bib-0084" ref-type="bibr">84</xref>]; however, nintedanib does not directly target IFN‐γ signaling. These findings provide a rationale for investigating antifibrotic therapy in SD‐ILD patients who develop a progressive fibrotic phenotype.</p><p>PI3K/AKT and MAPK remain investigational therapeutic targets in the context of SD‐ILD. Although pathway‐targeting approaches have shown potential in preclinical or mechanistic studies across autoimmune and inflammatory disease models [<xref rid="iid370547-bib-0074" ref-type="bibr">74</xref>, <xref rid="iid370547-bib-0089" ref-type="bibr">89</xref>], their therapeutic relevance to SD‐ILD has not been established.</p><p>Collectively, these considerations provide a conceptual rationale for investigating stage‐specific therapeutic strategies, including immune‐directed approaches in inflammation‐dominant disease and antifibrotic therapy in progressive fibrotic disease. Combination strategies and pathway‐specific small‐molecule inhibitors remain longer‐term investigational possibilities. Biomarkers—including serum CXCL9/CXCL10 and KL‐6—may warrant investigation as potential tools for patient stratification and disease monitoring [<xref rid="iid370547-bib-0024" ref-type="bibr">24</xref>, <xref rid="iid370547-bib-0026" ref-type="bibr">26</xref>].</p></sec></sec><sec id="iid370547-sec-0210"><title>Author Contributions</title><p>
+<bold>Qianqian Chen:</bold> conceptualization, methodology, data curation, investigation, validation, formal analysis, visualization, writing – original draft. <bold>Yuhan Li:</bold> software, formal analysis, writing – review and editing. <bold>Yiming Chen:</bold> data curation, visualization. <bold>Yuhua Su:</bold> investigation, visualization, writing – review and editing. <bold>Xiaodong Wang:</bold> conceptualization, supervision, project administration, writing – review and editing. <bold>Chunxiao Guan:</bold> conceptualization, methodology, validation, supervision, writing – review and editing.</p></sec></body><back><sec sec-type="data-availability" id="iid370547-sec-0230"><title>Data Availability Statement</title><p>Data sharing not applicable to this article as no datasets were generated or analyzed during the current study.</p></sec><ref-list content-type="cited-references" id="iid370547-bibl-0001"><title>References</title><ref id="iid370547-bib-0001"><label>1</label><mixed-citation publication-type="journal" id="iid370547-cit-0001">
+<string-name name-style="western">
+<given-names>C. S.</given-names>
+<surname>de Paiva</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C. M.</given-names>
+<surname>Trujillo‐Vargas</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Schaefer</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Yu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R. A.</given-names>
+<surname>Britton</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>S. C.</given-names>
+<surname>Pflugfelder</surname>
+</string-name>, “<article-title>Differentially Expressed Gene Pathways in the Conjunctiva of Sjögren Syndrome Keratoconjunctivitis Sicca</article-title>,” <source>Frontiers in Immunology</source>
+<volume>12</volume> (<year>2021</year>): <elocation-id>702755</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2021.702755</pub-id><pub-id pub-id-type="pmcid">PMC8326832</pub-id><pub-id pub-id-type="pmid">34349764</pub-id></mixed-citation></ref><ref id="iid370547-bib-0002"><label>2</label><mixed-citation publication-type="journal" id="iid370547-cit-0002">
+<string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Gao</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Sun</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zhang</surname>
+</string-name>, et al., “<article-title>Characteristics and Mortality in Primary Sjögren Syndrome–Related Interstitial Lung Disease</article-title>,” <source>Medicine</source>
+<volume>100</volume>, no. <issue>35</issue> (<year>2021</year>): <elocation-id>e26777</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1097/MD.0000000000026777</pub-id><pub-id pub-id-type="pmcid">PMC8415932</pub-id><pub-id pub-id-type="pmid">34477117</pub-id></mixed-citation></ref><ref id="iid370547-bib-0003"><label>3</label><mixed-citation publication-type="journal" id="iid370547-cit-0003">
+<string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Nannini</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. J.</given-names>
+<surname>Jebakumar</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C. S.</given-names>
+<surname>Crowson</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J. H.</given-names>
+<surname>Ryu</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>E. L.</given-names>
+<surname>Matteson</surname>
+</string-name>, “<article-title>Primary Sjögren's Syndrome 1976–2005 and Associated Interstitial Lung Disease: A Population‐Based Study of Incidence and Mortality</article-title>,” <source>BMJ Open</source>
+<volume>3</volume>, no. <issue>11</issue> (<year>2013</year>): <elocation-id>e003569</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1136/bmjopen-2013-003569</pub-id><pub-id pub-id-type="pmcid">PMC3845035</pub-id><pub-id pub-id-type="pmid">24282246</pub-id></mixed-citation></ref><ref id="iid370547-bib-0004"><label>4</label><mixed-citation publication-type="journal" id="iid370547-cit-0004">
+<string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Pang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Ma</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Guo</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Qi</surname>
+</string-name>, “<article-title>Meta‐Analysis of Mortality‐Associated Factors in Primary Sjögren's Syndrome Patients With Interstitial Lung Disease</article-title>,” <source>Clinical Rheumatology</source>
+<volume>44</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>23</fpage>–<lpage>31</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s10067-024-07191-0</pub-id><pub-id pub-id-type="pmcid">PMC11729075</pub-id><pub-id pub-id-type="pmid">39432139</pub-id></mixed-citation></ref><ref id="iid370547-bib-0005"><label>5</label><mixed-citation publication-type="journal" id="iid370547-cit-0005">
+<string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Manfredi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Vacchi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G.</given-names>
+<surname>DellaCasa</surname>
+</string-name>, et al., “<article-title>Fibrosing Interstitial Lung Disease in Primary Sjogren Syndrome</article-title>,” <source>Joint, Bone, Spine</source>
+<volume>88</volume>, no. <issue>6</issue> (<year>2021</year>): <elocation-id>105237</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jbspin.2021.105237</pub-id><pub-id pub-id-type="pmid">34118430</pub-id></mixed-citation></ref><ref id="iid370547-bib-0006"><label>6</label><mixed-citation publication-type="journal" id="iid370547-cit-0006">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Gupta</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M. A.</given-names>
+<surname>Ferrada</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>S. A.</given-names>
+<surname>Hasni</surname>
+</string-name>, “<article-title>Pulmonary Manifestations of Primary Sjögren's Syndrome: Underlying Immunological Mechanisms, Clinical Presentation, and Management</article-title>,” <source>Frontiers in Immunology</source>
+<volume>10</volume> (<year>2019</year>): <fpage>1327</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2019.01327</pub-id><pub-id pub-id-type="pmcid">PMC6583234</pub-id><pub-id pub-id-type="pmid">31249572</pub-id></mixed-citation></ref><ref id="iid370547-bib-0007"><label>7</label><mixed-citation publication-type="journal" id="iid370547-cit-0007">
+<string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Okabayashi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Baba</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Ootoshi</surname>
+</string-name>, et al., “<article-title>Evaluation of Lymphocytic Infiltration in the Bronchial Glands of Sjögren's Syndrome in Transbronchial Lung Cryobiopsy</article-title>,” <source>BMC Pulmonary Medicine</source>
+<volume>20</volume>, no. <issue>1</issue> (<year>2020</year>): <fpage>277</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12890-020-01318-0</pub-id><pub-id pub-id-type="pmcid">PMC7585306</pub-id><pub-id pub-id-type="pmid">33097019</pub-id></mixed-citation></ref><ref id="iid370547-bib-0008"><label>8</label><mixed-citation publication-type="journal" id="iid370547-cit-0008">
+<string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Liu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zhang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Shi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Li</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zhang</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Wang</surname>
+</string-name>, “<article-title>Serum Biomarker‐Based Risk Model Construction for Primary Sjögren's Syndrome With Interstitial Lung Disease</article-title>,” <source>Frontiers in Molecular Biosciences</source>
+<volume>11</volume> (<year>2024</year>): <elocation-id>1448946</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fmolb.2024.1448946</pub-id><pub-id pub-id-type="pmcid">PMC11371626</pub-id><pub-id pub-id-type="pmid">39234569</pub-id></mixed-citation></ref><ref id="iid370547-bib-0009"><label>9</label><mixed-citation publication-type="journal" id="iid370547-cit-0009">
+<string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Yang</surname>
+</string-name>, “<article-title>Cytokine Expression in Patients With Interstitial Lung Disease in Primary Sjogren's Syndrome and its Clinical Significance</article-title>,” <source>American Journal of Translational Research</source>
+<volume>13</volume>, no. <issue>7</issue> (<year>2021</year>): <fpage>8391</fpage>–<lpage>8396</lpage>.<pub-id pub-id-type="pmcid">PMC8340227</pub-id><pub-id pub-id-type="pmid">34377333</pub-id></mixed-citation></ref><ref id="iid370547-bib-0010"><label>10</label><mixed-citation publication-type="journal" id="iid370547-cit-0010">
+<string-name name-style="western">
+<given-names>L. B.</given-names>
+<surname>Ivashkiv</surname>
+</string-name>, “<article-title>IFNγ: Signalling, Epigenetics and Roles in Immunity, Metabolism, Disease and Cancer Immunotherapy</article-title>,” <source>Nature Reviews Immunology</source>
+<volume>18</volume>, no. <issue>9</issue> (<year>2018</year>): <fpage>545</fpage>–<lpage>558</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41577-018-0029-z</pub-id><pub-id pub-id-type="pmcid">PMC6340644</pub-id><pub-id pub-id-type="pmid">29921905</pub-id></mixed-citation></ref><ref id="iid370547-bib-0011"><label>11</label><mixed-citation publication-type="journal" id="iid370547-cit-0011">
+<string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Kak</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Raza</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>B. K.</given-names>
+<surname>Tiwari</surname>
+</string-name>, “<article-title>Interferon‐Gamma (IFN‐γ): Exploring its Implications in Infectious Diseases</article-title>,” <source>Biomolecular Concepts</source>
+<volume>9</volume>, no. <issue>1</issue> (<year>2018</year>): <fpage>64</fpage>–<lpage>79</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1515/bmc-2018-0007</pub-id><pub-id pub-id-type="pmid">29856726</pub-id></mixed-citation></ref><ref id="iid370547-bib-0012"><label>12</label><mixed-citation publication-type="journal" id="iid370547-cit-0012">
+<string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Sebastian</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Madej</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Sebastian</surname>
+</string-name>, et al., “<article-title>The Clinical and Immunological Activity Depending on the Presence of Interferon γ in Primary Sjögren's Syndrome—A Pilot Study</article-title>,” <source>Journal of Clinical Medicine</source>
+<volume>11</volume>, no. <issue>1</issue> (<year>2021</year>): <fpage>3</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/jcm11010003</pub-id><pub-id pub-id-type="pmcid">PMC8745422</pub-id><pub-id pub-id-type="pmid">35011744</pub-id></mixed-citation></ref><ref id="iid370547-bib-0013"><label>13</label><mixed-citation publication-type="journal" id="iid370547-cit-0013">
+<string-name name-style="western">
+<given-names>Q.</given-names>
+<surname>Guo</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Jin</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Chen</surname>
+</string-name>, et al., “<article-title>NF‐κB in Biology and Targeted Therapy: New Insights and Translational Implications</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>9</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>53</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-024-01757-9</pub-id><pub-id pub-id-type="pmcid">PMC10910037</pub-id><pub-id pub-id-type="pmid">38433280</pub-id></mixed-citation></ref><ref id="iid370547-bib-0014"><label>14</label><mixed-citation publication-type="journal" id="iid370547-cit-0014">
+<string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Wei</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Narasimhan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Zhu</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Sun</surname>
+</string-name>, “<article-title>Host Recovery From Respiratory Viral Infection</article-title>,” <source>Annual Review of Immunology</source>
+<volume>41</volume>, no. <issue>1</issue> (<year>2023</year>): <fpage>277</fpage>–<lpage>300</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1146/annurev-immunol-101921-040450</pub-id><pub-id pub-id-type="pmid">36716750</pub-id></mixed-citation></ref><ref id="iid370547-bib-0015"><label>15</label><mixed-citation publication-type="journal" id="iid370547-cit-0015">
+<string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Deng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Huang</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Zhang</surname>
+</string-name>, “<article-title>T Cells in Idiopathic Pulmonary Fibrosis: Crucial but Controversial</article-title>,” <source>Cell Death Discovery</source>
+<volume>9</volume>, no. <issue>1</issue> (<year>2023</year>): <fpage>62</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41420-023-01344-x</pub-id><pub-id pub-id-type="pmcid">PMC9929223</pub-id><pub-id pub-id-type="pmid">36788232</pub-id></mixed-citation></ref><ref id="iid370547-bib-0016"><label>16</label><mixed-citation publication-type="journal" id="iid370547-cit-0016">
+<string-name name-style="western">
+<given-names>T. R.</given-names>
+<surname>Ramalingam</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R. L.</given-names>
+<surname>Gieseck</surname>
+</string-name>, <string-name name-style="western">
+<given-names>T. H.</given-names>
+<surname>Acciani</surname>
+</string-name>, et al., “<article-title>Enhanced Protection From Fibrosis and Inflammation in the Combined Absence of IL‐13 and IFN‐γ</article-title>,” <source>Journal of Pathology</source>
+<volume>239</volume>, no. <issue>3</issue> (<year>2016</year>): <fpage>344</fpage>–<lpage>354</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/path.4733</pub-id><pub-id pub-id-type="pmcid">PMC4915976</pub-id><pub-id pub-id-type="pmid">27125685</pub-id></mixed-citation></ref><ref id="iid370547-bib-0017"><label>17</label><mixed-citation publication-type="journal" id="iid370547-cit-0017">
+<string-name name-style="western">
+<given-names>B. E.</given-names>
+<surname>Hiller</surname>
+</string-name> and <string-name name-style="western">
+<given-names>J. P.</given-names>
+<surname>Mizgerd</surname>
+</string-name>, “<article-title>IFN‐γ and YAP Lead Epithelial Cells Astray After Severe Respiratory Infection</article-title>,” <source>Journal of Clinical Investigation</source>
+<volume>134</volume>, no. <issue>19</issue> (<year>2024</year>): <elocation-id>e185072</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1172/JCI185072</pub-id><pub-id pub-id-type="pmcid">PMC11444161</pub-id><pub-id pub-id-type="pmid">39352386</pub-id></mixed-citation></ref><ref id="iid370547-bib-0018"><label>18</label><mixed-citation publication-type="journal" id="iid370547-cit-0018">
+<string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Luppi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Sebastiani</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Silva</surname>
+</string-name>, et al., “<article-title>Interstitial Lung Disease in Sjögren's Syndrome: A Clinical Review</article-title>,” <source>Clinical and Experimental Rheumatology</source>
+<volume>38 Suppl 126</volume>, no. <issue>4</issue> (<year>2020</year>): <fpage>291</fpage>–<lpage>300</lpage>.<pub-id pub-id-type="pmid">33095142</pub-id></mixed-citation></ref><ref id="iid370547-bib-0019"><label>19</label><mixed-citation publication-type="journal" id="iid370547-cit-0019">
+<string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Zhong</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N.</given-names>
+<surname>Wan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Wang</surname>
+</string-name>, et al., “<article-title>Clinical Significance of Radiological Usual Interstitial Pneumonia Pattern in Primary Sjögren Syndrome‐Associated Interstitial Lung Disease</article-title>,” <source>Frontiers in Immunology</source>
+<volume>17</volume> (<year>2026</year>): <elocation-id>1811649</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2026.1811649</pub-id><pub-id pub-id-type="pmcid">PMC13350474</pub-id><pub-id pub-id-type="pmid">42433365</pub-id></mixed-citation></ref><ref id="iid370547-bib-0020"><label>20</label><mixed-citation publication-type="journal" id="iid370547-cit-0020">
+<string-name name-style="western">
+<given-names>O.</given-names>
+<surname>Berardicurti</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Marino</surname>
+</string-name>, <string-name name-style="western">
+<given-names>I.</given-names>
+<surname>Genovali</surname>
+</string-name>, et al., “<article-title>Interstitial Lung Disease and Pulmonary Damage in Primary Sjögren's Syndrome: A Systematic Review and Meta‐Analysis</article-title>,” <source>Journal of Clinical Medicine</source>
+<volume>12</volume>, no. <issue>7</issue> (<year>2023</year>): <fpage>2586</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/jcm12072586</pub-id><pub-id pub-id-type="pmcid">PMC10095380</pub-id><pub-id pub-id-type="pmid">37048669</pub-id></mixed-citation></ref><ref id="iid370547-bib-0021"><label>21</label><mixed-citation publication-type="journal" id="iid370547-cit-0021">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Zhou</surname>
+</string-name>, <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Ling</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Shi</surname>
+</string-name>, “<article-title>Current State of Signaling Pathways Associated With the Pathogenesis of Idiopathic Pulmonary Fibrosis</article-title>,” <source>Respiratory Research</source>
+<volume>25</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>245</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12931-024-02878-z</pub-id><pub-id pub-id-type="pmcid">PMC11184855</pub-id><pub-id pub-id-type="pmid">38886743</pub-id></mixed-citation></ref><ref id="iid370547-bib-0022"><label>22</label><mixed-citation publication-type="journal" id="iid370547-cit-0022">
+<string-name name-style="western">
+<given-names>J. H.</given-names>
+<surname>Lee</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J. H.</given-names>
+<surname>Jang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Lee</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Her</surname>
+</string-name>, “<article-title>Immunopathogenic Mechanisms in Connective Tissue Disease‐Associated Interstitial Lung Disease: Incessant Loop of Immunity to Fibrosis</article-title>,” <source>International Journal of Molecular Sciences</source>
+<volume>26</volume>, no. <issue>24</issue> (<year>2025</year>): <elocation-id>12126</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/ijms262412126</pub-id><pub-id pub-id-type="pmcid">PMC12732998</pub-id><pub-id pub-id-type="pmid">41465549</pub-id></mixed-citation></ref><ref id="iid370547-bib-0023"><label>23</label><mixed-citation publication-type="journal" id="iid370547-cit-0023">
+<string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Guan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Yi</surname>
+</string-name>, et al., “<article-title>Tissue Macrophages: Origin, Heterogenity, Biological Functions, Diseases and Therapeutic Targets</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>10</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>93</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-025-02124-y</pub-id><pub-id pub-id-type="pmcid">PMC11889221</pub-id><pub-id pub-id-type="pmid">40055311</pub-id></mixed-citation></ref><ref id="iid370547-bib-0024"><label>24</label><mixed-citation publication-type="journal" id="iid370547-cit-0024">
+<string-name name-style="western">
+<given-names>J. V.</given-names>
+<surname>Pugashetti</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Khanna</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E. A.</given-names>
+<surname>Kazerooni</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Oldham</surname>
+</string-name>, “<article-title>Clinically Relevant Biomarkers in Connective Tissue Disease‐Associated Interstitial Lung Disease</article-title>,” <source>Immunology and Allergy Clinics of North America</source>
+<volume>43</volume>, no. <issue>2</issue> (<year>2023</year>): <fpage>411</fpage>–<lpage>433</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.iac.2023.01.012</pub-id><pub-id pub-id-type="pmcid">PMC10584384</pub-id><pub-id pub-id-type="pmid">37055096</pub-id></mixed-citation></ref><ref id="iid370547-bib-0025"><label>25</label><mixed-citation publication-type="journal" id="iid370547-cit-0025">
+<string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Meng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Geng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Chen</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Dai</surname>
+</string-name>, “<article-title>Serum CA125 is Independently Associated With Adverse Outcomes in Primary Sjögren's Syndrome‐Associated Interstitial Lung Disease: A Prospective Multicenter Cohort Study</article-title>,” <source>Respiratory Research</source>
+<volume>27</volume>, no. <issue>1</issue> (<year>2026</year>): <fpage>150</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12931-026-03573-x</pub-id><pub-id pub-id-type="pmcid">PMC13032295</pub-id><pub-id pub-id-type="pmid">41673669</pub-id></mixed-citation></ref><ref id="iid370547-bib-0026"><label>26</label><mixed-citation publication-type="journal" id="iid370547-cit-0026">
+<string-name name-style="western">
+<given-names>J.‐W.</given-names>
+<surname>Kim</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.‐H.</given-names>
+<surname>Ahn</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.‐Y.</given-names>
+<surname>Jung</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.‐H.</given-names>
+<surname>Suh</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J. H.</given-names>
+<surname>Han</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>H.‐A.</given-names>
+<surname>Kim</surname>
+</string-name>, “<article-title>Role of Chemokines CXCL9, CXCL10, CXCL11, and CXCR3 in the Serum and Minor Salivary Gland Tissues of Patients With Sjögren's Syndrome</article-title>,” <source>Clinical and Experimental Medicine</source>
+<volume>24</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>133</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s10238-024-01401-4</pub-id><pub-id pub-id-type="pmcid">PMC11189950</pub-id><pub-id pub-id-type="pmid">38900301</pub-id></mixed-citation></ref><ref id="iid370547-bib-0027"><label>27</label><mixed-citation publication-type="journal" id="iid370547-cit-0027">
+<string-name name-style="western">
+<given-names>M. R.</given-names>
+<surname>Walter</surname>
+</string-name>, “<article-title>The Role of Structure in the Biology of Interferon Signaling</article-title>,” <source>Frontiers in Immunology</source>
+<volume>11</volume> (<year>2020</year>): <elocation-id>606489</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2020.606489</pub-id><pub-id pub-id-type="pmcid">PMC7689341</pub-id><pub-id pub-id-type="pmid">33281831</pub-id></mixed-citation></ref><ref id="iid370547-bib-0028"><label>28</label><mixed-citation publication-type="journal" id="iid370547-cit-0028">
+<string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Boehmer</surname>
+</string-name> and <string-name name-style="western">
+<given-names>I.</given-names>
+<surname>Zanoni</surname>
+</string-name>, “<article-title>Interferons in Health and Disease</article-title>,” <source>Cell</source>
+<volume>188</volume>, no. <issue>17</issue> (<year>2025</year>): <fpage>4480</fpage>–<lpage>4504</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.cell.2025.06.044</pub-id><pub-id pub-id-type="pmcid">PMC12380125</pub-id><pub-id pub-id-type="pmid">40845809</pub-id></mixed-citation></ref><ref id="iid370547-bib-0029"><label>29</label><mixed-citation publication-type="journal" id="iid370547-cit-0029">
+<string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>White</surname>
+</string-name>, <string-name name-style="western">
+<given-names>I.</given-names>
+<surname>Cabrera</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Mei</surname>
+</string-name>, et al., “<article-title>Gut Inflammation Promotes Microbiota‐Specific CD4 T Cell‐Mediated Neuroinflammation</article-title>,” <source>Nature</source>
+<volume>643</volume>, no. <issue>8071</issue> (<year>2025</year>): <fpage>509</fpage>–<lpage>518</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41586-025-09120-w</pub-id><pub-id pub-id-type="pmid">40533562</pub-id></mixed-citation></ref><ref id="iid370547-bib-0030"><label>30</label><mixed-citation publication-type="journal" id="iid370547-cit-0030">
+<string-name name-style="western">
+<given-names>T. C. J.</given-names>
+<surname>Tan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V.</given-names>
+<surname>Kelly</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zou</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Wright</surname>
+</string-name>, <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Ly</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Zamoyska</surname>
+</string-name>, “<article-title>Translation Factor eIF5a is Essential for IFNγ Production and Cell Cycle Regulation in Primary CD8+ T Lymphocytes</article-title>,” <source>Nature Communications</source>
+<volume>13</volume>, no. <issue>1</issue> (<year>2022</year>): <fpage>7796</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41467-022-35252-y</pub-id><pub-id pub-id-type="pmcid">PMC9759561</pub-id><pub-id pub-id-type="pmid">36528626</pub-id></mixed-citation></ref><ref id="iid370547-bib-0031"><label>31</label><mixed-citation publication-type="journal" id="iid370547-cit-0031">
+<string-name name-style="western">
+<given-names>E. Y.</given-names>
+<surname>Kim</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Ner‐Gaon</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Varon</surname>
+</string-name>, et al., “<article-title>Post‐Sepsis Immunosuppression Depends on NKT Cell Regulation of mTOR/IFN‐γ in NK Cells</article-title>,” <source>Journal of Clinical Investigation</source>
+<volume>130</volume>, no. <issue>6</issue> (<year>2020</year>): <fpage>3238</fpage>–<lpage>3252</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1172/JCI128075</pub-id><pub-id pub-id-type="pmcid">PMC7260006</pub-id><pub-id pub-id-type="pmid">32154791</pub-id></mixed-citation></ref><ref id="iid370547-bib-0032"><label>32</label><mixed-citation publication-type="journal" id="iid370547-cit-0032">
+<string-name name-style="western">
+<given-names>C. L.</given-names>
+<surname>Duurland</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S. J.</given-names>
+<surname>Santegoets</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Abdulrahman</surname>
+</string-name>, et al., “<article-title>CD161 Expression and Regulation Defines Rapidly Responding Effector CD4+ T Cells Associated With Improved Survival in HPV16‐associated Tumors</article-title>,” <source>Journal for Immunotherapy of Cancer</source>
+<volume>10</volume>, no. <issue>1</issue> (<year>2022</year>): <elocation-id>e003995</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1136/jitc-2021-003995</pub-id><pub-id pub-id-type="pmcid">PMC8765066</pub-id><pub-id pub-id-type="pmid">35039463</pub-id></mixed-citation></ref><ref id="iid370547-bib-0033"><label>33</label><mixed-citation publication-type="journal" id="iid370547-cit-0033">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Bao</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Liu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Han</surname>
+</string-name>, et al., “<article-title>Identification of IFN‐γ‐producing Innate B Cells</article-title>,” <source>Cell Research</source>
+<volume>24</volume>, no. <issue>2</issue> (<year>2013</year>): <fpage>161</fpage>–<lpage>176</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/cr.2013.155</pub-id><pub-id pub-id-type="pmcid">PMC3915900</pub-id><pub-id pub-id-type="pmid">24296781</pub-id></mixed-citation></ref><ref id="iid370547-bib-0034"><label>34</label><mixed-citation publication-type="journal" id="iid370547-cit-0034">
+<string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Lei</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Xiao</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Chen</surname>
+</string-name>, et al., “<article-title>Augmenting Antitumor Efficacy of Th17‐derived Th1 Cells Through IFN‐γ‐induced Type I Interferon Response Network via IRF7</article-title>,” <source>Proceedings of the National Academy of Sciences</source>
+<volume>121</volume>, no. <issue>47</issue> (<year>2024</year>): <elocation-id>e2412120121</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1073/pnas.2412120121</pub-id><pub-id pub-id-type="pmcid">PMC11588128</pub-id><pub-id pub-id-type="pmid">39541355</pub-id></mixed-citation></ref><ref id="iid370547-bib-0035"><label>35</label><mixed-citation publication-type="journal" id="iid370547-cit-0035">
+<string-name name-style="western">
+<given-names>C. T.</given-names>
+<surname>Ng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L. Y.</given-names>
+<surname>Fong</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>M. N. H.</given-names>
+<surname>Abdullah</surname>
+</string-name>, “<article-title>Interferon‐Gamma (IFN‐γ): Reviewing its Mechanisms and Signaling Pathways on the Regulation of Endothelial Barrier Function</article-title>,” <source>Cytokine</source>
+<volume>166</volume> (<year>2023</year>): <elocation-id>156208</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.cyto.2023.156208</pub-id><pub-id pub-id-type="pmid">37088004</pub-id></mixed-citation></ref><ref id="iid370547-bib-0036"><label>36</label><mixed-citation publication-type="journal" id="iid370547-cit-0036">
+<string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Fu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Xiong</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Sha</surname>
+</string-name>, et al., “<article-title>SEPTIN2 Suppresses an IFN‐γ‐independent, Proinflammatory Macrophage Activation Pathway</article-title>,” <source>Nature Communications</source>
+<volume>14</volume>, no. <issue>1</issue> (<year>2023</year>): <fpage>7441</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41467-023-43283-2</pub-id><pub-id pub-id-type="pmcid">PMC10656488</pub-id><pub-id pub-id-type="pmid">37978190</pub-id></mixed-citation></ref><ref id="iid370547-bib-0037"><label>37</label><mixed-citation publication-type="journal" id="iid370547-cit-0037">
+<string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Morales‐Lange</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Ramírez‐Cepeda</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Schmitt</surname>
+</string-name>, et al., “<article-title>Interferon Gamma Induces the Increase of Cell‐Surface Markers (CD80/86, CD83 and MHC‐II) in Splenocytes From Atlantic Salmon</article-title>,” <source>Frontiers in Immunology</source>
+<volume>12</volume> (<year>2021</year>): <elocation-id>666356</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2021.666356</pub-id><pub-id pub-id-type="pmcid">PMC8155612</pub-id><pub-id pub-id-type="pmid">34054836</pub-id></mixed-citation></ref><ref id="iid370547-bib-0038"><label>38</label><mixed-citation publication-type="journal" id="iid370547-cit-0038">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Chen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. F. U. H.</given-names>
+<surname>Saeed</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Q.</given-names>
+<surname>Liu</surname>
+</string-name>, et al., “<article-title>Macrophages in Immunoregulation and Therapeutics</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>8</volume>, no. <issue>1</issue> (<year>2023</year>): <fpage>207</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-023-01452-1</pub-id><pub-id pub-id-type="pmcid">PMC10200802</pub-id><pub-id pub-id-type="pmid">37211559</pub-id></mixed-citation></ref><ref id="iid370547-bib-0039"><label>39</label><mixed-citation publication-type="journal" id="iid370547-cit-0039">
+<string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Zhu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>N.</given-names>
+<surname>Zhang</surname>
+</string-name>, et al., “<article-title>The Multiple Roles of Interferon Regulatory Factor Family in Health and Disease</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>9</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>282</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-024-01980-4</pub-id><pub-id pub-id-type="pmcid">PMC11486635</pub-id><pub-id pub-id-type="pmid">39384770</pub-id></mixed-citation></ref><ref id="iid370547-bib-0040"><label>40</label><mixed-citation publication-type="journal" id="iid370547-cit-0040">
+<string-name name-style="western">
+<given-names>N.</given-names>
+<surname>Del Papa</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Minniti</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Lorini</surname>
+</string-name>, et al., “<article-title>The Role of Interferons in the Pathogenesis of Sjögren's Syndrome and Future Therapeutic Perspectives</article-title>,” <source>Biomolecules</source>
+<volume>11</volume>, no. <issue>2</issue> (<year>2021</year>): <fpage>251</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/biom11020251</pub-id><pub-id pub-id-type="pmcid">PMC7916411</pub-id><pub-id pub-id-type="pmid">33572487</pub-id></mixed-citation></ref><ref id="iid370547-bib-0041"><label>41</label><mixed-citation publication-type="journal" id="iid370547-cit-0041">
+<string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Shi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.‐X.</given-names>
+<surname>Guo</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.‐L.</given-names>
+<surname>Han</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.‐P.</given-names>
+<surname>Tang</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>G.‐Y.</given-names>
+<surname>Liu</surname>
+</string-name>, “<article-title>Circulating Th2 Cell Reduction and Th1/Th2 Imbalance are Correlated With Primary Sjogren's Syndrome‐Associated Interstitial Lung Disease</article-title>,” <source>Arthritis Research and Therapy</source>
+<volume>24</volume>, no. <issue>1</issue> (<year>2022</year>): <fpage>121</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s13075-022-02811-z</pub-id><pub-id pub-id-type="pmcid">PMC9125859</pub-id><pub-id pub-id-type="pmid">35606782</pub-id></mixed-citation></ref><ref id="iid370547-bib-0042"><label>42</label><mixed-citation publication-type="journal" id="iid370547-cit-0042">
+<string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Sato</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Arakaki</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Tawara</surname>
+</string-name>, et al., “<article-title>Disturbed Natural Killer Cell Homeostasis in the Salivary Gland Enhances Autoimmune Pathology via IFN‐γ in a Mouse Model of Primary Sjögren's Syndrome</article-title>,” <source>Frontiers in Medicine</source>
+<volume>9</volume> (<year>2022</year>): <elocation-id>1036787</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fmed.2022.1036787</pub-id><pub-id pub-id-type="pmcid">PMC9643684</pub-id><pub-id pub-id-type="pmid">36388880</pub-id></mixed-citation></ref><ref id="iid370547-bib-0043"><label>43</label><mixed-citation publication-type="journal" id="iid370547-cit-0043">
+<string-name name-style="western">
+<given-names>E.</given-names>
+<surname>Alspach</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D. M.</given-names>
+<surname>Lussier</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>R. D.</given-names>
+<surname>Schreiber</surname>
+</string-name>, “<article-title>Interferon γ and its Important Roles in Promoting and Inhibiting Spontaneous and Therapeutic Cancer Immunity</article-title>,” <source>Cold Spring Harbor Perspectives in Biology</source>
+<volume>11</volume>, no. <issue>3</issue> (<year>2019</year>): <elocation-id>a028480</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1101/cshperspect.a028480</pub-id><pub-id pub-id-type="pmcid">PMC6396335</pub-id><pub-id pub-id-type="pmid">29661791</pub-id></mixed-citation></ref><ref id="iid370547-bib-0044"><label>44</label><mixed-citation publication-type="journal" id="iid370547-cit-0044">
+<string-name name-style="western">
+<given-names>S. S.</given-names>
+<surname>McCoy</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Parker</surname>
+</string-name>, <string-name name-style="western">
+<given-names>I.</given-names>
+<surname>Gurevic</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Das</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Pennati</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Galipeau</surname>
+</string-name>, “<article-title>Ruxolitinib Inhibits IFNγ‐stimulated Sjögren's Salivary Gland MSC HLA‐DR Expression and Chemokine‐Dependent T Cell Migration</article-title>,” <source>Rheumatology</source>
+<volume>61</volume>, no. <issue>10</issue> (<year>2022</year>): <fpage>4207</fpage>–<lpage>4218</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/rheumatology/keac111</pub-id><pub-id pub-id-type="pmcid">PMC9536796</pub-id><pub-id pub-id-type="pmid">35218354</pub-id></mixed-citation></ref><ref id="iid370547-bib-0045"><label>45</label><mixed-citation publication-type="journal" id="iid370547-cit-0045">
+<string-name name-style="western">
+<given-names>G. M.</given-names>
+<surname>Verstappen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F. G. M.</given-names>
+<surname>Kroese</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Bootsma</surname>
+</string-name>, “<article-title>T Cells in Primary Sjögren's Syndrome: Targets for Early Intervention</article-title>,” <source>Rheumatology</source>
+<volume>60</volume>, no. <issue>7</issue> (<year>2021</year>): <fpage>3088</fpage>–<lpage>3098</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/rheumatology/kez004</pub-id><pub-id pub-id-type="pmcid">PMC8516500</pub-id><pub-id pub-id-type="pmid">30770920</pub-id></mixed-citation></ref><ref id="iid370547-bib-0046"><label>46</label><mixed-citation publication-type="journal" id="iid370547-cit-0046">
+<string-name name-style="western">
+<given-names>M. C.</given-names>
+<surname>Munteanu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Huang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Liang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Sathiaseelan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zeng</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Liu</surname>
+</string-name>, “<article-title>Long Non‐Coding RNA FENDRR Regulates IFNγ‐induced M1 Phenotype in Macrophages</article-title>,” <source>Scientific Reports</source>
+<volume>10</volume>, no. <issue>1</issue> (<year>2020</year>): <elocation-id>13672</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41598-020-70633-7</pub-id><pub-id pub-id-type="pmcid">PMC7426844</pub-id><pub-id pub-id-type="pmid">32792604</pub-id></mixed-citation></ref><ref id="iid370547-bib-0047"><label>47</label><mixed-citation publication-type="journal" id="iid370547-cit-0047">
+<string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Hu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.‐H.</given-names>
+<surname>Liu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Lei</surname>
+</string-name>, et al., “<article-title>Metabolic Regulation of the Immune System in Health and Diseases: Mechanisms and Interventions</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>9</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>268</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-024-01954-6</pub-id><pub-id pub-id-type="pmcid">PMC11461632</pub-id><pub-id pub-id-type="pmid">39379377</pub-id></mixed-citation></ref><ref id="iid370547-bib-0048"><label>48</label><mixed-citation publication-type="journal" id="iid370547-cit-0048">
+<string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Quiroga</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Sanhueza</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Sepúlveda</surname>
+</string-name>, et al., “<article-title>CXCL9 and CXCL10 Support the Exacerbated Humoral Response in Recovered COVID‐19 Patients Who Developed Acute Respiratory Distress Syndrome by Promoting Plasma Cell Differentiation, Whereas CXCL9 Also Induces CD40L and CXCR3 Upregulation on T Helper Cells</article-title>,” <source>Frontiers in Immunology</source>
+<volume>16</volume> (<year>2025</year>): <elocation-id>1684704</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2025.1684704</pub-id><pub-id pub-id-type="pmcid">PMC12711852</pub-id><pub-id pub-id-type="pmid">41425601</pub-id></mixed-citation></ref><ref id="iid370547-bib-0049"><label>49</label><mixed-citation publication-type="journal" id="iid370547-cit-0049">
+<string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Chen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Li</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Li</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Liu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Su</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Ji</surname>
+</string-name>, “<article-title>Implications of IFNγ SNP rs2069705 in Primary Sjögren's Syndrome: Transcriptional Activation and B Cell Infiltration</article-title>,” <source>American Journal of Physiology‐Cell Physiology</source>
+<volume>326</volume>, no. <issue>5</issue> (<year>2024</year>): <fpage>C1494</fpage>–<lpage>C1504</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1152/ajpcell.00661.2023</pub-id><pub-id pub-id-type="pmcid">PMC11371360</pub-id><pub-id pub-id-type="pmid">38406824</pub-id></mixed-citation></ref><ref id="iid370547-bib-0050"><label>50</label><mixed-citation publication-type="journal" id="iid370547-cit-0050">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Walczak</surname>
+</string-name>, “<article-title>Dysfunction of Regulatory T Cells: The Fundamental Underlying Mechanisms Underpinning Autoimmune Diseases</article-title>,” <source>Science Insights</source>
+<volume>46</volume>, no. <issue>3</issue> (<year>2025</year>): <fpage>1777</fpage>–<lpage>1786</lpage>.</mixed-citation></ref><ref id="iid370547-bib-0051"><label>51</label><mixed-citation publication-type="journal" id="iid370547-cit-0051">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Jia</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Guo</surname>
+</string-name>, et al., “<article-title>Reduced Circulating Regulatory T Cells in Primary Sjögren's Syndrome: The Contribution of Enhanced Apoptosis and Impaired Survival</article-title>,” <source>Frontiers in Immunology</source>
+<volume>16</volume> (<year>2025</year>): <elocation-id>1603305</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2025.1603305</pub-id><pub-id pub-id-type="pmcid">PMC12411454</pub-id><pub-id pub-id-type="pmid">40918139</pub-id></mixed-citation></ref><ref id="iid370547-bib-0052"><label>52</label><mixed-citation publication-type="journal" id="iid370547-cit-0052">
+<string-name name-style="western">
+<given-names>G. M.</given-names>
+<surname>Verstappen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Pringle</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Bootsma</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>F. G. M.</given-names>
+<surname>Kroese</surname>
+</string-name>, “<article-title>Epithelial–Immune Cell Interplay in Primary Sjögren Syndrome Salivary Gland Pathogenesis</article-title>,” <source>Nature Reviews Rheumatology</source>
+<volume>17</volume>, no. <issue>6</issue> (<year>2021</year>): <fpage>333</fpage>–<lpage>348</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41584-021-00605-2</pub-id><pub-id pub-id-type="pmcid">PMC8081003</pub-id><pub-id pub-id-type="pmid">33911236</pub-id></mixed-citation></ref><ref id="iid370547-bib-0053"><label>53</label><mixed-citation publication-type="journal" id="iid370547-cit-0053">
+<string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Wu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Wu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Wang</surname>
+</string-name>, et al., “<article-title>Application of Imaging Mass Cytometry for Spatially Profiling the Microenvironment of Salivary Glands in Primary Sjögren's Syndrome</article-title>,” <source>Cell Death and Disease</source>
+<volume>16</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>392</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41419-025-07717-7</pub-id><pub-id pub-id-type="pmcid">PMC12084299</pub-id><pub-id pub-id-type="pmid">40379615</pub-id></mixed-citation></ref><ref id="iid370547-bib-0054"><label>54</label><mixed-citation publication-type="journal" id="iid370547-cit-0054">
+<string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Arce‐Franco</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Dominguez‐Luis</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M. K.</given-names>
+<surname>Pec</surname>
+</string-name>, et al., “<article-title>Functional Effects of Proinflammatory Factors Present in Sjögren's Syndrome Salivary Microenvironment in an In Vitro Model of Human Salivary Gland</article-title>,” <source>Scientific Reports</source>
+<volume>7</volume>, no. <issue>1</issue> (<year>2017</year>): <elocation-id>11897</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41598-017-12282-x</pub-id><pub-id pub-id-type="pmcid">PMC5605687</pub-id><pub-id pub-id-type="pmid">28928382</pub-id></mixed-citation></ref><ref id="iid370547-bib-0055"><label>55</label><mixed-citation publication-type="journal" id="iid370547-cit-0055">
+<string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Wen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Q.</given-names>
+<surname>Lan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Ni</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. S. T.</given-names>
+<surname>Wong</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Liu</surname>
+</string-name>, “<article-title>Interferon Signaling Pathways in Health and Disease</article-title>,” <source>Molecular Biomedicine</source>
+<volume>6</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>135</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s43556-025-00381-5</pub-id><pub-id pub-id-type="pmcid">PMC12686292</pub-id><pub-id pub-id-type="pmid">41359111</pub-id></mixed-citation></ref><ref id="iid370547-bib-0056"><label>56</label><mixed-citation publication-type="journal" id="iid370547-cit-0056">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Lv</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Qi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J. J.</given-names>
+<surname>Babon</surname>
+</string-name>, et al., “<article-title>The JAK‐STAT Pathway: From Structural Biology to Cytokine Engineering</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>9</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>221</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-024-01934-w</pub-id><pub-id pub-id-type="pmcid">PMC11339341</pub-id><pub-id pub-id-type="pmid">39169031</pub-id></mixed-citation></ref><ref id="iid370547-bib-0057"><label>57</label><mixed-citation publication-type="journal" id="iid370547-cit-0057">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Zou</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Huang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Sun</surname>
+</string-name>, et al., “<article-title>The Role of IFN‐γ/CXCL10 Axis in Mycoplasma Pneumonia Infection</article-title>,” <source>Scientific Reports</source>
+<volume>15</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>2671</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41598-024-84969-x</pub-id><pub-id pub-id-type="pmcid">PMC11751459</pub-id><pub-id pub-id-type="pmid">39837900</pub-id></mixed-citation></ref><ref id="iid370547-bib-0058"><label>58</label><mixed-citation publication-type="journal" id="iid370547-cit-0058">
+<string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Montero</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Milara</surname>
+</string-name>, <string-name name-style="western">
+<given-names>I.</given-names>
+<surname>Roger</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Cortijo</surname>
+</string-name>, “<article-title>Role of JAK/STAT in Interstitial Lung Diseases; Molecular and Cellular Mechanisms</article-title>,” <source>International Journal of Molecular Sciences</source>
+<volume>22</volume>, no. <issue>12</issue> (<year>2021</year>): <fpage>6211</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/ijms22126211</pub-id><pub-id pub-id-type="pmcid">PMC8226626</pub-id><pub-id pub-id-type="pmid">34207510</pub-id></mixed-citation></ref><ref id="iid370547-bib-0059"><label>59</label><mixed-citation publication-type="journal" id="iid370547-cit-0059">
+<string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Imran</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. S.</given-names>
+<surname>Alshrari</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Khan</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>A. R.</given-names>
+<surname>Alzahrani</surname>
+</string-name>, “<article-title>IFN‐γ‐Driven Macrophage Responses in the Immunity to Mycobacterium Tuberculosis and Mycobacterium Leprae</article-title>,” <source>Frontiers in Cellular and Infection Microbiology</source>
+<volume>15</volume> (<year>2025</year>): <elocation-id>1679691</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fcimb.2025.1679691</pub-id><pub-id pub-id-type="pmcid">PMC12644087</pub-id><pub-id pub-id-type="pmid">41306590</pub-id></mixed-citation></ref><ref id="iid370547-bib-0060"><label>60</label><mixed-citation publication-type="journal" id="iid370547-cit-0060">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Li</surname>
+</string-name>, <string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Zhu</surname>
+</string-name>, et al., “<article-title>STAT1 Mediates the Pro‐Inflammatory Role of GBP5 in Colitis</article-title>,” <source>Communications Biology</source>
+<volume>8</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>385</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s42003-025-07843-0</pub-id><pub-id pub-id-type="pmcid">PMC11889220</pub-id><pub-id pub-id-type="pmid">40055493</pub-id></mixed-citation></ref><ref id="iid370547-bib-0061"><label>61</label><mixed-citation publication-type="journal" id="iid370547-cit-0061">
+<string-name name-style="western">
+<given-names>S. A.</given-names>
+<surname>Groten</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E. R.</given-names>
+<surname>Smit</surname>
+</string-name>, <string-name name-style="western">
+<given-names>E. F. J.</given-names>
+<surname>Janssen</surname>
+</string-name>, et al., “<article-title>Multi‐Omics Delineation of Cytokine‐Induced Endothelial Inflammatory States</article-title>,” <source>Communications Biology</source>
+<volume>6</volume>, no. <issue>1</issue> (<year>2023</year>): <fpage>525</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s42003-023-04897-w</pub-id><pub-id pub-id-type="pmcid">PMC10184633</pub-id><pub-id pub-id-type="pmid">37188730</pub-id></mixed-citation></ref><ref id="iid370547-bib-0062"><label>62</label><mixed-citation publication-type="journal" id="iid370547-cit-0062">
+<string-name name-style="western">
+<given-names>K. P.</given-names>
+<surname>Michalak</surname>
+</string-name> and <string-name name-style="western">
+<given-names>A. Z.</given-names>
+<surname>Michalak</surname>
+</string-name>, “<article-title>Understanding Chronic Inflammation: Couplings Between Cytokines, ROS, NO, Cai2+, HIF‐1α, Nrf2 and Autophagy</article-title>,” <source>Frontiers in Immunology</source>
+<volume>16</volume> (<year>2025</year>): <elocation-id>1558263</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2025.1558263</pub-id><pub-id pub-id-type="pmcid">PMC12012389</pub-id><pub-id pub-id-type="pmid">40264757</pub-id></mixed-citation></ref><ref id="iid370547-bib-0063"><label>63</label><mixed-citation publication-type="journal" id="iid370547-cit-0063">
+<string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Zhao</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zhang</surname>
+</string-name>, et al., “<article-title>Effects of IFN‐γ on the Immunological Microenvironment and TAM Polarity in Stage IA Non‐Small Cell Lung Cancer and its Mechanisms</article-title>,” <source>BMC Pulmonary Medicine</source>
+<volume>24</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>46</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12890-023-02809-6</pub-id><pub-id pub-id-type="pmcid">PMC10802021</pub-id><pub-id pub-id-type="pmid">38254043</pub-id></mixed-citation></ref><ref id="iid370547-bib-0064"><label>64</label><mixed-citation publication-type="journal" id="iid370547-cit-0064">
+<string-name name-style="western">
+<given-names>K.</given-names>
+<surname>Sri‐ngern‐ngam</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P.</given-names>
+<surname>Keawvilai</surname>
+</string-name>, <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Pisitkun</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Palaga</surname>
+</string-name>, “<article-title>Upregulation of Programmed Cell Death 1 by Interferon Gamma and its Biological Functions in Human Monocytes</article-title>,” <source>Biochemistry and Biophysics Reports</source>
+<volume>32</volume> (<year>2022</year>): <elocation-id>101369</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.bbrep.2022.101369</pub-id><pub-id pub-id-type="pmcid">PMC9578978</pub-id><pub-id pub-id-type="pmid">36275930</pub-id></mixed-citation></ref><ref id="iid370547-bib-0065"><label>65</label><mixed-citation publication-type="journal" id="iid370547-cit-0065">
+<string-name name-style="western">
+<given-names>M. A.</given-names>
+<surname>Bacalao</surname>
+</string-name> and <string-name name-style="western">
+<given-names>A. B.</given-names>
+<surname>Satterthwaite</surname>
+</string-name>, “<article-title>Recent Advances in Lupus B Cell Biology: PI3K, IFNγ, and Chromatin</article-title>,” <source>Frontiers in Immunology</source>
+<volume>11</volume> (<year>2021</year>): <elocation-id>615673</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2020.615673</pub-id><pub-id pub-id-type="pmcid">PMC7841329</pub-id><pub-id pub-id-type="pmid">33519824</pub-id></mixed-citation></ref><ref id="iid370547-bib-0066"><label>66</label><mixed-citation publication-type="journal" id="iid370547-cit-0066">
+<string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Hansen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>P. E.</given-names>
+<surname>Lipsky</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Dörner</surname>
+</string-name>, “<article-title>B Cells in Sjögren's Syndrome: Indications for Disturbed Selection and Differentiation in Ectopic Lymphoid Tissue</article-title>,” <source>Arthritis Research and Therapy</source>
+<volume>9</volume>, no. <issue>4</issue> (<year>2007</year>): <fpage>218</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/ar2210</pub-id><pub-id pub-id-type="pmcid">PMC2206371</pub-id><pub-id pub-id-type="pmid">17697366</pub-id></mixed-citation></ref><ref id="iid370547-bib-0067"><label>67</label><mixed-citation publication-type="journal" id="iid370547-cit-0067">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Cui</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Zhang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Wang</surname>
+</string-name>, et al., “<article-title>Exploring the Shared Molecular Mechanisms Between Systemic Lupus Erythematosus and Primary Sjögren's Syndrome Based on Integrated Bioinformatics and Single‐Cell RNA‐Seq Analysis</article-title>,” <source>Frontiers in Immunology</source>
+<volume>14</volume> (<year>2023</year>): <elocation-id>1212330</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fimmu.2023.1212330</pub-id><pub-id pub-id-type="pmcid">PMC10442653</pub-id><pub-id pub-id-type="pmid">37614232</pub-id></mixed-citation></ref><ref id="iid370547-bib-0068"><label>68</label><mixed-citation publication-type="journal" id="iid370547-cit-0068">
+<string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Hu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>li</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Fu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zhao</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>W.</given-names>
+<surname>Wang</surname>
+</string-name>, “<article-title>The JAK/STAT Signaling Pathway: From Bench to Clinic</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>6</volume>, no. <issue>1</issue> (<year>2021</year>): <fpage>402</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-021-00791-1</pub-id><pub-id pub-id-type="pmcid">PMC8617206</pub-id><pub-id pub-id-type="pmid">34824210</pub-id></mixed-citation></ref><ref id="iid370547-bib-0069"><label>69</label><mixed-citation publication-type="journal" id="iid370547-cit-0069">
+<string-name name-style="western">
+<given-names>B.</given-names>
+<surname>Xiong</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.‐X.</given-names>
+<surname>Song</surname>
+</string-name>, <string-name name-style="western">
+<given-names>W.‐Y.</given-names>
+<surname>Lan</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Li</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Wang</surname>
+</string-name>, “<article-title>Natural Saponins and Macrophage Polarization: Mechanistic Insights and Therapeutic Perspectives in Disease Management</article-title>,” <source>Frontiers in Pharmacology</source>
+<volume>16</volume> (<year>2025</year>): <elocation-id>1584035</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fphar.2025.1584035</pub-id><pub-id pub-id-type="pmcid">PMC12098594</pub-id><pub-id pub-id-type="pmid">40417220</pub-id></mixed-citation></ref><ref id="iid370547-bib-0070"><label>70</label><mixed-citation publication-type="journal" id="iid370547-cit-0070">
+<string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Southworth</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Metryka</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Lea</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Farrow</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Plumb</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Singh</surname>
+</string-name>, “<article-title>IFN‐γ Synergistically Enhances LPS Signalling in Alveolar Macrophages From COPD Patients and Controls by Corticosteroid‐Resistant STAT1 Activation</article-title>,” <source>British Journal of Pharmacology</source>
+<volume>166</volume>, no. <issue>7</issue> (<year>2012</year>): <fpage>2070</fpage>–<lpage>2083</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/j.1476-5381.2012.01907.x</pub-id><pub-id pub-id-type="pmcid">PMC3402772</pub-id><pub-id pub-id-type="pmid">22352763</pub-id></mixed-citation></ref><ref id="iid370547-bib-0071"><label>71</label><mixed-citation publication-type="journal" id="iid370547-cit-0071">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Yeruva</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Ramadori</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>D.</given-names>
+<surname>Raddatz</surname>
+</string-name>, “<article-title>NF‐κB‐dependent Synergistic Regulation of CXCL10 Gene Expression by IL‐1β and IFN‐γ in Human Intestinal Epithelial Cell Lines</article-title>,” <source>International Journal of Colorectal Disease</source>
+<volume>23</volume>, no. <issue>3</issue> (<year>2007</year>): <fpage>305</fpage>–<lpage>317</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s00384-007-0396-6</pub-id><pub-id pub-id-type="pmcid">PMC2225996</pub-id><pub-id pub-id-type="pmid">18046562</pub-id></mixed-citation></ref><ref id="iid370547-bib-0072"><label>72</label><mixed-citation publication-type="journal" id="iid370547-cit-0072">
+<string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Hu</surname>
+</string-name> and <string-name name-style="western">
+<given-names>L. B.</given-names>
+<surname>Ivashkiv</surname>
+</string-name>, “<article-title>Cross‐Regulation of Signaling Pathways by Interferon‐γ: Implications for Immune Responses and Autoimmune Diseases</article-title>,” <source>Immunity</source>
+<volume>31</volume>, no. <issue>4</issue> (<year>2009</year>): <fpage>539</fpage>–<lpage>550</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.immuni.2009.09.002</pub-id><pub-id pub-id-type="pmcid">PMC2774226</pub-id><pub-id pub-id-type="pmid">19833085</pub-id></mixed-citation></ref><ref id="iid370547-bib-0073"><label>73</label><mixed-citation publication-type="journal" id="iid370547-cit-0073">
+<string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Mao</surname>
+</string-name>, <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Zhao</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>S.‐c</given-names>
+<surname>Sun</surname>
+</string-name>, “<article-title>NF‐κB in Inflammation and Cancer</article-title>,” <source>Cellular and Molecular Immunology</source>
+<volume>22</volume>, no. <issue>8</issue> (<year>2025</year>): <fpage>811</fpage>–<lpage>839</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41423-025-01310-w</pub-id><pub-id pub-id-type="pmcid">PMC12310982</pub-id><pub-id pub-id-type="pmid">40562870</pub-id></mixed-citation></ref><ref id="iid370547-bib-0074"><label>74</label><mixed-citation publication-type="journal" id="iid370547-cit-0074">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Saleem</surname>
+</string-name>, “<article-title>Targeting MAPK Signaling: A Promising Approach for Treating Inflammatory Lung Disease</article-title>,” <source>Pathology ‐ Research and Practice</source>
+<volume>254</volume> (<year>2024</year>): <elocation-id>155122</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.prp.2024.155122</pub-id><pub-id pub-id-type="pmid">38246034</pub-id></mixed-citation></ref><ref id="iid370547-bib-0075"><label>75</label><mixed-citation publication-type="journal" id="iid370547-cit-0075">
+<string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Wu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Chen</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Peng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Sun</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Jin</surname>
+</string-name>, “<article-title>Mechanism and Research Progress of MAPK Signaling Pathway in Myocardial Fibrosis</article-title>,” <source>Frontiers in Cardiovascular Medicine</source>
+<volume>12</volume> (<year>2025</year>): <elocation-id>1667568</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fcvm.2025.1667568</pub-id><pub-id pub-id-type="pmcid">PMC12678242</pub-id><pub-id pub-id-type="pmid">41357083</pub-id></mixed-citation></ref><ref id="iid370547-bib-0076"><label>76</label><mixed-citation publication-type="journal" id="iid370547-cit-0076">
+<string-name name-style="western">
+<given-names>H. S.</given-names>
+<surname>Kim</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D. C.</given-names>
+<surname>Kim</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.‐M.</given-names>
+<surname>Kim</surname>
+</string-name>, et al., “<article-title>STAT1 Deficiency Redirects IFN Signalling Toward Suppression of TLR Response Through a Feedback Activation of STAT3</article-title>,” <source>Scientific Reports</source>
+<volume>5</volume>, no. <issue>1</issue> (<year>2015</year>): <elocation-id>13414</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/srep13414</pub-id><pub-id pub-id-type="pmcid">PMC4547106</pub-id><pub-id pub-id-type="pmid">26299368</pub-id></mixed-citation></ref><ref id="iid370547-bib-0077"><label>77</label><mixed-citation publication-type="journal" id="iid370547-cit-0077">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Bhattacharyya</surname>
+</string-name>, <string-name name-style="western">
+<given-names>U.</given-names>
+<surname>Gutti</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Mercado</surname>
+</string-name>, <string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Moore</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H. B.</given-names>
+<surname>Pollard</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Biswas</surname>
+</string-name>, “<article-title>MAPK Signaling Pathways Regulate IL‐8 mRNA Stability and IL‐8 Protein Expression in Cystic Fibrosis Lung Epithelial Cell Lines</article-title>,” <source>American Journal of Physiology‐Lung Cellular and Molecular Physiology</source>
+<volume>300</volume>, no. <issue>1</issue> (<year>2011</year>): <fpage>L81</fpage>–<lpage>L87</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1152/ajplung.00051.2010</pub-id><pub-id pub-id-type="pmcid">PMC3023294</pub-id><pub-id pub-id-type="pmid">20952496</pub-id></mixed-citation></ref><ref id="iid370547-bib-0078"><label>78</label><mixed-citation publication-type="journal" id="iid370547-cit-0078">
+<string-name name-style="western">
+<given-names>S.</given-names>
+<surname>He</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Liu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Q.</given-names>
+<surname>Luo</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>G.</given-names>
+<surname>Song</surname>
+</string-name>, “<article-title>Tensile Overload Injures Human Alveolar Epithelial Cells Through YAP/F‐Actin/MAPK Signaling</article-title>,” <source>Biomedicines</source>
+<volume>11</volume>, no. <issue>7</issue> (<year>2023</year>): <fpage>1833</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/biomedicines11071833</pub-id><pub-id pub-id-type="pmcid">PMC10376431</pub-id><pub-id pub-id-type="pmid">37509472</pub-id></mixed-citation></ref><ref id="iid370547-bib-0079"><label>79</label><mixed-citation publication-type="journal" id="iid370547-cit-0079">
+<string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Lee</surname>
+</string-name>, <string-name name-style="western">
+<given-names>D. W.</given-names>
+<surname>Kim</surname>
+</string-name>, <string-name name-style="western">
+<given-names>R.</given-names>
+<surname>Khalmuratova</surname>
+</string-name>, et al., “<article-title>The IFN‐γ–p38, ERK Kinase Axis Exacerbates Neutrophilic Chronic Rhinosinusitis by Inducing the Epithelial‐to‐Mesenchymal Transition</article-title>,” <source>Mucosal Immunology</source>
+<volume>12</volume>, no. <issue>3</issue> (<year>2019</year>): <fpage>601</fpage>–<lpage>611</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41385-019-0149-1</pub-id><pub-id pub-id-type="pmid">30804419</pub-id></mixed-citation></ref><ref id="iid370547-bib-0080"><label>80</label><mixed-citation publication-type="journal" id="iid370547-cit-0080">
+<string-name name-style="western">
+<given-names>C.</given-names>
+<surname>Xue</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Q.</given-names>
+<surname>Chu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Q.</given-names>
+<surname>Shi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Zeng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Lu</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>L.</given-names>
+<surname>Li</surname>
+</string-name>, “<article-title>Wnt Signaling Pathways in Biology and Disease: Mechanisms and Therapeutic Advances</article-title>,” <source>Signal Transduction and Targeted Therapy</source>
+<volume>10</volume>, no. <issue>1</issue> (<year>2025</year>): <fpage>106</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41392-025-02142-w</pub-id><pub-id pub-id-type="pmcid">PMC11968978</pub-id><pub-id pub-id-type="pmid">40180907</pub-id></mixed-citation></ref><ref id="iid370547-bib-0081"><label>81</label><mixed-citation publication-type="journal" id="iid370547-cit-0081">
+<string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Hou</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Feng</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Yang</surname>
+</string-name>, et al., “<article-title>Primary Sjögren's Syndrome: New Perspectives on Salivary Gland Epithelial Cells</article-title>,” <source>European Journal of Medical Research</source>
+<volume>29</volume>, no. <issue>1</issue> (<year>2024</year>): <fpage>371</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s40001-024-01967-5</pub-id><pub-id pub-id-type="pmcid">PMC11253495</pub-id><pub-id pub-id-type="pmid">39014509</pub-id></mixed-citation></ref><ref id="iid370547-bib-0082"><label>82</label><mixed-citation publication-type="journal" id="iid370547-cit-0082">
+<string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Shi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Li</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Luo</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Wei</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Liu</surname>
+</string-name>, “<article-title>Distinct Roles of Wnt/β‐Catenin Signaling in the Pathogenesis of Chronic Obstructive Pulmonary Disease and Idiopathic Pulmonary Fibrosis</article-title>,” <source>Mediators of Inflammation</source>
+<volume>2017</volume> (<year>2017</year>): <fpage>1</fpage>–<lpage>16</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1155/2017/3520581</pub-id><pub-id pub-id-type="pmcid">PMC5447271</pub-id><pub-id pub-id-type="pmid">28588349</pub-id></mixed-citation></ref><ref id="iid370547-bib-0083"><label>83</label><mixed-citation publication-type="journal" id="iid370547-cit-0083">
+<string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Shi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>S.</given-names>
+<surname>Chi</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Xue</surname>
+</string-name>, <string-name name-style="western">
+<given-names>J.</given-names>
+<surname>Yang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Li</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>X.</given-names>
+<surname>Liu</surname>
+</string-name>, “<article-title>Emerging Role and Therapeutic Implication of Wnt Signaling Pathways in Autoimmune Diseases</article-title>,” <source>Journal of Immunology Research</source>
+<volume>2016</volume> (<year>2016</year>): <fpage>1</fpage>–<lpage>18</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1155/2016/9392132</pub-id><pub-id pub-id-type="pmcid">PMC4826689</pub-id><pub-id pub-id-type="pmid">27110577</pub-id></mixed-citation></ref><ref id="iid370547-bib-0084"><label>84</label><mixed-citation publication-type="journal" id="iid370547-cit-0084">
+<string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Liu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Gonzalez De Los Santos</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Hirsch</surname>
+</string-name>, <string-name name-style="western">
+<given-names>Z.</given-names>
+<surname>Wu</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>S. H.</given-names>
+<surname>Phan</surname>
+</string-name>, “<article-title>Noncanonical Wnt Signaling Promotes Myofibroblast Differentiation in Pulmonary Fibrosis</article-title>,” <source>American Journal of Respiratory Cell and Molecular Biology</source>
+<volume>65</volume>, no. <issue>5</issue> (<year>2021</year>): <fpage>489</fpage>–<lpage>499</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1165/rcmb.2020-0499OC</pub-id><pub-id pub-id-type="pmcid">PMC8641847</pub-id><pub-id pub-id-type="pmid">34107237</pub-id></mixed-citation></ref><ref id="iid370547-bib-0085"><label>85</label><mixed-citation publication-type="journal" id="iid370547-cit-0085">
+<string-name name-style="western">
+<given-names>T. W.</given-names>
+<surname>Stone</surname>
+</string-name> and <string-name name-style="western">
+<given-names>R. O.</given-names>
+<surname>Williams</surname>
+</string-name>, “<article-title>Interactions of IDO and the Kynurenine Pathway With Cell Transduction Systems and Metabolism at the Inflammation–Cancer Interface</article-title>,” <source>Cancers</source>
+<volume>15</volume>, no. <issue>11</issue> (<year>2023</year>): <fpage>2895</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/cancers15112895</pub-id><pub-id pub-id-type="pmcid">PMC10251984</pub-id><pub-id pub-id-type="pmid">37296860</pub-id></mixed-citation></ref><ref id="iid370547-bib-0086"><label>86</label><mixed-citation publication-type="journal" id="iid370547-cit-0086">
+<string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Wang</surname>
+</string-name>, <string-name name-style="western">
+<given-names>G.‐R.</given-names>
+<surname>Wu</surname>
+</string-name>, <string-name name-style="western">
+<given-names>H.</given-names>
+<surname>Yue</surname>
+</string-name>, et al., “<article-title>Kynurenine Acts as a Signaling Molecule to Attenuate Pulmonary Fibrosis by Enhancing the AHR‐PTEN Axis</article-title>,” <source>Journal of Advanced Research</source>
+<volume>71</volume> (<year>2025</year>): <fpage>521</fpage>–<lpage>532</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jare.2024.06.017</pub-id><pub-id pub-id-type="pmcid">PMC12126728</pub-id><pub-id pub-id-type="pmid">38906325</pub-id></mixed-citation></ref><ref id="iid370547-bib-0087"><label>87</label><mixed-citation publication-type="journal" id="iid370547-cit-0087">
+<string-name name-style="western">
+<given-names>K.</given-names>
+<surname>Kastrati</surname>
+</string-name>, <string-name name-style="western">
+<given-names>M.</given-names>
+<surname>Sprecher</surname>
+</string-name>, <string-name name-style="western">
+<given-names>F.</given-names>
+<surname>Weber</surname>
+</string-name>, et al., “<article-title>Treatment Patterns, Disease Progression and Survival in Sjogren Disease‐Associated Interstitial Lung Disease: A Multicentre European Cohort Study</article-title>,” <source>Journal of Autoimmunity</source>
+<volume>163</volume> (<year>2026</year>): <elocation-id>103611</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jaut.2026.103611</pub-id><pub-id pub-id-type="pmid">42561460</pub-id></mixed-citation></ref><ref id="iid370547-bib-0088"><label>88</label><mixed-citation publication-type="journal" id="iid370547-cit-0088">
+<string-name name-style="western">
+<given-names>K. R.</given-names>
+<surname>Flaherty</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A. U.</given-names>
+<surname>Wells</surname>
+</string-name>, <string-name name-style="western">
+<given-names>V.</given-names>
+<surname>Cottin</surname>
+</string-name>, et al., “<article-title>Nintedanib in Progressive Fibrosing Interstitial Lung Diseases</article-title>,” <source>New England Journal of Medicine</source>
+<volume>381</volume>, no. <issue>18</issue> (<year>2019</year>): <fpage>1718</fpage>–<lpage>1727</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa1908681</pub-id><pub-id pub-id-type="pmid">31566307</pub-id></mixed-citation></ref><ref id="iid370547-bib-0089"><label>89</label><mixed-citation publication-type="journal" id="iid370547-cit-0089">
+<string-name name-style="western">
+<given-names>T.</given-names>
+<surname>Bobkova</surname>
+</string-name>, <string-name name-style="western">
+<given-names>A.</given-names>
+<surname>Bobkov</surname>
+</string-name>, and <string-name name-style="western">
+<given-names>Y.</given-names>
+<surname>Li</surname>
+</string-name>, “<article-title>Pharmacological Inhibition of the PI3K/AKT/mTOR Pathway in Rheumatoid Arthritis Synoviocytes: A Systematic Review and Meta‐Analysis (Preclinical)</article-title>,” <source>Pharmaceuticals</source>
+<volume>18</volume>, no. <issue>8</issue> (<year>2025</year>): <fpage>1152</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/ph18081152</pub-id><pub-id pub-id-type="pmcid">PMC12388949</pub-id><pub-id pub-id-type="pmid">40872543</pub-id></mixed-citation></ref></ref-list></back></article>

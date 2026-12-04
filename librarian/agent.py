@@ -1282,24 +1282,32 @@ class LibrarianAgent:
         """
         spans = paper.get("evidence_sentences_full_text") or []
         sections = paper.get("evidence_sections") or [""] * len(spans)
+        section_types = paper.get("evidence_section_types") or [""] * len(spans)
         cited = [
-            (span.strip(), section)
-            for span, section in zip(spans, sections)
+            (span.strip(), section, section_type)
+            for span, section, section_type in zip(
+                spans, sections, section_types, strict=True
+            )
             if span and span.strip()
         ]
         abstract = str(paper.get("abstract") or "").strip()
         # Every span the judge cited for this paper — no word cap. Falls back
         # to the abstract as a single span when the judge cited nothing.
         if not cited and abstract:
-            cited = [(abstract, "Abstract")]
+            cited = [(abstract, "Abstract", "abstract")]
         paper_id = _candidate_id(paper)
         # Set on every paper Stage 2 decomposed; a missing key is a wiring bug.
         status = paper["fulltext_status"]
         return {
-            "evidence_snippets": [span for span, _ in cited],
+            "evidence_snippets": [span for span, _, _ in cited],
             # Parallel to evidence_snippets: the section each span was cited
             # from ("Results", "Abstract", "Supplementary: <file> (p. 3)", ...).
-            "evidence_sections": [section for _, section in cited],
+            "evidence_sections": [section for _, section, _ in cited],
+            # Parallel too: what kind of record each span came from, the JATS
+            # sec-type ("results", "" when the article gives none), "abstract"
+            # or "supplementary", so a consumer can filter without parsing
+            # the evidence_sections labels.
+            "evidence_section_types": [section_type for _, _, section_type in cited],
             "paper_id": paper_id,
             "title": str(paper.get("title") or "No title"),
             "authors": str(paper.get("authors") or "Unknown authors"),

@@ -196,7 +196,8 @@ def merge_passages(passage_groups: List[List[Dict[str, Any]]]) -> List[Dict[str,
     :param passage_groups: Passage lists in the order their questions were asked.
     :type passage_groups: list[list[dict[str, Any]]]
     :return: Merged copies; a paper's ``evidence_snippets`` are unioned, each
-        new snippet with its ``evidence_sections`` label.
+        new snippet with its ``evidence_sections`` label and
+        ``evidence_section_types`` type.
     :rtype: list[dict[str, Any]]
     """
     merged: Dict[str, Dict[str, Any]] = {}
@@ -207,20 +208,26 @@ def merge_passages(passage_groups: List[List[Dict[str, Any]]]) -> List[Dict[str,
                 continue
             existing = merged.get(key)
             snippets = passage["evidence_snippets"]
-            # Parallel to the snippets: section labels (supplementary file, page, ...).
+            # Parallel to the snippets: section labels (supplementary file, page, ...)
+            # and section types ("results", "abstract", "supplementary", ...).
             sections = passage["evidence_sections"]
+            section_types = passage["evidence_section_types"]
             if existing is None:
                 # Copied so merging never mutates the per-question record.
                 merged[key] = {
                     **passage,
                     "evidence_snippets": list(snippets),
                     "evidence_sections": list(sections),
+                    "evidence_section_types": list(section_types),
                 }
                 continue
-            for snippet, section in zip(snippets, sections, strict=True):
+            for snippet, section, section_type in zip(
+                snippets, sections, section_types, strict=True
+            ):
                 if snippet not in existing["evidence_snippets"]:
                     existing["evidence_snippets"].append(snippet)
                     existing["evidence_sections"].append(section)
+                    existing["evidence_section_types"].append(section_type)
     return list(merged.values())
 
 
@@ -474,7 +481,8 @@ class ResearchLoop:
             ledger, planning traces and the selected evidence.
         :type result: LoopResult
         :raises ValueError: if *result* is not fresh, if a retriever returns
-            ``evidence_sections`` not aligned with ``evidence_snippets``, or if
+            ``evidence_sections`` or ``evidence_section_types`` not aligned
+            with ``evidence_snippets``, or if
             the planner's reply stays invalid after ``planner_max_retries`` more
             attempts.
         :raises RuntimeError: if the seed retrieval failed, since an empty
@@ -792,18 +800,19 @@ class ResearchLoop:
             error = f"{type(exc).__name__}: {exc}"
             return SearchRecord(round_index, record_kind, question, error=error)
         papers = list(run_result.papers)
-        # merge_passages pairs each snippet with its section label. A retriever
-        # without them is miswired: the run stops at its first question, the
-        # seed, before any planner call is paid for.
-        unaligned = [
-            passage_key(paper)
-            for paper in papers
-            if len(paper["evidence_sections"]) != len(paper["evidence_snippets"])
-        ]
-        if unaligned:
-            raise ValueError(
-                f"evidence_sections not aligned with evidence_snippets: {unaligned}"
-            )
+        # merge_passages pairs each snippet with its section label and type. A
+        # retriever without them is miswired: the run stops at its first
+        # question, the seed, before any planner call is paid for.
+        for parallel in ("evidence_sections", "evidence_section_types"):
+            unaligned = [
+                passage_key(paper)
+                for paper in papers
+                if len(paper[parallel]) != len(paper["evidence_snippets"])
+            ]
+            if unaligned:
+                raise ValueError(
+                    f"{parallel} not aligned with evidence_snippets: {unaligned}"
+                )
         return SearchRecord(
             round_index,
             record_kind,

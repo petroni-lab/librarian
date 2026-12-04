@@ -42,6 +42,7 @@ from librarian.research_loop import (
     ResearchLoop,
     build_retrievers,
 )
+from librarian.supplementary import SUPPLEMENTARY_SECTION_TYPE
 
 # Load LLM_BASE_URL / LLM_MODEL / LLM_API_KEY from a .env file if present.
 load_dotenv()
@@ -219,10 +220,13 @@ def _save_json(
             "snippet": snippet,
         }
         for passage in passages
-        for section, snippet in zip(
-            passage.get("evidence_sections") or [], passage["evidence_snippets"]
+        for section, section_type, snippet in zip(
+            passage["evidence_sections"],
+            passage["evidence_section_types"],
+            passage["evidence_snippets"],
+            strict=True,
         )
-        if section.startswith("Supplementary")
+        if section_type == SUPPLEMENTARY_SECTION_TYPE
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
