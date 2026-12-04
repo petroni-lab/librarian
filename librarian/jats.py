@@ -132,6 +132,8 @@ def _prose_text(element: ET.Element) -> str:
         for child in node:
             if local_name(child.tag) not in {"table", "table-wrap", "fig"}:
                 walk(child)
+            else:
+                parts.append(" ")
             if child.tail:
                 parts.append(child.tail)
 
@@ -165,6 +167,26 @@ def _render_table(table_wrap: ET.Element) -> str:
     return _norm(". ".join(pieces))
 
 
+def _caption_blocks(caption: ET.Element) -> List[str]:
+    # Split on block children (<title>, <p>) so they don't run together,
+    # while preserving direct text and inline tags (<italic>, <bold>, ...).
+    blocks: List[str] = []
+    inline: List[str] = [caption.text] if caption.text else []
+    for sub in caption:
+        if local_name(sub.tag) in {"title", "p"}:
+            if inline:
+                blocks.append(_norm("".join(inline)))
+                inline = []
+            blocks.append(_norm("".join(sub.itertext())))
+        else:
+            inline.append("".join(sub.itertext()))
+        if sub.tail:
+            inline.append(sub.tail)
+    if inline:
+        blocks.append(_norm("".join(inline)))
+    return [block for block in blocks if block]
+
+
 def _render_figure(fig: ET.Element) -> str:
     # Label, then the caption's title and paragraphs, so a cited caption names
     # its figure the way _render_table's header names a table.
@@ -173,18 +195,21 @@ def _render_figure(fig: ET.Element) -> str:
     for child in fig:
         name = local_name(child.tag)
         if name == "label":
-            # "Figure 1." and "Figure 1:" labels exist; the ". " below ends it.
-            label = _norm("".join(child.itertext())).rstrip(".:")
+            # "Figure 1." and "Figure 1:" labels exist; ": " below ends it.
+            label = _norm("".join(child.itertext())).rstrip(".: ")
         elif name == "caption":
-            # Each block on its own, so "Title." and "Text." don't run together.
-            caption_blocks = [_norm("".join(block.itertext())) for block in child]
-            if not len(child):
-                caption_blocks = [_norm("".join(child.itertext()))]
-    caption = _norm(" ".join(caption_blocks))
+            caption_blocks.extend(_caption_blocks(child))
     # A figure with no caption text is a bare graphic: nothing to cite.
-    if not caption:
+    if not caption_blocks:
         return ""
-    return ". ".join(part for part in (label, caption) if part)
+    # Separate blocks cleanly when a <title> omits a trailing period.
+    caption_parts = [
+        block if block[-1] in ".!?:" else f"{block}." for block in caption_blocks[:-1]
+    ] + caption_blocks[-1:]
+    caption = " ".join(caption_parts)
+    # ": " keeps the label attached to the opening sentence in pySBD (a "."
+    # splits "Figure 1." into its own sentence, which the judge can omit).
+    return ": ".join(part for part in (label, caption) if part)
 
 
 def extract_body_paragraphs(xml_text: str) -> List[Dict[str, str]]:

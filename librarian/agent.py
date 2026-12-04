@@ -732,7 +732,7 @@ class _Sentence:
     source_paragraph_index: int  # paragraph position within the source paper
     source_word_start: int  # selected interval position within the source paragraph
     section_title: str = ""  # e.g. "Results", "Abstract", "Supplementary: Table S1"
-    section_type: str = ""  # JATS sec-type, "abstract" or "supplementary"
+    section_type: str = ""  # JATS sec-type, "abstract", "fig-caption" or "supplementary"
 
 
 def _build_sentence_items(
