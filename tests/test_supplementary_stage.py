@@ -107,11 +107,29 @@ def test_a_cited_supplementary_span_is_appended_to_the_kept_papers_evidence():
 
 
 def test_each_snippet_carries_its_section_type():
-    # A consumer tells a supplementary span from body prose by its type, without
-    # parsing the "Supplementary: <file>" label in evidence_sections.
+    # A consumer tells abstract, JATS sec-type, untyped body and supplementary
+    # spans apart by type without parsing evidence_sections labels.
     source = _Source([_record("Table S2: fins regrew 95% by day 14 CITE.")])
+    source.papers[0]["abstract"] = "Zebrafish fins regrow rapidly CITE."
+    source.fulltexts["PMC1"] = Fulltext(
+        "PMC1",
+        xml=(
+            "<article><body>"
+            '<sec sec-type="results"><title>Results</title>'
+            "<p>Zebrafish fin regrowth reached 90% CITE.</p></sec>"
+            "<p>Untyped zebrafish fin finding CITE.</p>"
+            "</body><back><supplementary-material/></back></article>"
+        ),
+        status=200,
+    )
     [passage] = _run(source).papers
-    assert passage["evidence_section_types"] == ["", "supplementary"]
+    assert passage["evidence_section_types"] == [
+        "abstract",
+        "results",
+        "",
+        "supplementary",
+    ]
+
 
 def test_a_failed_supplementary_judge_keeps_stage_3s_evidence():
     source = _Source([_record("Table S2: fins regrew 95% by day 14 CITE.")])

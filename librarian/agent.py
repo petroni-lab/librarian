@@ -1285,7 +1285,9 @@ class LibrarianAgent:
         section_types = paper.get("evidence_section_types") or [""] * len(spans)
         cited = [
             (span.strip(), section, section_type)
-            for span, section, section_type in zip(spans, sections, section_types)
+            for span, section, section_type in zip(
+                spans, sections, section_types, strict=True
+            )
             if span and span.strip()
         ]
         abstract = str(paper.get("abstract") or "").strip()
