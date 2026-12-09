@@ -8,9 +8,10 @@ real and has to land where it landed when recorded: sub-query parsing and
 validation, Stage 2's thread fan-out, BM25 ranking and paragraph merging, Stage 3's
 sentence registry, batching and span regrouping, and evidence extraction.
 
-Only ``test_run_reproduces_recorded_evidence`` states the contract. Every other
-test narrows down *where* the pipeline diverged when that one fails, so a
-regression names its stage instead of dumping a final diff.
+Only ``test_run_reproduces_recorded_evidence`` and its concurrent twin,
+``test_concurrent_runs_each_reproduce_recorded_evidence``, state the contract.
+Every other test narrows down *where* the pipeline diverged when the first one
+fails, so a regression names its stage instead of dumping a final diff.
 
 To refresh a case after an intended change, re-record it:
 
@@ -24,6 +25,7 @@ import copy
 import re
 import threading
 from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -256,6 +258,55 @@ def test_run_reproduces_recorded_evidence(replayed: ReplayedRun) -> None:
     actual = replayed.evidence
     expected = replayed.case.expected(fixture_replay.EVIDENCE_FILE)
     assert actual == expected
+
+
+# Runs started together on one agent. Two already collided in every attempt on a
+# shared sentence splitter; four keep that true on a runner that schedules threads
+# differently.
+_CONCURRENT_RUNS = 4
+
+
+def test_concurrent_runs_each_reproduce_recorded_evidence(
+    case: fixture_replay.RecordedCase,
+) -> None:
+    """Runs sharing one agent each still return the recorded evidence.
+
+    One agent instance serves concurrent calls, so a run's result must not depend
+    on what another run does at the same time. Every run waits at progress step 2
+    until all of them have pooled their paragraphs, so their Stage 3 sentence
+    splitting overlaps: state shared between runs there would drop sentences, and
+    the judge would cite whole paragraphs or miss sentences it cited when recorded.
+    """
+    calls = ReplayedCalls()
+    agent = fixture_replay.build_agent(
+        case,
+        llm_client=ReplayLLM(case, calls),
+        literature_source=ReplaySource(case, calls),
+    )
+    # The timeout ends the test if a run fails before step 2 and never arrives.
+    stage3_start = threading.Barrier(_CONCURRENT_RUNS, timeout=60)
+
+    def start_stage3_together(step: int) -> None:
+        """Hold each run at step 2 (paragraphs pooled) until every run is there."""
+        if step == 2:
+            stage3_start.wait()
+
+    def run_once(_: int) -> list[dict[str, Any]]:
+        """One full run on the shared agent; its evidence."""
+        result = agent.run(case.query, progress_callback=start_stage3_together)
+        return result.papers
+
+    try:
+        with ThreadPoolExecutor(max_workers=_CONCURRENT_RUNS) as pool:
+            results = list(pool.map(run_once, range(_CONCURRENT_RUNS)))
+    except fixture_replay.MissingRecording as gap:
+        # A run that asked for an unrecorded judge batch split its sentences
+        # differently from the recorded run.
+        pytest.fail(str(gap), pytrace=False)
+
+    expected = case.expected(fixture_replay.EVIDENCE_FILE)
+    for evidence in results:
+        assert evidence == expected
 
 
 def test_stage1_planning_matches_recording(replayed: ReplayedRun) -> None:

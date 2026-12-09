@@ -704,17 +704,17 @@ def _chunk_paragraphs(
     return chunked
 
 
-# One reusable segmenter; sentence splitting runs single-threaded, so a shared
-# instance is safe. clean=False keeps the text verbatim so cited sentences map
-# back to the source exactly.
-_SENTENCE_SEGMENTER = pysbd.Segmenter(language="en", clean=False)
-
-
 def _split_sentences(text: str) -> List[str]:
     """Split text into sentences with pySBD (handles ``Dr.``, ``e.g.``, etc.)."""
     if not (text or "").strip():
         return []
-    return [s.strip() for s in _SENTENCE_SEGMENTER.segment(text) if s.strip()]
+    # A new segmenter per call: segment() keeps the text it splits on the instance
+    # and looks each sentence up in it, so one shared by concurrent runs drops
+    # sentences. Building one costs far less than segmenting. clean=False keeps the
+    # text verbatim so cited sentences map back to the source exactly.
+    segmenter = pysbd.Segmenter(language="en", clean=False)
+    sentences = segmenter.segment(text)
+    return [s.strip() for s in sentences if s.strip()]
 
 
 def _sentence_suffix(idx: int) -> str:
