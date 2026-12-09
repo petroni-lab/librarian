@@ -12,6 +12,7 @@ import requests
 from librarian.llm_client import LLMClient, LLMRequestError
 
 
+# Stands in for requests.Response: the status, JSON body and text LLMClient reads.
 class _FakeResponse:
     def __init__(self, status_code: int, body: dict[str, Any]) -> None:
         self.status_code = status_code
@@ -40,7 +41,9 @@ def test_concurrent_400_for_same_rejected_param_retries_every_in_flight_call(
     seen_payloads: list[dict[str, Any]] = []
     lock = threading.Lock()
 
-    def fake_post(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int):
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: int
+    ) -> _FakeResponse:
         del url, headers, timeout
         with lock:
             seen_payloads.append(dict(json))
@@ -98,7 +101,9 @@ def test_400_for_param_not_sent_does_not_retry(
     client = LLMClient(base_url="http://example.test/v1", model_name="test-model")
     attempts = 0
 
-    def always_400(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int):
+    def always_400(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: int
+    ) -> _FakeResponse:
         del url, headers, json, timeout
         nonlocal attempts
         attempts += 1
