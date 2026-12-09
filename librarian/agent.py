@@ -342,6 +342,8 @@ def _load_bm25_stemmer() -> Optional[Callable[[Iterable[str]], List[str]]]:
 
     local = threading.local()
 
+    # Stem with this thread's own Stemmer, built on the thread's first call and
+    # reused after, so its word cache stays warm across that thread's rankings.
     def stem_words(words: Iterable[str]) -> List[str]:
         stemmer = getattr(local, "stemmer", None)
         if stemmer is None:
