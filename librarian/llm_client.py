@@ -17,6 +17,7 @@ import json
 import os
 import random
 import re
+import threading
 import time
 from typing import Any, List, Optional
 
@@ -90,7 +91,8 @@ class LLMClient:
         self.reasoning_effort = os.getenv("LLM_REASONING_EFFORT")
 
         # Optional sampling parameters this endpoint has rejected with a 400.
-        self._unsupported: set = set()
+        self._unsupported: set[str] = set()
+        self._unsupported_lock = threading.Lock()
 
         effort_note = (
             f" reasoning_effort={self.reasoning_effort}"
@@ -165,10 +167,14 @@ class LLMClient:
 
         last_exception = None
         for attempt in range(self.MAX_RETRIES):
+            with self._unsupported_lock:
+                sent_optional = {
+                    k: v for k, v in optional.items() if k not in self._unsupported
+                }
             payload = {
                 "model": self.model_name,
                 "messages": messages,
-                **{k: v for k, v in optional.items() if k not in self._unsupported},
+                **sent_optional,
             }
             try:
                 response = requests.post(
@@ -176,7 +182,7 @@ class LLMClient:
                 )
                 if response.status_code == 400:
                     last_exception = Exception(f"400: {response.text[:200]}")
-                    if self._drop_rejected_param(response, optional):
+                    if self._drop_rejected_param(response, sent_optional):
                         continue  # same request, minus the rejected parameter
                 if response.status_code == 429:
                     last_exception = Exception(f"429: {response.text[:200]}")
@@ -210,10 +216,12 @@ class LLMClient:
             f"LLM API request failed after {self.MAX_RETRIES} retries: {last_exception}"
         )
 
-    def _drop_rejected_param(self, response: Any, optional: dict) -> bool:
+    def _drop_rejected_param(
+        self, response: Any, sent_optional: dict[str, Any]
+    ) -> bool:
         """Given a 400 code, mark the parameter the endpoint complained about as
-        unsupported. Returns True if something was dropped and the request is
-        worth retrying, False to let the 400 surface to the caller."""
+        unsupported. Returns True if that parameter was sent in this attempt (so
+        retrying omits it), False to let the 400 surface to the caller."""
         try:
             error = (response.json() or {}).get("error") or {}
         except ValueError:
@@ -221,17 +229,20 @@ class LLMClient:
 
         message = str(error.get("message") or "")
         param = error.get("param")
-        if param not in optional:
-            param = next((k for k in optional if f"'{k}'" in message), None)
+        if param not in sent_optional:
+            param = next((k for k in sent_optional if f"'{k}'" in message), None)
 
-        if param is None or param in self._unsupported:
+        if param is None:
             return False
 
-        self._unsupported.add(param)
-        print(
-            f"LLMClient: {self.model_name} rejected '{param}' "
-            f"({message[:120]}); retrying without it"
-        )
+        with self._unsupported_lock:
+            newly_dropped = param not in self._unsupported
+            self._unsupported.add(param)
+        if newly_dropped:
+            print(
+                f"LLMClient: {self.model_name} rejected '{param}' "
+                f"({message[:120]}); retrying without it"
+            )
         return True
 
     @staticmethod
