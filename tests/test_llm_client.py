@@ -118,3 +118,42 @@ def test_400_for_param_not_sent_does_not_retry(
         client.chat_completion([{"role": "user", "content": "q"}])
 
     assert attempts == expected_attempts
+
+
+def test_400_for_dropped_param_keeps_other_params_mentioned_in_message(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An explicit rejection of an omitted field must not disable temperature."""
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    client = LLMClient(base_url="http://example.test/v1", model_name="test-model")
+    seen_payloads: list[dict[str, Any]] = []
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: int
+    ) -> _FakeResponse:
+        del url, headers, timeout
+        seen_payloads.append(json)
+        if json["messages"][0]["content"] == "next question":
+            return _FakeResponse(200, {"choices": [{"message": {"content": "ok"}}]})
+        return _FakeResponse(
+            400,
+            {
+                "error": {
+                    "param": "reasoning_effort",
+                    "message": "Unsupported 'reasoning_effort'. Use 'temperature'.",
+                }
+            },
+        )
+
+    monkeypatch.setattr("librarian.llm_client.requests.post", fake_post)
+
+    with pytest.raises(LLMRequestError):
+        client.chat_completion([{"role": "user", "content": "first question"}])
+
+    assert len(seen_payloads) == 2
+    assert "reasoning_effort" not in seen_payloads[-1]
+    reply = client.chat_completion(
+        [{"role": "user", "content": "next question"}], temperature=0.2
+    )
+    assert reply == "ok"
+    assert seen_payloads[-1]["temperature"] == 0.2

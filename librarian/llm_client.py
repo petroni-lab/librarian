@@ -182,7 +182,7 @@ class LLMClient:
                 )
                 if response.status_code == 400:
                     last_exception = Exception(f"400: {response.text[:200]}")
-                    if self._drop_rejected_param(response, sent_optional):
+                    if self._drop_rejected_param(response, optional, sent_optional):
                         continue  # same request, minus the rejected parameter
                 if response.status_code == 429:
                     last_exception = Exception(f"429: {response.text[:200]}")
@@ -217,7 +217,10 @@ class LLMClient:
         )
 
     def _drop_rejected_param(
-        self, response: Any, sent_optional: dict[str, Any]
+        self,
+        response: requests.Response,
+        optional: dict[str, Any],
+        sent_optional: dict[str, Any],
     ) -> bool:
         """Given a 400 code, mark the parameter the endpoint complained about as
         unsupported. Returns True if that parameter was sent in this attempt (so
@@ -229,10 +232,11 @@ class LLMClient:
 
         message = str(error.get("message") or "")
         param = error.get("param")
-        if param not in sent_optional:
-            param = next((k for k in sent_optional if f"'{k}'" in message), None)
+        # A known error.param takes precedence over other fields mentioned in prose.
+        if param not in optional:
+            param = next((k for k in optional if f"'{k}'" in message), None)
 
-        if param is None:
+        if param not in sent_optional:
             return False
 
         with self._unsupported_lock:
