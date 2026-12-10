@@ -14,10 +14,10 @@ per-call debug details (route, standalone query, passages and sub-queries).
 An instance can serve concurrent calls when its injected collaborators can too.
 
 ``run`` is a thin sequence of small methods — ``_screen_query``, ``_route``,
-``_retrieve``, ``_output_formatting``, ``_build_prompt``, ``_summarize`` — and
-hands each the arguments it was called with (conversation history, output
-channel, progress and stream callbacks), so a subclass can replace one step
-without rewriting the flow.
+``_format_direct_reply``, ``_retrieve``, ``_output_formatting``, ``_build_prompt``,
+``_summarize`` — and hands each the arguments it was called with (conversation
+history, output channel, progress and stream callbacks), so a subclass can replace
+one step without rewriting the flow.
 """
 
 from __future__ import annotations
@@ -449,6 +449,26 @@ class SynthesisAgent:
             )
         return result
 
+    def _format_direct_reply(
+        self,
+        reply: str,
+        output_channel: str | None = None,
+    ) -> str:
+        """Format a router direct reply for ``output_channel``.
+
+        This base class writes for a terminal and returns ``reply`` unchanged.
+        A subclass overrides this method to apply its own channel formatting
+        before the reply is returned and delivered to ``stream_callback``.
+
+        :param reply: The direct reply text produced by ``_route``.
+        :type reply: str
+        :param output_channel: The channel given to ``run``, or ``None``.
+        :type output_channel: str or None
+        :return: The formatted non-empty reply text.
+        :rtype: str
+        """
+        return reply
+
     # ── Step 2: retrieval ────────────────────────────────────────────────────
 
     def _retrieve(
@@ -700,7 +720,8 @@ class SynthesisAgent:
             then called with ``3`` once its evidence is back.
         :type progress_callback: Callable[[int], None] or None
         :param output_channel: The channel the answer is written for (see
-            ``_output_formatting``); ``None`` means the default one.
+            ``_output_formatting`` and ``_format_direct_reply``); ``None``
+            means the default one.
         :type output_channel: str or None
         :param stream_callback: Called with the answer text. This base class
             delivers it in one piece, whichever way the answer was produced
@@ -832,9 +853,25 @@ class SynthesisAgent:
         )
 
         if replying:
+            if output_channel is not None and not isinstance(output_channel, str):
+                raise TypeError(
+                    "output_channel must be a str or None, "
+                    f"got {type(output_channel).__name__}"
+                )
+            formatted_reply = self._format_direct_reply(
+                decision["answer"],
+                output_channel=output_channel,
+            )
+            if not isinstance(formatted_reply, str):
+                raise TypeError(
+                    "_format_direct_reply must return a str, "
+                    f"got {type(formatted_reply).__name__}"
+                )
+            if not formatted_reply.strip():
+                raise ValueError("_format_direct_reply must return a non-empty string")
             if stream_callback:
-                stream_callback(decision["answer"])
-            return decision["answer"]
+                stream_callback(formatted_reply)
+            return formatted_reply
 
         retrieval = self._retrieve(
             search_query, max_loops, on_progress, progress_callback
