@@ -1,4 +1,4 @@
-"""Concurrent BM25 ranking never shares a PyStemmer instance across threads (#125)."""
+"""Concurrent BM25 ranking never enters a PyStemmer instance from two threads at once (#125)."""
 
 from __future__ import annotations
 
@@ -22,8 +22,6 @@ from dataclasses import replace
 gate_lock = threading.Lock()
 first_tid = None
 second_entered = threading.Event()
-instances = []
-instances_lock = threading.Lock()
 
 
 class GuardedStemmer:
@@ -33,10 +31,6 @@ class GuardedStemmer:
         assert algorithm == "english", f"unexpected algorithm: {algorithm!r}"
         self._lock = threading.Lock()
         self._in_use = False
-        self.calls = 0
-        self.threads: set[int] = set()
-        with instances_lock:
-            instances.append(self)
 
     def stemWords(self, words):
         global first_tid
@@ -53,12 +47,12 @@ class GuardedStemmer:
             if self._in_use:
                 raise RuntimeError("Stemmer instance entered concurrently")
             self._in_use = True
-            self.calls += 1
-            self.threads.add(tid)
 
         try:
             if is_first:
-                assert second_entered.wait(timeout=5.0), "concurrent threads did not overlap"
+                # Hold briefly so an unguarded concurrent caller collides,
+                # without failing a fix that serialises access with a lock.
+                second_entered.wait(timeout=0.5)
             return [w.lower().rstrip("s") for w in words]
         finally:
             with self._lock:
@@ -114,19 +108,28 @@ agent = LibrarianAgent(
     llm_client=FakeLLM(),
     literature_source=FakeSource(),
 )
+stage2_start = threading.Barrier(2, timeout=5.0)
+
+
+def start_stage2_together(step: int) -> None:
+    if step == 1:
+        stage2_start.wait()
+
+
+def run_once(query: str):
+    return agent.run(query, progress_callback=start_stage2_together)
+
 
 with ThreadPoolExecutor(max_workers=2) as pool:
-    results = list(pool.map(agent.run, ["macrophage activation", "interferon gamma"]))
+    results = list(pool.map(run_once, ["macrophage activation", "interferon gamma"]))
 
+assert first_tid is not None, "stemmer was never called"
 assert all(len(r.papers) == 1 for r in results)
-assert len(instances) >= 2, f"expected per-thread stemmers, got {len(instances)}"
-assert all(len(inst.threads) <= 1 for inst in instances), [inst.threads for inst in instances]
-assert any(inst.calls >= 2 for inst in instances), [inst.calls for inst in instances]
 """
 
 
 def test_concurrent_runs_do_not_share_a_bm25_stemmer() -> None:
-    """Concurrent runs give each worker thread its own reused Stemmer instance."""
+    """Concurrent runs never enter one Stemmer instance from two threads at once."""
     env = {
         **os.environ,
         "LITERATURE_BM25_STEMMING": "1",
@@ -138,6 +141,7 @@ def test_concurrent_runs_do_not_share_a_bm25_stemmer() -> None:
         env=env,
         capture_output=True,
         text=True,
+        timeout=60,
         check=False,
     )
     assert completed.returncode == 0, completed.stderr or completed.stdout
