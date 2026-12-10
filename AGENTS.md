@@ -53,7 +53,7 @@ or passing when it did not run; a skipped test checked nothing.
   skill's behaviour.
 - Embedders pin a commit and move forward automatically when their own tests pass. A
   change that breaks the public surface must say so in its PR title or body and add a
-  migration note to `README.MD` (see "Migrating from 1.0.0 to 1.0.1"). Prefer an
+  migration note to `README.MD` (see "Migrating from 1.0.0 to 2.0.0"). Prefer an
   additive change (a new optional argument, a new hook) to a breaking one.
 - Embedders customise Librarian by injecting dependencies and overriding hooks, never by
   copying `run()`. When someone needs different behaviour, add a no-op hook or an

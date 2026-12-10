@@ -1,7 +1,7 @@
 <div align="center">
 
 <img src="assets/ai-librarian.png" alt="EMBL AI Librarian logo" width="140">
-<h1><span style="color:#18974C">EMBL AI Librarian</span></h1></td>
+<h1><span style="color:#18974C">EMBL AI Librarian</span></h1>
 
 <h3>The life-sciences knowledge layer for AI agents</h3>
 
@@ -52,17 +52,50 @@ Librarian improves results over strong published baselines and over web search.
 
 ## 📰 News
 
+* **[2026.12.10]** **v2.0.0** — major release with iterative retrieval, richer full-text
+  and supplementary-material reading, synthesis routing & scope control, full-text
+  caching, thread-safe concurrent runs, and a faster agent skill:
+  - **Iterative research loop (`ResearchLoop`, `--research-loop`)**: multi-round
+    context/specific retrieval over a PMID ledger with configurable budgets in
+    `[research_loop]` ([`librarian/research_loop.py`](librarian/research_loop.py)).
+  - **Richer full-text extraction**: concurrent full-text fetching from the PMC Open
+    Access bucket on AWS first (falling back to PDF-to-JATS conversion via
+    [`pdf_jats.py`](librarian/pdf_jats.py) and Europe PMC `fullTextXML`), detached
+    `<floats-group>` figures and tables, labelled figure captions (`fig-caption`),
+    boilerplate section filtering, and explicit `fulltext_status`, `fulltext_note`,
+    `fulltext_from_pdf`, `evidence_sections` and `evidence_section_types` on every
+    passage.
+  - **Experimental supplementary material (Stage 3b/3c)**: `--supplementary` (or
+    `supplementary_stage` in [`config.toml`](librarian/config.toml)) reads supplementary
+    PDF, Word, text and spreadsheet files (PMC AWS bucket → BioStudies → Europe PMC ZIP)
+    for papers kept by the judge, with optional table-aware Docling PDF extraction
+    (`docling` extra) and extracted-record caching.
+  - **Retrieval, synthesis & embedding upgrades**: Stage-1 `ranking_terms` fused with
+    BM25 via Reciprocal Rank Fusion, live-aligned Europe PMC query validation,
+    `SynthesisAgent` routing, conversation history and optional `scope_guard=`, opt-in
+    on-disk cache (`LIBRARIAN_CACHE_DIR` / `CachedSource`), injectable `llm_client=` and
+    `literature_source=` ports, and an offline recorded-run CI test suite.
+  - **Thread-safe concurrent runs (breaking Python API)**: `LibrarianAgent.run()` and
+    `SynthesisAgent.run()` return `RunResult(papers, debug)` and
+    `SynthesisResult(answer, debug)` (removing `last_run_debug`), with thread-safe
+    sentence splitting, per-thread BM25 stemmers, concurrent LLM 400 retry handling, and
+    partial sub-query failure resilience. See
+    [Migrating from 1.0.0 to 2.0.0](#migrating-from-100-to-200).
+  - **Agent skill overhaul**: runs `LibrarianAgent` directly via a CLI-session client
+    (much faster Claude runs with thinking disabled), improved first-run bootstrap on
+    macOS/Linux/Windows, and auto-updating plugin manifests.
 * **[2026.09.30]** **v1.0** — the reference release for the
   [paper](https://arxiv.org/abs/2607.28229). It ships the evaluation harness: the
   benchmark suites and scripts for ScholarQA-Bench, ProClaim-eval, open-form LitQA2 and
   LAB-Bench, each run in its own locked environment. See
   [`evals/Literature/`](evals/Literature/README.md).
+<details>
+<summary>Older news</summary>
+
 * **[2026.09.14]** Synthesis agent: `SynthesisAgent` turns the retrieved evidence
   into a cited answer, and `main.py` now does so by default — pass `--retrieval-only`
   for the previous ranked-passages output. It reuses the skill's summarizer prompt,
   so the citation discipline is identical whichever path produced the answer.
-<details>
-<summary>Older news</summary>
 
 * **[2026.09.11]** Librarian is now installable as an **agent skill** — two commands
   in Claude Code or Codex, and a directory symlink for Antigravity and opencode.
@@ -259,7 +292,9 @@ cp .env.example .env   # set LLM_BASE_URL, LLM_MODEL, LLM_API_KEY (optional: LLM
 ```
 
 **CLI** — retrieves evidence and synthesizes a cited answer (`--retrieval-only` prints
-the ranked passages and raw JSON instead). `.env` is loaded automatically.
+the ranked passages and raw JSON instead; `--supplementary` enables the experimental
+supplementary-material pass; `--save-json PATH` writes the run's evidence, counts and
+answer to disk). `.env` is loaded automatically.
 
 ```bash
 uv run main.py "does metformin extend lifespan in mammals?"
@@ -318,6 +353,11 @@ plug in your own pieces through the constructor and `run()`:
   `LIBRARIAN_CACHE_DIR` for the built-in disk cache (see Configuration).
 - `progress_callback=` on `run()` — called with step `0`, `1`, `2` from the calling
   thread; raise from it to cancel the run.
+- `librarian=` on `SynthesisAgent` — lets `synthesis.run(query, conversation_history=...)`
+  route the question (answering from conversation history or searching Europe PMC through
+  the injected `LibrarianAgent` when literature is needed) instead of only summarizing
+  pre-fetched passages. Subclasses can override `_output_formatting` and
+  `_format_direct_reply` to apply channel-specific formatting for `output_channel`.
 - `scope_guard=` on `SynthesisAgent` — decides, before routing or searching, whether a
   question is one the agent answers. Anything with `check(query,
   conversation_history) -> ScopeVerdict`, as defined in
@@ -390,12 +430,13 @@ gives **+6.8 Bio / +10.9 Neu**. See the paper for the full evaluation and ablati
 
 ---
 
-## Migrating from 1.0.0 to 1.0.1
+## Migrating from 1.0.0 to 2.0.0
 
-Version 1.0.1 changes the Python return values of both agents. Update existing
+Version 2.0.0 changes the Python return values of both agents, adds required
+configuration keys, and tightens full-text and search error reporting. Update existing
 callers as follows:
 
-| In 1.0.0 | In 1.0.1 |
+| In 1.0.0 | In 2.0.0 |
 | --- | --- |
 | `papers = agent.run(query)` | `papers = agent.run(query).papers` |
 | `answer = synthesis.run(query, papers)` | `answer = synthesis.run(query, papers).answer` |
@@ -445,6 +486,22 @@ For a failed search through `synthesis.run(query)`, `exc.run_debug` also include
 the route (`action`) and the rewritten search query (`query`) once routing has
 completed. Debug details contain only the stages completed before the failure.
 
+Other breaking changes since 1.0.0:
+
+- **`LibrarianRuntimeConfig` required fields** — custom TOML files or explicit
+  constructors now require `filter_max_tokens` and the supplementary-stage knobs
+  (`supplementary_stage`, `supplementary_deadline_seconds`, `max_supplementary_bytes`,
+  `max_supplementary_records_per_paper`, `supplementary_pdf_extractor`); see
+  [`librarian/config.toml`](librarian/config.toml) and
+  [`librarian/config.py`](librarian/config.py).
+- **`has_fulltext` semantics** — now `True` only when full-text body paragraphs were
+  actually read into the evidence pool (`fulltext_status` in `{"extracted", "short_body"}`),
+  rather than reflecting Europe PMC's `inEPMC` / `hasFreeFullText` flags. Each passage
+  now also carries `fulltext_status`, `fulltext_note`, `fulltext_from_pdf`,
+  `evidence_sections` and `evidence_section_types`.
+- **Error types** — Europe PMC search outages raise `LiteratureSearchError` (only when
+  every sub-query fails) and LLM client failures raise `LLMRequestError`.
+
 The CLI commands and HTTP response fields are unchanged.
 
 ## 🔄 Pipeline Overview
@@ -458,9 +515,11 @@ The CLI commands and HTTP response fields are unchanged.
 <summary><b>Stage 1: Subqueries Generation</b></summary>
 
 The LLM turns the question into up to N complementary Europe PMC sub-queries
-(`prompts/stage_1_europe_pmc_query_generation.md`). Each sub-query is checked by a deterministic
-syntax validator (`query_validation/`, pure parsing — no LLM call); invalid field names
-and malformed Boolean expressions are rejected.
+(`prompts/stage_1_europe_pmc_query_generation.md`) plus optional `ranking_terms`
+(concise terms a relevant passage or table would use; never searched directly, used
+only to help BM25 ranking in Stage 2 and Stage 3b). Each sub-query is checked by a
+deterministic syntax validator (`query_validation/`, pure parsing — no LLM call);
+invalid field names and malformed Boolean expressions are rejected.
 
 Two conservative fallbacks guard the degenerate cases:
 
@@ -483,22 +542,27 @@ Each sub-query searches the live Europe PMC service (up to `papers_per_subquery`
 records), and every returned paper is decomposed into paragraph records: its abstract,
 plus — for open-access papers — its full-text body paragraphs (JATS by PMCID from the
 PMC Open Access bucket on AWS, or its PDF there converted to JATS when the JATS body
-is too short, else Europe PMC's `fullTextXML`; `literature_search.py` + `jats.py`). JATS
-figure caption paragraphs and table text are read inline and from detached
-`<floats-group>` elements. Detached records are eligible as evidence, while the
-body length determines whether the AWS source tries the PDF. Paragraphs longer than
-`max_paragraph_words` are split into overlapping word windows so a long paragraph
-can't out-rank a short one on length alone. Every record's BM25 document mixes in its
-section title/type and the paper's own metadata (title/authors/journal/year on the
-abstract, year only on body chunks, so a query naming an author or year still matches
-without letting metadata dominate every one of a paper's chunks) plus optional
-Snowball stemming (`LITERATURE_BM25_STEMMING=0` to disable).
+is too short, else Europe PMC's `fullTextXML`; `literature_search.py` + `jats.py` +
+`pdf_jats.py`). JATS figure captions become one figure-labelled record each
+(`section_type="fig-caption"`) and table text is read inline and from detached
+`<floats-group>` elements, while boilerplate sections (by `sec-type` or title) are
+dropped. Detached records are eligible as evidence, while the body length determines
+whether the AWS source tries the PDF. Paragraphs longer than `max_paragraph_words` are
+split into overlapping word windows so a long paragraph can't out-rank a short one on
+length alone. Every record's BM25 document mixes in its section title/type and the
+paper's own metadata (title/authors/journal/year on the abstract, year only on body
+chunks, so a query naming an author or year still matches without letting metadata
+dominate every one of a paper's chunks) plus optional Snowball stemming
+(`LITERATURE_BM25_STEMMING=0` to disable).
 
-Each sub-query's paragraphs are BM25-ranked against *that sub-query's* text and the
-top `paragraphs_per_subquery` are kept. Because complementary sub-queries often surface
-the same or overlapping paragraphs, the per-sub-query pools are then merged: identical
-or overlapping selections from the same source paragraph are unioned into one record,
-so a paragraph relevant to several sub-queries costs the downstream judge budget once.
+Each sub-query's paragraphs are BM25-ranked against *that sub-query's* text (with
+negated terms and filter values stripped) and fused with BM25 over Stage-1
+`ranking_terms` via Reciprocal Rank Fusion when terms are present; the top
+`paragraphs_per_subquery` are kept (breaking equal scores in document order). Because
+complementary sub-queries often surface the same or overlapping paragraphs, the
+per-sub-query pools are then merged: identical or overlapping selections from the same
+source paragraph are unioned into one record, so a paragraph relevant to several
+sub-queries costs the downstream judge budget once.
 
 For direct JATS callers, [`extract_body_paragraphs`](librarian/jats.py) includes
 detached records. Use the second value returned by
@@ -522,7 +586,10 @@ judge's own citation decision is the only filter.
 A malformed or truncated judge reply is not discarded outright: ids are salvaged from
 the raw text where possible, and an unparseable batch is split and retried (up to two
 levels) before giving up on it. Papers the judge never cites are dropped; there is no
-final `top_k` cap layered on top of the judge's own decision.
+final `top_k` cap layered on top of the judge's own decision. When
+`supplementary_stage` is enabled, an optional Stage 3b/3c pass reads the supplementary
+files of the kept papers that declare any and appends the judge's citations from their
+top BM25-ranked records.
 
 </details>
 
@@ -534,15 +601,16 @@ The result is a list of passage dicts:
   # Parallel to evidence_snippets, one entry per span:
   "evidence_sections": ["Results", "Supplementary: Table S1.xlsx", ...],  # where it was cited from
   "evidence_section_types": ["results", "supplementary", ...],  # JATS sec-type ("" if none),
-                                                               # "abstract" or "supplementary"
+                                                               # "abstract", "fig-caption" or "supplementary"
   "paper_id": "12345678",
   "title": "...", "authors": "...", "journal": "...", "year": "2023",
   "pmid": "12345678", "doi": "10.xxxx/...", "epmcId": "...", "epmcSource": "MED",
   "url": "https://europepmc.org/article/...", "affiliation": "...",
   "has_fulltext": True,
   "fulltext_status": "extracted",  # why the body was or was not read
-  "fulltext_from_pdf": False,       # body built from the article's PDF (the PMC
-                                    # bucket's or a source's own), not from JATS
+  "fulltext_note": "",             # short user-facing reason when body was not fully read
+  "fulltext_from_pdf": False,      # body built from the article's PDF (the PMC
+                                   # bucket's or a source's own), not from JATS
 }
 ```
 
@@ -573,6 +641,11 @@ loudly at load rather than silently defaulting:
 | `paragraph_overlap_words` | 50 | overlap between adjacent split windows |
 | `filter_temperature` | 0.1 | relevance-judge temperature |
 | `filter_max_tokens` | 8192 | output budget per Stage-3 LLM call |
+| `supplementary_stage` | see file | enable the experimental Stage 3b/3c supplementary-material pass |
+| `supplementary_deadline_seconds` | see file | time budget for reading kept papers' supplementary files |
+| `max_supplementary_bytes` | see file | byte cap per paper on downloaded supplementary documents |
+| `max_supplementary_records_per_paper` | see file | top BM25 supplementary records per paper passed to the Stage-3c judge |
+| `supplementary_pdf_extractor` | see file | `"pypdf"` (plain text per page) or `"docling"` (table-aware, needs the `docling` extra) |
 
 The `[research_loop]` table, last in the file, holds the research loop's budgets
 (round count, per-type question ceilings, planner call settings, concurrent
@@ -611,7 +684,7 @@ to retrieval tuning:
 |---|---|---|
 | `LITERATURE_BM25_STEMMING` | on | Snowball stemming for BM25 (`0` to disable) |
 | `LLM_REASONING_EFFORT` | unset | `reasoning_effort` sent on every chat completion (e.g. `low`, `medium`, `high`); omit for models that don't support it |
-| `LIBRARIAN_CACHE_DIR` | unset | Cache full texts on disk in this directory (needs the `cache` extra: `uv sync --extra cache` in a checkout, or `pip install "librarian[cache] @ https://github.com/petroni-lab/librarian/archive/<sha>.tar.gz"`; the agent skill runs without it). Successes live 60 days, confirmed 404s 7; capped at 1 GB |
+| `LIBRARIAN_CACHE_DIR` | unset | Cache full texts and extracted supplementary records on disk in this directory (needs the `cache` extra: `uv sync --extra cache` in a checkout, or `pip install "librarian[cache] @ https://github.com/petroni-lab/librarian/archive/<sha>.tar.gz"`; the agent skill runs without it). Successes live 60 days, confirmed 404s 7; capped at 1 GB |
 
 </details>
 
@@ -624,7 +697,8 @@ to retrieval tuning:
 
 ```
 pyproject.toml                 project metadata + dependencies (managed by uv)
-main.py                        CLI entrypoint (synthesis by default, --retrieval-only, --research-loop)
+AGENTS.md                      working contract and repo rules for coding agents (imported by CLAUDE.md)
+main.py                        CLI entrypoint (synthesis by default, --retrieval-only, --supplementary, --research-loop)
 orchestrator.py                minimal FastAPI server (blocking + SSE endpoints)
 .agents/skills/librarian       symlink to skills/librarian (workspace discovery for Antigravity/opencode)
 .claude-plugin/                Claude plugin manifest + Claude marketplace (no `version`: installs track commits)
@@ -634,7 +708,8 @@ skills/librarian/
   SKILL.md                     the agent skill (Agent Skills spec)
   scripts/run.sh               Bash launcher: resolves root, provisions deps via uv
   scripts/run.ps1              Windows launcher with managed-Python link recovery
-  scripts/step*.py             the four pipeline steps, reusing librarian/agent.py
+  scripts/search.py            runs LibrarianAgent with a CLI-session LLM client
+  scripts/_direct_session.py   Claude Code, Codex and Antigravity CLI-session adapter
 librarian/
   agent.py                     the retrieval pipeline (start here)
   research_loop.py             ResearchLoop: iterative context/specific retrieval over a PMID ledger
@@ -645,9 +720,12 @@ librarian/
   tracing_port.py              TracingPort protocol + no-op default (optional tracer=)
   scope_port.py                ScopePort protocol + ZeroShotScopeGuard (optional scope_guard= on SynthesisAgent)
   llm_client.py                minimal OpenAI-compatible client
-  literature_search.py         Europe PMC search and full-text fetch
-  fulltext_cache.py            opt-in full-text cache (CachedSource)
-  jats.py                      JATS full-text XML -> body paragraphs
+  literature_search.py         Europe PMC search, AWS PMC OA / BioStudies / Europe PMC full-text & supplementary fetch
+  fulltext_cache.py            opt-in full-text and supplementary record cache (CachedSource)
+  jats.py                      JATS full-text XML -> body, figure-caption & table records
+  pdf_jats.py                  PDF text-layer -> minimal JATS converter (fallback when JATS has no body)
+  supplementary.py             supplementary PDF/Word/text/spreadsheet extraction
+  _docling_worker.py           isolated worker process for optional table-aware Docling PDF extraction
   progress.py                  stdlib terminal spinner for live progress
   prompts/                     query planner, relevance-judge, router, scope, summarizer, research-loop prompts
   query_validation/            deterministic Europe PMC query validation
@@ -669,22 +747,28 @@ Worth knowing before you plug Librarian into a pipeline:
 - **Coverage is bounded by Europe PMC.** The full text of paywalled papers is not
   available; those records contribute their abstract only. Extending coverage to other
   EMBL resources (OpenTargets, UniProt, ChEMBL) is planned.
-- **Single retrieval round.** Librarian issues multiple complementary sub-queries to
-  improve recall, but it does not loop. Multi-hop questions are left to the downstream
-  agent. Letting Librarian decide whether to keep searching is future work.
+- **Single retrieval round by default.** `LibrarianAgent.run()` issues multiple
+  complementary sub-queries in one pass to improve recall, without looping. For broad
+  or multi-hop questions that need iterative follow-up searches, use
+  [`ResearchLoop`](librarian/research_loop.py) (`--research-loop`).
 - **Text only.** Librarian reads caption paragraphs and table text. It cannot interpret
-  figure images or visual table layout. Our LAB-Bench evaluation excludes FigQA,
-  TableQA, and SuppQA.
+  figure images or visual table layout. Our paper's LAB-Bench evaluation excludes FigQA,
+  TableQA, and SuppQA (a standalone SuppQA evaluation harness lives in
+  [`evals/Literature/SuppQA/`](evals/Literature/SuppQA/README.md)).
 - **Supplementary material is experimental and off by default.** `--supplementary` (or
   `supplementary_stage` in `config.toml`) also reads, after the relevance judge, the
   supplementary PDF, Word (`.docx`, `.doc`), plain-text (`.txt`, `.md`) and table
-  (`.csv`, `.tsv`, `.xlsx`, `.xls`) files of the papers it kept; the judge reads their
-  best records for the question and its citations are added to those papers' evidence.
+  (`.csv`, `.tsv`, `.xlsx`, `.xls`) files of the papers it kept (from the PMC Open Access
+  bucket on AWS, then BioStudies, then the Europe PMC ZIP); the judge reads their best
+  records for the question and its citations are added to those papers' evidence.
   It needs the `supplementary` extra (`uv sync --extra supplementary`) and adds up to
-  `supplementary_deadline_seconds` plus one judge round to a query. Subclasses can
-  override `LibrarianAgent.read_supplementary` to read the files another way. Legacy `.doc` files are converted with `antiword` (Linux:
-  `apt install antiword`) or macOS's built-in `textutil`; with neither on the `PATH`
-  they contribute no text, and the only sign is a debug log.
+  `supplementary_deadline_seconds` plus one judge round to a query. For table-heavy
+  supplementary PDFs, set `supplementary_pdf_extractor = "docling"` (needs the optional
+  `docling` extra; runs in an isolated worker process). Subclasses can override
+  `LibrarianAgent.read_supplementary` to read the files another way. Legacy `.doc` files
+  are converted with `antiword` (Linux: `apt install antiword`) or macOS's built-in
+  `textutil`; with neither on the `PATH` they contribute no text, and the only sign is a
+  debug log.
 
 ---
 
