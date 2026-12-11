@@ -133,3 +133,24 @@ def test_sqa_refuses_the_orchestrator_transport() -> None:
     )
     assert completed.returncode == 2
     assert "--via-api is not supported" in completed.stderr
+
+
+def test_sqa_multi_refuses_the_orchestrator_transport_before_building_its_environment(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run that is refused must not first spend minutes installing an environment."""
+    monkeypatch.delenv("PYTHON_BIN", raising=False)
+    monkeypatch.setenv("BENCH_ENV_ROOT", str(tmp_path))
+    # A build attempt fails at once instead of downloading the environment.
+    monkeypatch.setenv("BENCH_ENV_NO_BUILD", "true")
+    script = REPO_ROOT / "evals" / "Literature" / "SQA_bench" / "run_sqa_multi.sh"
+    completed = subprocess.run(
+        ["bash", str(script), "--via-api"],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        timeout=120,
+    )
+    assert completed.returncode == 1
+    assert "cannot run with --via-api" in completed.stderr
+    assert list(tmp_path.iterdir()) == []

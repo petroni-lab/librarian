@@ -23,11 +23,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 
-# Inherited from run_sqa.sh when launched through it; resolved here for a
-# standalone invocation. See ../bench_env.sh.
 # shellcheck source=evals/Literature/bench_env.sh
 . "$SCRIPT_DIR/../bench_env.sh"
-PYTHON_BIN="${PYTHON_BIN:-$(bench_python sqa)}"
 
 DATA_FILE="$SCRIPT_DIR/data/scholarqa_multi/scholar_multi_biomed_eval.json"
 OUTPUT_DIR="$SCRIPT_DIR/../results/sqa_multi_bio"
@@ -108,7 +105,13 @@ case "$JUDGE_PASS" in
     all|org_cov|relevance) ;;
     *) echo "ERROR: --judge-pass must be all, org_cov, or relevance" >&2; exit 1 ;;
 esac
+
 [ -f "$DATA_FILE" ] || { echo "ERROR: no data file at $DATA_FILE" >&2; exit 1; }
+
+# Inherited from run_sqa.sh when launched through it; resolved here for a
+# standalone invocation. After the arguments are checked, because resolving it
+# builds the environment and a refused run must not pay for that.
+PYTHON_BIN="${PYTHON_BIN:-$(bench_python sqa)}"
 
 mkdir -p "$OUTPUT_DIR"
 JUDGE_EVAL_DIR="$OUTPUT_DIR/judge_eval"
