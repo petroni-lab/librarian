@@ -78,9 +78,21 @@ class _ChatClient:
                 kwargs["temperature"] = self.temperature
             try:
                 response = self.client.chat.completions.create(**kwargs)
-                message = response.choices[0].message
+                choice = response.choices[0]
+                message = choice.message
                 content = message.content or ""
-                reasoning = getattr(message, "reasoning_content", None) or ""
+                if choice.finish_reason == "length":
+                    # Cut off by max_tokens: an unfinished thinking trace is not
+                    # an answer, and the fallback parser would pull a stray
+                    # "(A)" out of it. Score only what reached `content`.
+                    return content
+                # vLLM renamed the thinking field from `reasoning_content` to
+                # `reasoning`; read both, so either server version is parsed.
+                reasoning = (
+                    getattr(message, "reasoning", None)
+                    or getattr(message, "reasoning_content", None)
+                    or ""
+                )
                 if not content.strip():
                     # Thinking models served via vLLM (e.g. GLM-5, DeepSeek-R1)
                     # sometimes return the answer in `reasoning_content` with an

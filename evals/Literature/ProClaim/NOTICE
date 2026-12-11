@@ -32,7 +32,9 @@ ProClaim repository. It is this repository's contribution.
     subprocess environment, which adds the `AGENT_LLM_*` variables and drops
     the MLP classifier, since sufficiency is decided from extracted facts.
   - `backend/config.py` — `LibrarianSettings`, ProClaim's `VerificationSettings`
-    plus `retrieval_backend` and the two librarian endpoint fields.
+    plus `retrieval_backend` and the two librarian endpoint fields, and the
+    stance and verdict definitions a librarian run is prompted with (set
+    through ProClaim's own `labels` setting, which a config can still override).
   - `backend/prompts.py`, `backend/model_registry.py` — the librarian system
     prompt, and the outer-agent model the verdict is emitted on.
   - `configs/*.yaml` — the three run configs.
@@ -70,6 +72,11 @@ under its old package name `pkevolve`, before this public release existed. The
 integration above is ported onto the release. The authors describe the release
 as the cleaned-up version of that code, and nothing here depends on behaviour
 the port changed — but the row has not yet been re-measured on it.
+
+One difference is known. That tree extracted facts with a prompt written for
+librarian evidence; here ProClaim's own extraction prompt is used, with our
+stance definitions in it, because replacing the prompt would mean patching the
+clone.
 
 DATA
 

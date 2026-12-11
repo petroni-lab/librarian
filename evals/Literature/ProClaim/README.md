@@ -34,7 +34,9 @@ does not pass those fields to the librarian.
   `ProClaim_src/` from [saezlab/ProClaim](https://github.com/saezlab/ProClaim)
   (**GPL-3.0**). Our librarian retrieval backend lives in [`backend/`](NOTICE)
   and is grafted on at run time by `direct_entry.py`; the clone itself stays
-  pristine, which `../setup.sh --check` asserts.
+  pristine, which `../setup.sh --check` asserts. The run is prompted with our
+  stance and verdict definitions rather than ProClaim's defaults — see
+  `backend/config.py` for both the text and the reason.
 
   This arm has its own environment (`proclaim-pipeline`, resolved for Linux and
   CUDA) and a third endpoint, the evidence subagent, which the runner starts
