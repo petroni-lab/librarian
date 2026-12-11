@@ -151,9 +151,9 @@ elif want multi; then
     env_problem=""
     command -v apptainer >/dev/null || env_problem="apptainer is not installed"
     if [ -z "$env_problem" ]; then
-        # `|| true`: under pipefail a missing or failing nvidia-smi would end
-        # the script here, before the SKIP message below.
-        gpu_count="$({ nvidia-smi -L 2>/dev/null || true; } | wc -l)"
+        # Zero when nvidia-smi is missing or fails: under pipefail it would end
+        # the script here, and the error line it prints is not a GPU.
+        gpu_count="$(nvidia-smi -L 2>/dev/null | wc -l)" || gpu_count=0
         [ "$gpu_count" -ge "$JUDGE_GPUS" ] \
             || env_problem="the Prometheus judges need >= $JUDGE_GPUS GPUs; found $gpu_count"
     fi

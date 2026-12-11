@@ -159,7 +159,9 @@ def test_sqa_multi_refuses_the_orchestrator_transport_before_building_its_enviro
 
 def test_sqa_skips_multi_on_a_host_that_cannot_list_its_gpus(tmp_path: Path) -> None:
     """A CPU host with apptainer has no working nvidia-smi; bio and neuro must still finish cleanly."""
-    for name, body in (("apptainer", "exit 0"), ("nvidia-smi", "exit 127")):
+    # What nvidia-smi does without a driver: an error line on stdout, then a failure.
+    failing_nvidia_smi = "echo 'Failed to initialize NVML: Unknown Error'\nexit 255"
+    for name, body in (("apptainer", "exit 0"), ("nvidia-smi", failing_nvidia_smi)):
         stub = tmp_path / name
         stub.write_text(f"#!/usr/bin/env bash\n{body}\n")
         stub.chmod(0o755)
@@ -171,6 +173,9 @@ def test_sqa_skips_multi_on_a_host_that_cannot_list_its_gpus(tmp_path: Path) -> 
         "APPTAINER_IMAGE": "docker://example/image",
         "BENCH_ENV_ROOT": str(tmp_path / "envs"),
     }
+    # Settings of the developer's own shell that would change what is asked for.
+    for inherited in ("ONLY", "JUDGE_GPUS"):
+        environment.pop(inherited, None)
     script = REPO_ROOT / "evals" / "Literature" / "SQA_bench" / "run_sqa.sh"
 
     completed = subprocess.run(
@@ -184,3 +189,4 @@ def test_sqa_skips_multi_on_a_host_that_cannot_list_its_gpus(tmp_path: Path) -> 
 
     assert completed.returncode == 0, completed.stderr
     assert "SKIP  multi" in completed.stdout
+    assert "found 0" in completed.stdout
