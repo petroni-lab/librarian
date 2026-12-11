@@ -10,7 +10,7 @@
 # The proclaim arm passes no model flags: configs/librarian_sonnet.yaml is the
 # single source of truth (librarian glm-5-fp8, evidence programmer
 # anthropic/claude-sonnet-4-6 via LiteLLM, evidence subagent qwen3.5-9b on a
-# third endpoint, sufficiency_backend: llm, claim_only, no web search).
+# third endpoint, sufficiency_backend: llm, no web search).
 # PROCLAIM_CONFIG_REL selects another of configs/*.yaml.
 #
 # That third endpoint, the evidence subagent, is the one people forget. With

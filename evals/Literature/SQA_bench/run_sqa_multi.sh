@@ -14,8 +14,7 @@
 # $JUDGE_GPUS, started and stopped around its own pass, so the two never hold
 # GPUs at once. Both write into one results.json; prometheus_eval.py merges.
 #
-# Nothing here serves the librarian: it answers at --librarian-base-url, or on
-# the orchestrator under --via-api.
+# Nothing here serves the librarian: it answers at --librarian-base-url.
 #
 # Env: APPTAINER_IMAGE (required), PORT, SERVER_WAIT_SECONDS, MIN_FREE_MB,
 #      HF_HOME, SQA_SCRATCH_DIR, PYTHON_BIN, SQA_SCORING_PYTHON.
@@ -24,11 +23,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 
-# Inherited from run_sqa.sh when launched through it; resolved here for a
-# standalone invocation. See ../bench_env.sh.
 # shellcheck source=evals/Literature/bench_env.sh
 . "$SCRIPT_DIR/../bench_env.sh"
-PYTHON_BIN="${PYTHON_BIN:-$(bench_python sqa)}"
 
 DATA_FILE="$SCRIPT_DIR/data/scholarqa_multi/scholar_multi_biomed_eval.json"
 OUTPUT_DIR="$SCRIPT_DIR/../results/sqa_multi_bio"
@@ -38,7 +34,6 @@ LIBRARIAN_MODEL=""
 LIBRARIAN_BASE_URL=""
 SYNTHESIS_MODEL=""
 SYNTHESIS_BASE_URL=""
-VIA_API=false
 PREDICT_ARGS=()
 
 JUDGE_GPUS=4
@@ -83,7 +78,9 @@ while [ $# -gt 0 ]; do
         --librarian-base-url) LIBRARIAN_BASE_URL="$2"; shift 2 ;;
         --synthesis-model) SYNTHESIS_MODEL="$2"; shift 2 ;;
         --synthesis-base-url) SYNTHESIS_BASE_URL="$2"; shift 2 ;;
-        --via-api) VIA_API=true; shift ;;
+        --via-api)
+            echo "ERROR: ScholarQA-Bench cannot run with --via-api; see run_sqa.sh -h." >&2
+            exit 1 ;;
         # Arms, forwarded verbatim to run_sqa_new_stack.py.
         --no-librarian|--no-librarian-full-text)
             PREDICT_ARGS+=("$1"); shift ;;
@@ -108,7 +105,13 @@ case "$JUDGE_PASS" in
     all|org_cov|relevance) ;;
     *) echo "ERROR: --judge-pass must be all, org_cov, or relevance" >&2; exit 1 ;;
 esac
+
 [ -f "$DATA_FILE" ] || { echo "ERROR: no data file at $DATA_FILE" >&2; exit 1; }
+
+# Inherited from run_sqa.sh when launched through it; resolved here for a
+# standalone invocation. After the arguments are checked, because resolving it
+# builds the environment and a refused run must not pay for that.
+PYTHON_BIN="${PYTHON_BIN:-$(bench_python sqa)}"
 
 mkdir -p "$OUTPUT_DIR"
 JUDGE_EVAL_DIR="$OUTPUT_DIR/judge_eval"
@@ -133,7 +136,6 @@ run_predictions() {
     [ -n "$SYNTHESIS_BASE_URL" ] && args+=(--synthesis-base-url "$SYNTHESIS_BASE_URL")
     [ -n "$LIBRARIAN_MODEL" ] && args+=(--librarian-model "$LIBRARIAN_MODEL")
     [ -n "$LIBRARIAN_BASE_URL" ] && args+=(--librarian-base-url "$LIBRARIAN_BASE_URL")
-    [ "$VIA_API" = true ] && args+=(--via-api)
     [ "$MAX_WORKERS" -gt 1 ] && args+=(--max-workers "$MAX_WORKERS")
     [ -n "$LIMIT" ] && args+=(--limit "$LIMIT")
     [ "$RESUME" = true ] && args+=(--resume)
