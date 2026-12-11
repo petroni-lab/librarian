@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -99,9 +100,14 @@ def test_lock_header_names_its_python_and_no_absolute_path(lock: Path) -> None:
 def test_relock_gives_uv_paths_inside_the_repository(tmp_path: Path) -> None:
     """uv copies its arguments into the lock header, so they must not name the checkout."""
     recorded_arguments = tmp_path / "uv-arguments"
-    # Stands in for uv: records what it was asked to compile and writes no lock.
+    # Stands in for uv: answers `uv python find` with this interpreter, records
+    # what it was asked to compile, and writes no lock.
     stub_uv = tmp_path / "uv"
-    stub_uv.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "{recorded_arguments}"\n')
+    stub_uv.write_text(
+        "#!/usr/bin/env bash\n"
+        f'if [ "$1" = python ]; then echo "{sys.executable}"; exit; fi\n'
+        f'printf "%s\\n" "$@" > "{recorded_arguments}"\n'
+    )
     stub_uv.chmod(0o755)
     # Stands in for the base interpreter: setup.sh asks it only for its version,
     # and goes on only if that is the one the locks were compiled for.

@@ -169,21 +169,28 @@ bench_required_python() {
 }
 
 # The interpreter that reads literature_eval.toml, before any of it applies.
-# `uv sync` creates .venv without putting it on PATH, so prefer that one.
+# `uv sync` creates .venv without putting it on PATH, so prefer that one. On a
+# fresh clone there is no .venv yet and the ambient python3 may be too old to
+# read TOML, so ask uv for the version the locks want before falling back.
 bench_boot_python() {
     if [ -x "$REPO_ROOT/.venv/bin/python" ]; then printf '%s' "$REPO_ROOT/.venv/bin/python"; return; fi
-    if command -v python3 >/dev/null 2>&1; then printf 'python3'; return; fi
-    printf 'python'
+    # The interpreter the environments are built from, without the
+    # `[paths] python` override: the configuration is not read yet.
+    BENCH_BASE_PYTHON='' _bench_base_python
 }
 
 # literature_eval.toml -> the flat variables the runners read. Every entry
 # point applies it, so `[paths] python` means the same thing to all of them.
 bench_load_config() {
-    local boot
+    local boot exports
     boot="$(bench_boot_python)"
     command -v "$boot" >/dev/null 2>&1 || [ -x "$boot" ] || {
         _bench_die "no Python interpreter found; run \`uv sync\` at the repository root"; return 1; }
-    eval "$("$boot" "$LIT_ROOT/load_config.py")"
+    # Assigned before it is evaluated: `eval "$(...)"` would turn a failed load
+    # into an empty script, and the run would go on with every setting unset.
+    exports="$("$boot" "$LIT_ROOT/load_config.py")" || {
+        _bench_die "$boot could not read the configuration (error above)"; return 1; }
+    eval "$exports"
 }
 
 # The interpreter each locked environment is created from. `[paths] python`
