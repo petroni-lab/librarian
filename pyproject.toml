@@ -49,6 +49,9 @@ package = false
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
+    # Imported by the benchmark runners that tests/ drives (evals/Literature).
+    "openai>=1.0",
+    "pyyaml>=6.0",
 ]
 
 # The project isn't installed (package = false above), so put the checkout on

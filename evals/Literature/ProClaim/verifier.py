@@ -344,7 +344,7 @@ def predict_proclaim_verdict(
 
     if config.cache_enabled and config.cache_path is not None:
         cached = _read_prediction_cache(config.cache_path).get(cache_key)
-        if isinstance(cached, dict):
+        if isinstance(cached, dict) and row_succeeded(cached):
             prediction = ProClaimPrediction.from_dict(cached)
             prediction.metadata["cache_hit"] = True
             return prediction
@@ -364,7 +364,11 @@ def predict_proclaim_verdict(
                 )
             prediction.metadata.setdefault("attempts", attempt)
             prediction.metadata.setdefault("cache_hit", False)
-            if config.cache_enabled and config.cache_path is not None:
+            if (
+                config.cache_enabled
+                and config.cache_path is not None
+                and row_succeeded(prediction.to_dict())
+            ):
                 _write_prediction_cache(config.cache_path, cache_key, prediction)
             return prediction
         except Exception as exc:  # pragma: no cover
@@ -411,8 +415,12 @@ def run_proclaim_evaluation(
     ordered_examples = list(examples)
     existing_rows = _load_prediction_rows(predictions_path) if resume else {}
     selected_ids = {example.id for example in ordered_examples}
+    # Failed rows are left out, so --resume runs their claims again. The retried
+    # row is appended after the failed one and wins when the file is read back.
     prediction_rows_by_id = {
-        key: row for key, row in existing_rows.items() if key in selected_ids
+        key: row
+        for key, row in existing_rows.items()
+        if key in selected_ids and row_succeeded(row)
     }
     runner = None
     if predict_fn is None and config.runner is None:
@@ -480,6 +488,13 @@ def run_proclaim_evaluation(
     _write_jsonl(predictions_path, ordered_rows)
 
     metrics = compute_metrics_by_subset(ordered_rows)
+    n_errors = metrics["combined"]["n_errors"]
+    if n_errors:
+        LOGGER.warning(
+            "%d claim(s) failed and were counted as incorrect. "
+            "Re-run with --resume to retry just those.",
+            n_errors,
+        )
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     confusion_path.write_text(render_confusion_matrix_csv(metrics), encoding="utf-8")
     summary_path.write_text(render_summary_markdown(metrics), encoding="utf-8")
@@ -515,6 +530,27 @@ def _update_progress(progress_bar: Any) -> None:
         progress_bar.update(1)
 
 
+def row_succeeded(row: dict[str, Any]) -> bool:
+    """Tell whether a prediction row carries a verdict the model actually gave.
+
+    A claim whose run raised, or whose reply held no parseable verdict, is
+    recorded with the fallback label. Resume, the prediction cache and the
+    metrics all ask this, so such a row is retried and never scored as if the
+    fallback label had been predicted.
+
+    :param row: A ``predictions.jsonl`` row, or ``ProClaimPrediction.to_dict()``.
+    :returns: ``False`` for a row that errored or failed to parse.
+    """
+    metadata = row.get("metadata") or {}
+    failed = (
+        row.get("parse_failure")
+        or metadata.get("error")
+        or metadata.get("parse_failure")
+        or metadata.get("subprocess_failed")
+    )
+    return not failed
+
+
 def compute_metrics_by_subset(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Compute metrics for both subsets and the combined benchmark."""
     metrics: dict[str, Any] = {}
@@ -526,8 +562,15 @@ def compute_metrics_by_subset(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Compute AGR, macro FPR/FNR, confusion matrix, and per-class PRF."""
+    """Compute AGR, macro FPR/FNR, confusion matrix, and per-class PRF.
+
+    A row failing :func:`row_succeeded` stays in the denominator as incorrect:
+    it is a false negative for its gold label and is absent from the confusion
+    matrix, whose columns hold only labels the model gave. ``n_errors`` counts
+    those rows.
+    """
     confusion = {gold: {pred: 0 for pred in LABELS} for gold in LABELS}
+    failed_by_gold = {label: 0 for label in LABELS}
     parse_failures = 0
     latencies: list[float] = []
     costs: list[float] = []
@@ -536,10 +579,13 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
     for row in rows:
         gold = normalize_label(row.get("gold_label")) or DEFAULT_FALLBACK_LABEL
-        pred = normalize_label(row.get("predicted_label")) or DEFAULT_FALLBACK_LABEL
-        confusion[gold][pred] += 1
         if row.get("parse_failure") or (row.get("metadata") or {}).get("parse_failure"):
             parse_failures += 1
+        if not row_succeeded(row):
+            failed_by_gold[gold] += 1
+            continue
+        pred = normalize_label(row.get("predicted_label")) or DEFAULT_FALLBACK_LABEL
+        confusion[gold][pred] += 1
         metadata = row.get("metadata") or {}
         _append_float(latencies, metadata.get("latency_seconds"))
         _append_float(costs, metadata.get("cost_usd"))
@@ -555,7 +601,9 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for label in LABELS:
         tp = confusion[label][label]
         fp = sum(confusion[gold][label] for gold in LABELS if gold != label)
-        fn = sum(confusion[label][pred] for pred in LABELS if pred != label)
+        fn = failed_by_gold[label] + sum(
+            confusion[label][pred] for pred in LABELS if pred != label
+        )
         tn = total - tp - fp - fn
         precision = _safe_div(tp, tp + fp)
         recall = _safe_div(tp, tp + fn)
@@ -574,11 +622,12 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "fp": fp,
             "fn": fn,
             "tn": tn,
-            "support": sum(confusion[label].values()),
+            "support": tp + fn,
         }
 
     return {
         "n": total,
+        "n_errors": sum(failed_by_gold.values()),
         "agr": round(_safe_div(correct, total), 4),
         "accuracy": round(_safe_div(correct, total), 4),
         "macro_fpr": round(sum(macro_fpr_values) / len(LABELS), 4),
@@ -624,6 +673,16 @@ def render_summary_markdown(metrics: dict[str, Any]) -> str:
             f"| {subset} | {m.get('n', 0)} | {_metric_text(m, 'agr')} | "
             f"{_metric_text(m, 'macro_fpr')} | {_metric_text(m, 'macro_fnr')} | "
             f"{_metric_text(m, 'avg_iterations')} | {m.get('parse_failures', 0)} |"
+        )
+    combined = metrics.get("combined", {})
+    if combined.get("n_errors"):
+        lines.extend(
+            [
+                "",
+                f"**Warning:** {combined['n_errors']} of {combined['n']} claim(s) "
+                "failed and were counted as incorrect in the rates above. Re-run "
+                "with `--resume`.",
+            ]
         )
     lines.extend(
         [
@@ -1702,18 +1761,27 @@ def _prediction_row(
 
 
 def _load_prediction_rows(path: Path) -> dict[str, dict[str, Any]]:
+    # Rows by id, the last one written winning. A run killed mid-append leaves a
+    # truncated last line, which is skipped; a broken line elsewhere still raises.
     rows: dict[str, dict[str, Any]] = {}
     if not path.exists():
         return rows
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            line = line.strip()
-            if not line:
-                continue
+    lines = [
+        line.strip()
+        for line in path.read_text(encoding="utf-8").split("\n")
+        if line.strip()
+    ]
+    for index, line in enumerate(lines):
+        try:
             row = json.loads(line)
-            row_id = str(row.get("id") or "")
-            if row_id:
-                rows[row_id] = row
+        except json.JSONDecodeError:
+            if index < len(lines) - 1:
+                raise
+            LOGGER.warning("Ignoring the truncated last line of %s.", path)
+            break
+        row_id = str(row.get("id") or "")
+        if row_id:
+            rows[row_id] = row
     return rows
 
 
@@ -1723,9 +1791,13 @@ def _append_jsonl(path: Path, row: dict[str, Any]) -> None:
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
-    with path.open("w", encoding="utf-8") as handle:
+    # Written beside the target and swapped in, so a kill mid-write cannot
+    # truncate the predictions a resume depends on.
+    temporary_path = path.with_name(f".{path.name}.tmp")
+    with temporary_path.open("w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    os.replace(temporary_path, path)
 
 
 def _append_float(values: list[float], value: Any) -> None:

@@ -122,12 +122,10 @@ parser.add_argument(
 parser.add_argument(
     "--resume",
     action="store_true",
-    help="Skip questions that already have an output in a previous predictions file.",
-)
-parser.add_argument(
-    "--retry",
-    action="store_true",
-    help="Re-run only questions that previously failed (reads *_errors.json).",
+    help=(
+        "Continue a previous predictions file: questions it answered are kept, "
+        "and those that failed or were never reached are run."
+    ),
 )
 parser.add_argument(
     "--max-retries",
@@ -392,7 +390,7 @@ def _is_empty_result(entry: dict) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Resume / retry state
+# Resume state
 # ---------------------------------------------------------------------------
 def _find_pred_file(out_dir, tag):
     wip = os.path.join(out_dir, f"pred_{tag}_wip.json")
@@ -436,22 +434,7 @@ def _load_predictions(path):
 #: back into it rather than into a new one per attempt.
 resumed_path: str | None = None
 
-if args.retry:
-    pred_file = _find_pred_file(OUTPUT_DIR, model_file_tag)
-    err_file = pred_file.replace(".json", "_errors.json") if pred_file else None
-    if not pred_file or not (err_file and os.path.exists(err_file)):
-        print("ERROR: --retry requires existing predictions and errors files.")
-        sys.exit(1)
-    with open(pred_file) as f:
-        predictions = json.load(f)
-    with open(err_file) as f:
-        prev_errors = json.load(f)
-    failed_inputs = {e["input"] for e in prev_errors}
-    questions_to_run = [q for q in all_questions if q["input"] in failed_inputs]
-    pred_by_input = {p["input"]: i for i, p in enumerate(predictions)}
-    answered_inputs = set()
-    print(f"RETRY MODE: {len(questions_to_run)} questions")
-elif args.resume:
+if args.resume:
     pred_file = _find_pred_file(OUTPUT_DIR, model_file_tag)
     predictions = _load_predictions(pred_file) if pred_file else []
     if pred_file:
@@ -670,7 +653,7 @@ def _run_one(q: dict) -> None:
         validate_result(result, q["input"], require_passages=not args.no_librarian)
         entry = build_prediction_entry(q["input"], result)
         with write_lock:
-            if (args.retry or args.resume) and q["input"] in pred_by_input:
+            if args.resume and q["input"] in pred_by_input:
                 predictions[pred_by_input[q["input"]]] = entry
             else:
                 predictions.append(entry)
@@ -696,7 +679,7 @@ def _run_one(q: dict) -> None:
                     "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
                 }
             )
-            if not args.retry and not (args.resume and q["input"] in pred_by_input):
+            if not (args.resume and q["input"] in pred_by_input):
                 predictions.append(
                     {
                         "input": q["input"],
@@ -800,6 +783,13 @@ print(f"  Failed:      {len(predictions) - n_success}")
 print(f"  Predictions: {final_path}")
 print(f"  Errors:      {final_errors_path}")
 print(f"{'=' * 60}")
+if len(predictions) > n_success:
+    # The scorers skip a question with no answer, so it leaves the denominator
+    # of each score instead of counting against it.
+    print(
+        f"WARNING: {len(predictions) - n_success} question(s) failed and are "
+        "EXCLUDED from the scores. Re-run with --resume to retry them."
+    )
 
 # ---------------------------------------------------------------------------
 # Citation eval (AutoAIS)

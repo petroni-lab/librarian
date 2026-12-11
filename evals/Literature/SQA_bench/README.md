@@ -27,6 +27,10 @@ passages it returns, and writes one predictions file per run.
   citation scoring, then each Prometheus judge started under Apptainer around
   its own pass. Both passes merge into one `judge_eval/results.json`.
 
+A question that failed is saved with an empty answer, which the scorers skip,
+so it leaves the denominator of each score. The run prints how many did;
+`--resume`, which `run_sqa.sh` always passes, runs them again.
+
 ### Citation format
 
 Citation F1 is scored on the citations in the written answer, and the AutoAIS
