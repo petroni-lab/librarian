@@ -652,7 +652,7 @@ def run(args: argparse.Namespace) -> None:
         # preflight extracts the supplements itself, where a missing reader
         # reads every Word or spreadsheet file as empty; for `supp` the agent
         # makes the same check.
-        require_extraction_dependencies(load_runtime_config().supplementary_pdf_extractor)
+        require_extraction_dependencies()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     predictions = out_dir / "predictions.jsonl"

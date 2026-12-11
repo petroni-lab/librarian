@@ -1,10 +1,12 @@
-"""The SuppQA eval's run_config.json never records the answering-model key (#97).
+"""The SuppQA eval keeps the answering-model key out of run_config.json (#97)
+and refuses a preflight it could not read the supplements for.
 
 uv run --extra supplementary pytest tests
 """
 
 import json
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -40,7 +42,9 @@ def test_run_config_masks_the_api_key(tmp_path, monkeypatch, key_args):
     assert "***" in json.loads(text)["command"][-1]
 
 
-def test_preflight_refuses_to_run_without_the_supplementary_readers(tmp_path, monkeypatch):
+def test_preflight_refuses_to_run_without_the_supplementary_readers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Without them every Word or spreadsheet supplement would be read as empty."""
     monkeypatch.setitem(sys.modules, "docx", None)  # as if python-docx were not installed
     data = tmp_path / "q.jsonl"

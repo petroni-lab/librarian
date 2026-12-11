@@ -1,8 +1,8 @@
 # Literature Benchmarks
 
 The harness behind the paper's literature tables, re-running the **+Librarian**
-row of each; [Limits of a rerun](#limits-of-a-rerun) says how close to expect
-the result. Every bench runs from a plain shell against an OpenAI-compatible
+row of each; [Limits of a rerun](#limits-of-a-rerun) says what a rerun does and
+does not reproduce. Every bench runs from a plain shell against an OpenAI-compatible
 endpoint you are already serving; nothing here starts a model server, and
 nothing needs a scheduler.
 
@@ -190,8 +190,8 @@ promise the same digits:
   released code.
 - **GLM-5 ran with thinking off**, switched off in its chat template
   (`chat_template_kwargs: {"enable_thinking": false}`). The client here sends
-  only `reasoning_effort` (`LLM_REASONING_EFFORT`), so switch thinking off on
-  the server that serves the model.
+  only `reasoning_effort`, and a low effort is not that switch, so switch
+  thinking off on the server that serves the model.
 - **ProClaim 0.80 was measured on ProClaim's pre-release tree.** See
   REPRODUCIBILITY in [`ProClaim/NOTICE`](ProClaim/NOTICE).
 - **The data moves.** Europe PMC adds and corrects records every day, so the
