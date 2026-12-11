@@ -6,6 +6,7 @@ uv run pytest tests/test_eval_runners.py
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -154,3 +155,32 @@ def test_sqa_multi_refuses_the_orchestrator_transport_before_building_its_enviro
     assert completed.returncode == 1
     assert "cannot run with --via-api" in completed.stderr
     assert list(tmp_path.iterdir()) == []
+
+
+def test_sqa_skips_multi_on_a_host_that_cannot_list_its_gpus(tmp_path: Path) -> None:
+    """A CPU host with apptainer has no working nvidia-smi; bio and neuro must still finish cleanly."""
+    for name, body in (("apptainer", "exit 0"), ("nvidia-smi", "exit 127")):
+        stub = tmp_path / name
+        stub.write_text(f"#!/usr/bin/env bash\n{body}\n")
+        stub.chmod(0o755)
+    environment = {
+        **os.environ,
+        "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
+        "LIBRARIAN_URL": "http://localhost:1/v1",
+        # With an image set, the multi target goes on to count the GPUs.
+        "APPTAINER_IMAGE": "docker://example/image",
+        "BENCH_ENV_ROOT": str(tmp_path / "envs"),
+    }
+    script = REPO_ROOT / "evals" / "Literature" / "SQA_bench" / "run_sqa.sh"
+
+    completed = subprocess.run(
+        ["bash", str(script), "--dry-run"],
+        env=environment,
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        timeout=120,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    assert "SKIP  multi" in completed.stdout
