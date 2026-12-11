@@ -77,6 +77,10 @@ python -m evals.Literature.ProClaim.verifier \
   --cache
 ```
 
+A claim that errored or returned no parseable verdict stays in the denominator
+as incorrect (`n_errors` in `metrics.json` counts them). It is never cached, and
+`--resume` runs it again.
+
 `--subset` takes `signor`, `connectomedb` or `all`. `--model-config` reads
 agent settings (`llm_base_url`, `llm_model_name`, `thinking`, …) from a JSON or
 YAML file; CLI flags override it. A `tqdm` progress bar appears when `tqdm` is

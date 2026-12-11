@@ -276,16 +276,15 @@ class KnowledgeLayerSolver:
         started = time.perf_counter()
         query = retrieval_query or prompt
 
-        evidence_block = "No literature evidence was found for this query."
-        evidence_papers = 0
-        retrieval_error = None
         try:
             result = self.search_fn(query)
-            evidence_papers = len(result.get("evidence") or [])
-            evidence_block = format_evidence(result, self.char_budget)
-        except Exception as exc:  # pragma: no cover - network dependent
-            retrieval_error = str(exc)
-            evidence_block = f"Literature search failed: {exc}"
+        except Exception as exc:
+            # A failed search is not "nothing retrieved": answering it would
+            # score a baseline answer as a knowledge-layer one. Raising records
+            # the question as an error, with no LLM call, for --resume to retry.
+            raise RuntimeError(f"Literature search failed: {exc}") from exc
+        evidence_papers = len(result.get("evidence") or [])
+        evidence_block = format_evidence(result, self.char_budget)
 
         # With nothing retrieved, and parametric_fallback on, answer from the
         # bare MCQ exactly as the baseline does rather than from an empty
@@ -321,6 +320,5 @@ class KnowledgeLayerSolver:
                 "latency_seconds": round(time.perf_counter() - started, 3),
                 "literature_queries": [query],
                 "n_evidence_papers": evidence_papers,
-                "retrieval_error": retrieval_error,
             },
         }

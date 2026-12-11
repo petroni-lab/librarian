@@ -67,6 +67,10 @@ Other flags: `--evidence-char-budget` (raw passage characters per paper),
 `--max-workers`, `--resume`, `--max-examples`, `--via-api`. `--mode librarian`
 is a deprecated alias of `--mode knowledge`.
 
+A question whose literature search or model call failed is not answered. Its
+row is written with `error: true`, left out of the rates (`n_errors` in
+`metrics.json` counts them), and run again by `--resume`.
+
 ## Outputs (in `--out-dir`)
 
 - `predictions.jsonl` — one row per question: task, gold and predicted letter,
