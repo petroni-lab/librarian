@@ -6,9 +6,16 @@ supplementary material. The bench measures what `supplementary_stage` adds
 to accuracy, what it costs in retrieval time, and how supplementary paragraphs
 fare against main-text ones at each stage.
 
+**Experimental.** SuppQA is not one of the paper's benches: the paper's LAB-Bench
+evaluation excludes it. `setup.sh` and `literature_eval.sh` do not know it, and it
+has no locked environment; it runs in the repository's own `.venv`.
+
 Questions whose paper has no PMC id in Europe PMC are skipped. As upstream, each
 question is prefixed with the paper's title and DOI; that text is also the
 librarian's query. Scoring is the LabBench multiple-choice scoring, so no LLM judge is needed.
+
+The questions are downloaded at run time from the LAB-Bench repository, at the
+commit pinned in `run_suppqa_eval.py`; `--data-file` reads a local copy instead.
 
 ## Arms
 
@@ -30,7 +37,7 @@ From the repository root, with the librarian's LLM in `.env` (`LLM_*`):
 ```bash
 R=evals/Literature/results/suppqa
 ANSWER=(--model gpt-4o-2024-05-13)   # or a local vLLM: (--model "$LLM_MODEL" --base-url "$LLM_BASE_URL"), with OPENAI_API_KEY=EMPTY
-PY=(uv run --with openai python -m evals.Literature.SuppQA.run_suppqa_eval)
+PY=(uv run --extra supplementary --with openai python -m evals.Literature.SuppQA.run_suppqa_eval)
 
 "${PY[@]}" --arm preflight --out-dir $R/preflight
 "${PY[@]}" --arm baseline --out-dir $R/baseline "${ANSWER[@]}"
@@ -40,6 +47,9 @@ PY=(uv run --with openai python -m evals.Literature.SuppQA.run_suppqa_eval)
 uv run --with openai python -m evals.Literature.SuppQA.analyze_suppqa \
     $R/preflight $R/baseline $R/main $R/supp > $R/report.md
 ```
+
+`--extra supplementary` installs the Word and spreadsheet readers. Without it,
+`--arm preflight` and `--arm supp` stop with an `ImportError` that names the extra.
 
 `--resume` keeps finished rows and re-runs errored ones. `--max-examples N` runs
 a pilot, and `--max-workers` (default 4) sets how many questions run concurrently.

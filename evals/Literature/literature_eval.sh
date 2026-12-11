@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # literature_eval.sh — one entry point for the four literature benchmarks of the
-# paper, reproducing the **+Librarian row** of each table.
+# paper, re-running the **+Librarian row** of each table.
 #
 #   ./evals/Literature/literature_eval.sh --bench <litqa2|labbench|proclaim|sqa|all> [opts]
 #

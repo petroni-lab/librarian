@@ -1,7 +1,8 @@
 # Literature Benchmarks
 
-The harness behind the paper's literature tables, reproducing the **+Librarian**
-row of each. Every bench runs from a plain shell against an OpenAI-compatible
+The harness behind the paper's literature tables, re-running the **+Librarian**
+row of each; [Limits of a rerun](#limits-of-a-rerun) says what a rerun does and
+does not reproduce. Every bench runs from a plain shell against an OpenAI-compatible
 endpoint you are already serving; nothing here starts a model server, and
 nothing needs a scheduler.
 
@@ -159,10 +160,10 @@ would have needed.
 
 Paper row: SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, CloningScenarios 48.5.
 
-No GPU and no clone. The dataset streams from the gated
+No GPU and no clone. The dataset streams from the public
 [`futurehouse/lab-bench`](https://huggingface.co/datasets/futurehouse/lab-bench)
 dataset on the Hugging Face Hub at run time, which *is* the paper's ~80% public
-subset, so `hf auth login` is the only data prerequisite. Needs `OPENAI_API_KEY`
+subset, so there is no data prerequisite and no login. Needs `OPENAI_API_KEY`
 for the answering models.
 
 The runner loops the paper's four tasks × {`gpt-5.4`, `gpt-4o`}; `--only` takes
@@ -177,6 +178,25 @@ the retrieval knobs now in `librarian/config.toml`. These scripts pass no knob
 overrides, so a rerun measures the agent as currently configured: expect close,
 not identical. Say which librarian model you used — a different one makes a
 result incomparable rather than wrong.
+
+### Limits of a rerun
+
+This harness is the method the paper's numbers were measured with. It does not
+promise the same digits:
+
+- **The numbers were not produced by this tree.** They were measured before the
+  release, with an earlier, unreleased form of this harness and an earlier
+  version of the librarian. No row has been re-measured end to end with the
+  released code.
+- **GLM-5 ran with thinking off**, switched off in its chat template
+  (`chat_template_kwargs: {"enable_thinking": false}`). The client here sends
+  only `reasoning_effort`, and a low effort is not that switch, so switch
+  thinking off on the server that serves the model.
+- **ProClaim 0.80 was measured on ProClaim's pre-release tree.** See
+  REPRODUCIBILITY in [`ProClaim/NOTICE`](ProClaim/NOTICE).
+- **The data moves.** Europe PMC adds and corrects records every day, so the
+  evidence retrieved for a question can differ between two runs months apart.
+  LAB-Bench is read from the Hub at its current revision, not a pinned one.
 
 ## Troubleshooting
 
