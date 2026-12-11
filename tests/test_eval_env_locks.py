@@ -8,7 +8,6 @@ from __future__ import annotations
 import os
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -104,10 +103,17 @@ def test_relock_gives_uv_paths_inside_the_repository(tmp_path: Path) -> None:
     stub_uv = tmp_path / "uv"
     stub_uv.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "{recorded_arguments}"\n')
     stub_uv.chmod(0o755)
+    # Stands in for the base interpreter: setup.sh asks it only for its version,
+    # and goes on only if that is the one the locks were compiled for.
+    lock_header = (ENVS / "sqa.lock").read_text(encoding="utf-8").splitlines()[1]
+    lock_python = re.search(r"--python-version (\S+)", lock_header).group(1)
+    stub_python = tmp_path / "python"
+    stub_python.write_text(f"#!/usr/bin/env bash\necho {lock_python}\n")
+    stub_python.chmod(0o755)
     environment = {
         **os.environ,
         "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
-        "BENCH_BASE_PYTHON": sys.executable,
+        "BENCH_BASE_PYTHON": str(stub_python),
     }
 
     subprocess.run(
