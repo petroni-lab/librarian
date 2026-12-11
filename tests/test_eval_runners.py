@@ -1,0 +1,156 @@
+"""The benchmark runners read a model's reply correctly, and refuse a run they cannot score.
+
+uv run pytest tests/test_eval_runners.py
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import threading
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Iterator
+
+import pytest
+
+from evals.Literature.LabBench import run_labbench_eval
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+@contextmanager
+def _chat_server(choice: dict[str, Any]) -> Iterator[str]:
+    """Serve *choice* as the only choice of every chat completion; yield the base URL."""
+    reply = {
+        "id": "chatcmpl-1",
+        "object": "chat.completion",
+        "created": 0,
+        "model": "answer-model",
+        "choices": [{"index": 0, **choice}],
+    }
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            encoded = json.dumps(reply).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(encoded)))
+            self.end_headers()
+            self.wfile.write(encoded)
+
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return None
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}/v1"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@pytest.mark.parametrize(
+    ("choice", "expected_choice"),
+    [
+        # A vLLM server that names the thinking field `reasoning` and leaves
+        # `content` empty: the answer is in the thinking field.
+        (
+            {
+                "finish_reason": "stop",
+                "message": {
+                    "role": "assistant",
+                    "content": "",
+                    "reasoning": "[ANSWER]A[/ANSWER]",
+                },
+            },
+            "A",
+        ),
+        # Cut off by max_tokens mid-thought: the trace mentions an option, but
+        # the model never answered.
+        (
+            {
+                "finish_reason": "length",
+                "message": {
+                    "role": "assistant",
+                    "content": "",
+                    "reasoning_content": "Perhaps the answer is A, but let me check",
+                },
+            },
+            None,
+        ),
+    ],
+    ids=["answer-in-reasoning-field", "truncated-thinking-is-no-answer"],
+)
+def test_labbench_reads_the_answer_a_thinking_model_gave(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    choice: dict[str, Any],
+    expected_choice: str | None,
+) -> None:
+    for name in ("http_proxy", "https_proxy", "all_proxy"):
+        monkeypatch.delenv(name, raising=False)
+        monkeypatch.delenv(name.upper(), raising=False)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    data_file = tmp_path / "dbqa.jsonl"
+    question = {
+        "id": "q1",
+        "question": "Which gene is mutated?",
+        "ideal": "TP53",
+        "distractors": ["BRCA1", "EGFR"],
+    }
+    data_file.write_text(json.dumps(question) + "\n", encoding="utf-8")
+    out_dir = tmp_path / "out"
+
+    with _chat_server(choice) as base_url:
+        args = run_labbench_eval.parse_args(
+            [
+                "--task", "DbQA", "--mode", "baseline", "--no-progress",
+                "--base-url", base_url, "--api-key", "test-key",
+                "--data-file", str(data_file), "--out-dir", str(out_dir),
+            ]
+        )  # fmt: skip
+        run_labbench_eval.run_evaluation(args)
+
+    row = json.loads((out_dir / "predictions.jsonl").read_text(encoding="utf-8"))
+    assert row["error"] is False
+    assert row["predicted_choice"] == expected_choice
+
+
+def test_sqa_refuses_the_orchestrator_transport() -> None:
+    """The orchestrator's answers carry no [n] citations, so Citation F1 would be ~0."""
+    script = REPO_ROOT / "evals" / "Literature" / "SQA_bench" / "run_sqa_new_stack.py"
+    completed = subprocess.run(
+        [sys.executable, str(script), "--via-api"],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        timeout=120,
+    )
+    assert completed.returncode == 2
+    assert "--via-api is not supported" in completed.stderr
+
+
+def test_sqa_multi_refuses_the_orchestrator_transport_before_building_its_environment(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run that is refused must not first spend minutes installing an environment."""
+    monkeypatch.delenv("PYTHON_BIN", raising=False)
+    monkeypatch.setenv("BENCH_ENV_ROOT", str(tmp_path))
+    # A build attempt fails at once instead of downloading the environment.
+    monkeypatch.setenv("BENCH_ENV_NO_BUILD", "true")
+    script = REPO_ROOT / "evals" / "Literature" / "SQA_bench" / "run_sqa_multi.sh"
+    completed = subprocess.run(
+        ["bash", str(script), "--via-api"],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        timeout=120,
+    )
+    assert completed.returncode == 1
+    assert "cannot run with --via-api" in completed.stderr
+    assert list(tmp_path.iterdir()) == []

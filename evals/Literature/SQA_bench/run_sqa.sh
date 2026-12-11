@@ -12,22 +12,20 @@
 # prometheus-8x7b-v2.0 at --tensor-parallel-size 4. Without them it is skipped,
 # unless it was asked for by name, which is an error.
 #
-# --via-api runs bio/neu on the orchestrator (POST /run-agent/stream) rather than
-# on in-process agents; LIBRARIAN_URL and the ablation flags are then unused,
-# because the pods run their deployed configuration. It applies to multi too,
-# which still needs its GPUs for the judges.
+# --via-api is refused: orchestrator.py writes author-year citations, and
+# Citation F1 is scored on numbered [n] citations only, so the run would
+# complete and report a Citation F1 near zero.
 #
 # --skip-citation-eval stops a bio/neu run after the answers. Generation is pure
 # network and AutoAIS needs a GPU, so the cheap split is to answer on a CPU box
 # and re-run the same command without the flag on a GPU one: --resume goes
 # straight to scoring.
 #
-# --no-librarian answers from the model alone (the parametric baseline row); it
-# and the librarian ablation flags force the in-process path.
+# --no-librarian answers from the model alone (the parametric baseline row).
 #
-# Env: LIBRARIAN_URL (required unless --via-api), LIBRARIAN_MODEL, SYNTHESIS_MODEL,
+# Env: LIBRARIAN_URL (required), LIBRARIAN_MODEL, SYNTHESIS_MODEL,
 #      RESULTS_ROOT, LIMIT, MAX_WORKERS, JUDGE_GPUS, ONLY, APPTAINER_IMAGE,
-#      VIA_API, LIBRARIAN_API_URL, SKIP_CITATION_EVAL, DRY_RUN.
+#      SKIP_CITATION_EVAL, DRY_RUN.
 set -euo pipefail
 
 SQA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -43,16 +41,25 @@ LIBRARIAN_MODEL="${LIBRARIAN_MODEL:-glm-5-fp8}"
 SYNTHESIS_MODEL="${SYNTHESIS_MODEL:-$LIBRARIAN_MODEL}"
 RESULTS_ROOT="${RESULTS_ROOT:-$SQA_DIR/../results}"
 JUDGE_GPUS="${JUDGE_GPUS:-4}"
-VIA_API="${VIA_API:-false}"
 SKIP_CITATION_EVAL="${SKIP_CITATION_EVAL:-false}"
 BASELINE_ARGS=()
 ONLY="${ONLY:-}"
 DRY_RUN="${DRY_RUN:-false}"
 
+# Why is in the header. Reached by the flag, and by VIA_API=true in the
+# environment, which is how literature_eval.sh hands the transport down.
+refuse_via_api() {
+    echo "ERROR: ScholarQA-Bench cannot run with --via-api: the orchestrator writes" >&2
+    echo "       author-year citations, and Citation F1 is scored on numbered [n]" >&2
+    echo "       citations only. Run it in-process: drop --via-api and set LIBRARIAN_URL." >&2
+    exit 1
+}
+[ "${VIA_API:-false}" = true ] && refuse_via_api
+
 while [ $# -gt 0 ]; do
     case "$1" in
         --only) ONLY="${ONLY:+$ONLY,}$2"; shift 2 ;;
-        --via-api) VIA_API=true; shift ;;
+        --via-api) refuse_via_api ;;
         --skip-citation-eval) SKIP_CITATION_EVAL=true; shift ;;
         --limit) LIMIT="$2"; shift 2 ;;
         --dry-run) DRY_RUN=true; shift ;;
@@ -60,27 +67,19 @@ while [ $# -gt 0 ]; do
         # used to suggest it, and it is the obvious thing to reach for.
         --resume) shift ;;
         # Baseline and ablation arms, forwarded verbatim to run_sqa_new_stack.py.
-        # None has an API equivalent -- the pods run their deployed config -- so
-        # each also turns --via-api off rather than quietly measuring the wrong
-        # thing. literature_eval.sh does the same for a run started there.
         --no-librarian|--no-librarian-full-text)
-            BASELINE_ARGS+=("$1"); VIA_API=false; shift ;;
+            BASELINE_ARGS+=("$1"); shift ;;
         --librarian-num-subqueries|--librarian-paragraphs-per-subquery)
-            BASELINE_ARGS+=("$1" "$2"); VIA_API=false; shift 2 ;;
-        -h|--help) sed -n '1,30p' "$0"; exit 0 ;;
+            BASELINE_ARGS+=("$1" "$2"); shift 2 ;;
+        -h|--help) sed -n '1,28p' "$0"; exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 1 ;;
     esac
 done
 
-# Each --via-api worker costs one round trip; each in-process worker also runs
-# Stage-2 BM25 on this box, so it gets the lower default. Both change
-# wall-clock, not scores -- see [concurrency] in ../literature_eval.toml.
-if [ "$VIA_API" = true ]; then
-    MAX_WORKERS="${MAX_WORKERS:-16}"
-else
-    MAX_WORKERS="${MAX_WORKERS:-4}"
-    [ -n "$LIBRARIAN_URL" ] || { echo "ERROR: set LIBRARIAN_URL (or pass --via-api)." >&2; exit 1; }
-fi
+# Each worker also runs Stage-2 BM25 on this box, hence the low default. It
+# changes wall-clock, not scores -- see [concurrency] in ../literature_eval.toml.
+MAX_WORKERS="${MAX_WORKERS:-4}"
+[ -n "$LIBRARIAN_URL" ] || { echo "ERROR: set LIBRARIAN_URL." >&2; exit 1; }
 
 want() { [ -z "$ONLY" ] || grep -qx "$1" <<< "${ONLY//,/$'\n'}"; }
 
@@ -102,7 +101,6 @@ run_autoais_bench() {
         --librarian-base-url "$LIBRARIAN_URL" --librarian-model "$LIBRARIAN_MODEL"
         --max-workers "$MAX_WORKERS" --resume
     )
-    [ "$VIA_API" = true ] && cmd+=(--via-api)
     [ "$SKIP_CITATION_EVAL" = true ] && cmd+=(--skip-citation-eval)
     cmd+=(${BASELINE_ARGS[@]+"${BASELINE_ARGS[@]}"})
     [ -n "${LIMIT:-}" ] && cmd+=(--limit "$LIMIT")
@@ -144,7 +142,6 @@ elif want multi; then
         --max-workers "$MAX_WORKERS"
         --output-dir "$RESULTS_ROOT/sqa_multi_bio"
     )
-    [ "$VIA_API" = true ] && cmd+=(--via-api)
     cmd+=(${BASELINE_ARGS[@]+"${BASELINE_ARGS[@]}"})
     [ -n "${LIMIT:-}" ] && cmd+=(--limit "$LIMIT")
 

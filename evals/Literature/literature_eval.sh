@@ -43,7 +43,8 @@
 #                       http://localhost:8080). Start it from the repo root with
 #                       `uv run uvicorn orchestrator:app --port 8080`. A run that
 #                       passes a baseline or per-run-knob flag falls back to
-#                       in-process, with a note.
+#                       in-process, with a note. Not for sqa, which is refused:
+#                       the orchestrator's answers carry no [n] citations.
 #   --dry-run           print the commands and exit
 #   -h                  this header
 #
@@ -183,6 +184,18 @@ else
     done <<< "${BENCH//,/$'\n'}"
 fi
 export LIBRARIAN_URL LIBRARIAN_MODEL ANSWER_MODEL ANSWER_URL RESULTS_ROOT ONLY DRY_RUN
+
+# sqa has no API path (SQA_bench/run_sqa.sh says why and refuses it too). Said
+# here so that a multi-bench run stops before the first bench, not at sqa.
+if [ "$VIA_API" = true ]; then
+    case " ${BENCHES[*]} " in
+        *" sqa "*)
+            echo "ERROR: --via-api does not cover sqa: the orchestrator writes author-year" >&2
+            echo "       citations, and Citation F1 is scored on numbered [n] citations only." >&2
+            echo "       Run sqa in-process, in its own invocation without --via-api." >&2
+            exit 1 ;;
+    esac
+fi
 
 # ── Preflight: assert the endpoint actually serves $LIBRARIAN_MODEL ───────────
 list_served_models() {

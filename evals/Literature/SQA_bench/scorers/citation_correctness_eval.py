@@ -128,6 +128,11 @@ def get_max_memory():
     max_memory = f"{free_in_GB - 6}GB"
     n_gpus = torch.cuda.device_count()
     max_memory = {i: max_memory for i in range(n_gpus)}
+    # Without a "cpu" entry, whatever does not fit the GPU budget is sent to
+    # disk, which from_pretrained refuses (no offload_folder). On a small GPU
+    # the per-chunk reload sees less free memory than the first load and
+    # crashed there; the overflow now goes to RAM (same weights, slower layers).
+    max_memory["cpu"] = "32GB"
     return max_memory
 
 

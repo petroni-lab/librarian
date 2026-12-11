@@ -27,7 +27,8 @@ MODIFICATIONS
     (+935/-200). Added: a configurable AutoAIS input-token cap with an
     out-of-memory fallback that retries at successively shorter limits, chunked
     scoring with an optional model reload per chunk (`--autoais_chunk_size`,
-    `--autoais_reload_model_per_chunk`), and a per-question results dump. These
+    `--autoais_reload_model_per_chunk`), a per-question results dump, and
+    spill-over of the AutoAIS model to RAM when a GPU is too small for it. These
     make the full 1451- and 1308-question sets scoreable on one GPU; they do not
     change how a citation is judged.
   - `prometheus_eval.py` (+719/-163) — points at a judge served over an

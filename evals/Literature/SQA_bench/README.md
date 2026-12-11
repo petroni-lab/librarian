@@ -45,6 +45,10 @@ synthesises through instead — papers rendered as `[REF_n]` blocks with a looku
 table, plus the matching summarizer prompt. Retrieval, ranking and the evidence
 are untouched; only how the answer names a paper changes.
 
+That is also why this benchmark refuses `--via-api`: `orchestrator.py` answers
+with the shipped `SynthesisAgent`, so the run would report that near-zero
+Citation F1.
+
 The scorers are derived from ScholarQABench (MIT) but live in
 [`scorers/`](scorers/NOTICE), not in the clone: `citation_correctness_eval.py`
 for AutoAIS, `prometheus_eval.py` for the two judge passes, and `run_utils.py`.
