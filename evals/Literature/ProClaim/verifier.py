@@ -415,8 +415,7 @@ def run_proclaim_evaluation(
     ordered_examples = list(examples)
     existing_rows = _load_prediction_rows(predictions_path) if resume else {}
     selected_ids = {example.id for example in ordered_examples}
-    # Failed rows are left out, so --resume runs their claims again. The retried
-    # row is appended after the failed one and wins when the file is read back.
+    # Failed rows are dropped so --resume runs their claims again.
     prediction_rows_by_id = {
         key: row
         for key, row in existing_rows.items()
@@ -434,7 +433,11 @@ def run_proclaim_evaluation(
         )
     )
 
-    if not resume:
+    if resume:
+        # Rewrite kept rows cleanly so failed rows and any truncated trailing
+        # line are removed before new rows are appended.
+        _write_jsonl(predictions_path, list(prediction_rows_by_id.values()))
+    else:
         predictions_path.write_text("", encoding="utf-8")
 
     total = len(ordered_examples)
@@ -565,7 +568,8 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Compute AGR, macro FPR/FNR, confusion matrix, and per-class PRF.
 
     A row failing :func:`row_succeeded` stays in the denominator as incorrect:
-    it is a false negative for its gold label and is absent from the confusion
+    it is a false negative for its gold label, is excluded from the other
+    labels' FPR negatives (neither FP nor TN), and is absent from the confusion
     matrix, whose columns hold only labels the model gave. ``n_errors`` counts
     those rows.
     """
@@ -593,6 +597,8 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         _append_float(iteration_counts, metadata.get("iterations"))
 
     total = len(rows)
+    n_errors = sum(failed_by_gold.values())
+    succeeded = total - n_errors
     correct = sum(confusion[label][label] for label in LABELS)
     per_class: dict[str, dict[str, Any]] = {}
     macro_fpr_values: list[float] = []
@@ -601,10 +607,10 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for label in LABELS:
         tp = confusion[label][label]
         fp = sum(confusion[gold][label] for gold in LABELS if gold != label)
-        fn = failed_by_gold[label] + sum(
-            confusion[label][pred] for pred in LABELS if pred != label
-        )
-        tn = total - tp - fp - fn
+        predicted_fn = sum(confusion[label][pred] for pred in LABELS if pred != label)
+        fn = failed_by_gold[label] + predicted_fn
+        # Failed rows produced no verdict, so count only succeeded non-label rows as TN.
+        tn = succeeded - tp - fp - predicted_fn
         precision = _safe_div(tp, tp + fp)
         recall = _safe_div(tp, tp + fn)
         f1 = _safe_div(2 * precision * recall, precision + recall)
@@ -627,7 +633,7 @@ def compute_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
     return {
         "n": total,
-        "n_errors": sum(failed_by_gold.values()),
+        "n_errors": n_errors,
         "agr": round(_safe_div(correct, total), 4),
         "accuracy": round(_safe_div(correct, total), 4),
         "macro_fpr": round(sum(macro_fpr_values) / len(LABELS), 4),

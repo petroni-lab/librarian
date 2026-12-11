@@ -111,8 +111,14 @@ def test_labbench_failed_retrieval_is_an_error_row_not_an_answer(
 
 
 def _proclaim_examples() -> list[verifier.ProClaimExample]:
-    """Four claims in one subset; c3's gold label equals the fallback label."""
-    gold_labels = {"c1": "SUPPORT", "c2": "REFUTE", "c3": "UNCERTAIN", "c4": "REFUTE"}
+    """Five claims in one subset; c3's gold label equals the fallback label."""
+    gold_labels = {
+        "c1": "SUPPORT",
+        "c2": "REFUTE",
+        "c3": "UNCERTAIN",
+        "c4": "REFUTE",
+        "c5": "REFUTE",
+    }
     return [
         verifier.ProClaimExample(
             id=claim_id,
@@ -135,7 +141,8 @@ def test_proclaim_failed_claims_count_as_wrong_and_are_retried_on_resume(
     """A claim that errored or returned no parseable verdict is not a prediction.
 
     It is recorded with the fallback label UNCERTAIN, so scoring it as predicted
-    would credit every failed claim whose gold label is UNCERTAIN; and reusing
+    would credit every failed claim whose gold label is UNCERTAIN; counting it
+    as a true negative for the other labels would lower macro FPR; and reusing
     it from the cache or on --resume would make the failure permanent.
     """
     examples = _proclaim_examples()
@@ -147,47 +154,78 @@ def test_proclaim_failed_claims_count_as_wrong_and_are_retried_on_resume(
             raise RuntimeError("Europe PMC 503")
         if "Claim c3" in prompt:
             return "no verdict in this reply"
+        # c1 is correct (SUPPORT/SUPPORT); c4 is a false positive for SUPPORT.
         return _verdict("SUPPORT")
 
     first_config = verifier.EvalConfig(
         progress=False, cache_enabled=True, cache_path=cache_path, runner=first_runner
     )
     first = verifier.run_proclaim_evaluation(
-        examples[:3], config=first_config, out_dir=out_dir
+        examples[:4], config=first_config, out_dir=out_dir
     )["metrics"]["combined"]
-    assert first["n"] == 3
-    assert first["agr"] == round(1 / 3, 4)
+    assert first["n"] == 4
+    assert first["agr"] == round(1 / 4, 4)
     assert first["n_errors"] == 2
     assert first["confusion_matrix"]["UNCERTAIN"]["UNCERTAIN"] == 0
     assert first["per_class"]["UNCERTAIN"]["fn"] == 1
+    # Failed rows c2 and c3 must not count as true negatives for SUPPORT: only
+    # c4 is a non-SUPPORT claim with a real verdict, and it was a false positive.
+    assert first["per_class"]["SUPPORT"]["tn"] == 0
+    assert first["macro_fpr"] == round(1 / 3, 4)
     assert "counted as incorrect" in (out_dir / "summary.md").read_text("utf-8")
 
-    # A run killed mid-append leaves a truncated last line; resume must survive it.
+    # A run killed mid-append leaves a truncated last line. A resumed run that
+    # is ALSO killed mid-way must not have glued new rows onto that fragment.
     predictions_path = out_dir / "predictions.jsonl"
     with predictions_path.open("a", encoding="utf-8") as handle:
-        handle.write('{"id": "c4", "subset": "signor", "predicted_label":')
+        handle.write('{"id": "c5", "subset": "signor", "predicted_label":')
 
-    retried: list[str] = []
+    interrupted_calls: list[str] = []
 
-    def second_runner(prompt: str) -> str:
-        claim_id = next(c for c in ("c1", "c2", "c3", "c4") if f"Claim {c}" in prompt)
-        retried.append(claim_id)
-        return _verdict({"c2": "REFUTE", "c3": "UNCERTAIN", "c4": "REFUTE"}[claim_id])
+    def interrupted_runner(prompt: str) -> str:
+        claim_id = next(
+            c for c in ("c1", "c2", "c3", "c4", "c5") if f"Claim {c}" in prompt
+        )
+        interrupted_calls.append(claim_id)
+        if claim_id == "c5":
+            raise KeyboardInterrupt
+        return _verdict({"c2": "REFUTE", "c3": "UNCERTAIN"}[claim_id])
 
-    second_config = verifier.EvalConfig(
-        progress=False, cache_enabled=True, cache_path=cache_path, runner=second_runner
+    interrupted_config = verifier.EvalConfig(
+        progress=False,
+        cache_enabled=True,
+        cache_path=cache_path,
+        runner=interrupted_runner,
     )
-    second = verifier.run_proclaim_evaluation(
-        examples, config=second_config, out_dir=out_dir, resume=True
+    with pytest.raises(KeyboardInterrupt):
+        verifier.run_proclaim_evaluation(
+            examples, config=interrupted_config, out_dir=out_dir, resume=True
+        )
+    assert interrupted_calls == ["c2", "c3", "c5"]
+
+    final_calls: list[str] = []
+
+    def final_runner(prompt: str) -> str:
+        claim_id = next(
+            c for c in ("c1", "c2", "c3", "c4", "c5") if f"Claim {c}" in prompt
+        )
+        final_calls.append(claim_id)
+        return _verdict("REFUTE")
+
+    final_config = verifier.EvalConfig(
+        progress=False, cache_enabled=True, cache_path=cache_path, runner=final_runner
+    )
+    final = verifier.run_proclaim_evaluation(
+        examples, config=final_config, out_dir=out_dir, resume=True
     )["metrics"]["combined"]
 
-    assert sorted(retried) == ["c2", "c3", "c4"]
+    assert final_calls == ["c5"]
     saved_rows = [
         json.loads(line)
         for line in predictions_path.read_text(encoding="utf-8").split("\n")
         if line.strip()
     ]
-    assert [row["id"] for row in saved_rows] == ["c1", "c2", "c3", "c4"]
-    assert second["n"] == 4
-    assert second["n_errors"] == 0
-    assert second["agr"] == 1.0
+    assert [row["id"] for row in saved_rows] == ["c1", "c2", "c3", "c4", "c5"]
+    assert final["n"] == 5
+    assert final["n_errors"] == 0
+    assert final["agr"] == round(4 / 5, 4)
