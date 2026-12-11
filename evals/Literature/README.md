@@ -115,12 +115,14 @@ listed in `envs_optional` may fail to build during eager setup without failing
 the setup; a run that needs it tries again and fails there.
 
 `envs/_librarian.in` is the shared base every bench includes — the librarian's
-own runtime dependencies, since every bench runs the agent in-process.
+own runtime dependencies and its `cache` and `supplementary` extras, since every
+bench runs the agent in-process.
 
 The repository is not a package (`[tool.uv] package = false`), so its code
 reaches a bench environment on `PYTHONPATH` rather than through an install. Only
-its dependencies are in the lock; keep `envs/_librarian.in` in step with
-`pyproject.toml` by hand.
+its dependencies are in the lock. After changing a dependency in
+`pyproject.toml`, copy it to `envs/_librarian.in` and run `setup.sh --relock`;
+`tests/test_eval_env_locks.py` fails until both are done.
 
 ## Configuration
 
