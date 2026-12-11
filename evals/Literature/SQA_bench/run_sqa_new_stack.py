@@ -716,6 +716,12 @@ if len(predictions) > n_success:
         f"WARNING: {len(predictions) - n_success} question(s) failed and are "
         "EXCLUDED from the scores. Re-run with --resume to retry them."
     )
+if n_success == 0:
+    # Scoring an empty set prints Citation F1 0.00, which reads as a result.
+    sys.exit(
+        "ERROR: no question was answered, so there is nothing to score. "
+        "Fix the failures above and re-run with --resume."
+    )
 
 # ---------------------------------------------------------------------------
 # Citation eval (AutoAIS)
