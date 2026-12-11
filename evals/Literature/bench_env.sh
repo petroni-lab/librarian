@@ -195,8 +195,7 @@ bench_load_config() {
     # Assigned before it is evaluated: `eval "$(...)"` would turn a failed load
     # into an empty script, and the run would go on with every setting unset.
     exports="$("$boot" "$LIT_ROOT/load_config.py")" || {
-        _bench_die "$boot could not read the configuration (error above).
-       It needs Python 3.11 or newer; run \`uv sync\` at the repository root"; return 1; }
+        _bench_die "$boot could not read the configuration (error above)"; return 1; }
     eval "$exports"
 }
 
