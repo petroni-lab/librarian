@@ -217,3 +217,5 @@ def test_sqa_does_not_score_a_run_in_which_no_question_was_answered(tmp_path: Pa
     assert completed.returncode != 0
     assert "no question was answered" in completed.stderr
     assert "CITATION EVAL" not in completed.stdout
+    # What --resume picks up is on disk before the stop.
+    assert list((tmp_path / "out").glob("pred_*_errors.json"))
