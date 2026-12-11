@@ -5,7 +5,10 @@ uv run pytest tests/test_eval_env_locks.py
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -86,8 +89,34 @@ def test_lock_pins_everything_its_spec_requires(lock: Path) -> None:
 
 
 @pytest.mark.parametrize("lock", sorted(ENVS.glob("*.lock")), ids=lambda lock: lock.stem)
-def test_lock_header_names_no_path_outside_the_repository(lock: Path) -> None:
-    """uv copies its arguments into the header, so an absolute path there is published."""
+def test_lock_header_names_its_python_and_no_absolute_path(lock: Path) -> None:
+    """The harness reads the Python version from the header, and the header is published."""
     compile_command = lock.read_text(encoding="utf-8").splitlines()[1]
 
+    assert "--python-version 3." in compile_command
     assert " /" not in compile_command
+
+
+def test_relock_gives_uv_paths_inside_the_repository(tmp_path: Path) -> None:
+    """uv copies its arguments into the lock header, so they must not name the checkout."""
+    recorded_arguments = tmp_path / "uv-arguments"
+    # Stands in for uv: records what it was asked to compile and writes no lock.
+    stub_uv = tmp_path / "uv"
+    stub_uv.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "{recorded_arguments}"\n')
+    stub_uv.chmod(0o755)
+    environment = {
+        **os.environ,
+        "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
+        "BENCH_BASE_PYTHON": sys.executable,
+    }
+
+    subprocess.run(
+        ["bash", str(ENVS.parent / "setup.sh"), "--relock", "sqa"],
+        env=environment,
+        check=True,
+        capture_output=True,
+        timeout=120,
+    )
+
+    arguments = recorded_arguments.read_text(encoding="utf-8").splitlines()
+    assert arguments[-2:] == ["evals/Literature/envs/sqa.lock", "evals/Literature/envs/sqa.in"]

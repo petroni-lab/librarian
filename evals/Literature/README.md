@@ -122,7 +122,8 @@ The repository is not a package (`[tool.uv] package = false`), so its code
 reaches a bench environment on `PYTHONPATH` rather than through an install. Only
 its dependencies are in the lock. After changing a dependency in
 `pyproject.toml`, copy it to `envs/_librarian.in` and run `setup.sh --relock`;
-`tests/test_eval_env_locks.py` fails until both are done.
+`tests/test_eval_env_locks.py` fails while `envs/_librarian.in` differs from
+`pyproject.toml`, or a lock lacks a pin its `.in` file accepts.
 
 ## Configuration
 
