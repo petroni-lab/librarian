@@ -22,14 +22,11 @@ from __future__ import annotations
 import os
 import shlex
 import sys
+import tomllib
 from pathlib import Path
 from string import Template
 from typing import Any
 
-try:  # Python 3.11+
-    import tomllib
-except ModuleNotFoundError:  # 3.10, via mashumaro[toml]
-    import tomli as tomllib  # type: ignore[no-redef]
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_CONFIG = HERE / "literature_eval.toml"
