@@ -72,7 +72,6 @@ mlp_model_dir: models/sufficiency_classifier
 
 # Prompt options
 include_subclaim_examples: false
-claim_only: true   # match connectomedb_librarian: claim-only prompt (no subclaim decomposition)
 
 # Logging
 verbose: false

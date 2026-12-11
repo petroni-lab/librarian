@@ -1,16 +1,17 @@
 """Run a literature agent on the orchestrator instead of importing it.
 
-Every benchmark here has two ways to reach the agent. In-process is the default:
-build ``LibrarianAgent`` / ``SynthesisAgent`` in the eval process. This module is
-the other way -- ``POST /run-agent/stream`` against a running
+The retrieval-only benchmarks have two ways to reach the agent. In-process is
+the default: build ``LibrarianAgent`` in the eval process. This module is the
+other way -- ``POST /run-agent/stream`` against a running
 ``orchestrator.py``, which builds the same agents inside the server process. The
 librarian's CPU-bound Stage-2 BM25 then runs on the server, and a question costs
 one round trip rather than one per LLM call.
 
 The server runs the configuration it was started with, so no per-run knob --
 sub-query count, the full-text toggle, a different model -- applies on this path,
-and an arm that varies one has to stay in-process. Synthesis and retrieval also
-share one model, the server's ``LLM_MODEL``.
+and an arm that varies one has to stay in-process. ScholarQA-Bench always
+does: it is scored on ``[n]`` citations, which the server's synthesis does not
+write.
 
 Concurrency is the caller's to manage; see ``[concurrency]`` in
 ``literature_eval.toml``.

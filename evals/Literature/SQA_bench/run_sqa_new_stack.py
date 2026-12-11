@@ -41,7 +41,6 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 
 from librarian.config import load_runtime_config  # noqa: E402
-from evals.Literature import orchestrator_client  # noqa: E402
 from librarian.agent import LibrarianAgent  # noqa: E402
 from evals.Literature.SQA_bench.numbered_citations import (  # noqa: E402
     NumberedCitationSynthesisAgent,
@@ -162,24 +161,7 @@ parser.add_argument(
 parser.add_argument(
     "--via-api",
     action="store_true",
-    help=(
-        "Run each question on the orchestrator (POST /run-agent/stream) instead "
-        "of an in-process agent. The run lands on whichever replica has a free "
-        "MAX_CONCURRENT_AGENTS slot, so Stage-2 BM25 uses pod CPUs and each "
-        "question costs one round trip instead of one per LLM call. "
-        "Incompatible with the librarian ablation flags."
-    ),
-)
-parser.add_argument(
-    "--api-base-url",
-    default=os.environ.get("LIBRARIAN_API_URL", "http://localhost:8080"),
-    help="Orchestrator API base for --via-api (env: LIBRARIAN_API_URL).",
-)
-parser.add_argument(
-    "--api-timeout",
-    type=float,
-    default=1800.0,
-    help="Read timeout in seconds for one --via-api question (default: 1800).",
+    help="Not supported for this benchmark; accepted only to say why.",
 )
 parser.add_argument(
     "--verbose", action="store_true", help="Enable agent verbose logging."
@@ -213,25 +195,15 @@ parser.add_argument(
 )
 args = parser.parse_args()
 
-# The orchestrator runs the configuration its pods were deployed with, so no
-# per-run knob applies on that path. Refuse rather than report an arm's number
-# for a run that never varied anything.
+# orchestrator.py answers with SynthesisAgent, which cites as author-year links.
+# Citation F1 is scored on [n] citations only, so such a run would complete and
+# report a Citation F1 near zero. Refuse it instead.
 if args.via_api:
-    _api_conflicts = [
-        flag
-        for flag, is_set in (
-            ("--no-librarian", args.no_librarian),
-            ("--no-librarian-full-text", args.no_librarian_full_text),
-            ("--librarian-num-subqueries", args.librarian_num_subqueries is not None),
-            (
-                "--librarian-paragraphs-per-subquery",
-                args.librarian_paragraphs_per_subquery is not None,
-            ),
-        )
-        if is_set
-    ]
-    if _api_conflicts:
-        parser.error(f"--via-api cannot be combined with: {', '.join(_api_conflicts)}")
+    parser.error(
+        "--via-api is not supported for ScholarQA-Bench: the orchestrator writes "
+        "author-year citations, and Citation F1 is scored on numbered [n] "
+        "citations only. Run in-process instead (drop --via-api)."
+    )
 
 # ---------------------------------------------------------------------------
 # Resolve model / base-URL for each agent
@@ -276,17 +248,12 @@ def _sanitize(s: str) -> str:
     return s.replace("/", "_").replace(" ", "_")
 
 
-# The predictions filename, which --resume also matches on. Under --via-api the
-# model flags are inert -- the pods serve their own -- so the tag says "api"
-# rather than naming a model this side did not choose.
-if args.via_api:
-    synth_tag = lib_tag = "api"
+# The predictions filename, which --resume also matches on.
+synth_tag = _sanitize(synthesis_model or "default")
+if args.no_librarian:
+    lib_tag = "none"
 else:
-    synth_tag = _sanitize(synthesis_model or "default")
-    if args.no_librarian:
-        lib_tag = "none"
-    else:
-        lib_tag = _sanitize(librarian_model or "default")
+    lib_tag = _sanitize(librarian_model or "default")
 model_file_tag = f"synth-{synth_tag}_lib-{lib_tag}"
 
 OUTPUT_DIR = os.environ.get(
@@ -470,8 +437,7 @@ class _LibrarianSynthesisPipeline:
     The two agents are separate in this repository -- ``LibrarianAgent`` returns
     ranked passages and ``SynthesisAgent`` writes over them -- so this composes
     them into the one ``{"action", "summary", "passages"}`` record the rest of
-    this script (``validate_result``, ``build_prediction_entry``) reads, which is
-    also what the ``--via-api`` transport returns.
+    this script (``validate_result``, ``build_prediction_entry``) reads.
 
     There is no router: SQA questions are always literature questions, so every
     one retrieves. That is the ``action: "search"`` branch an internal router
@@ -514,42 +480,6 @@ def _agent_for_thread() -> _LibrarianSynthesisPipeline:
     return _thread_local.agent
 
 
-# ---------------------------------------------------------------------------
-# API transport (--via-api)
-# ---------------------------------------------------------------------------
-# The alternative to the in-process agents above; see
-# evals/Literature/orchestrator_client.py. SQA asks for `literature_synthesis`
-# rather than `librarian`: Citation F1 is scored on the written summary, which
-# the librarian agent alone never produces.
-def _run_via_api(question: str) -> dict:
-    """Answer one question through the orchestrator instead of in-process.
-
-    The wire contract drops ``passages`` and ``evidence`` (they restate
-    ``papers``), so ``papers`` is returned under the ``passages`` key that
-    :func:`build_prediction_entry` and :func:`validate_result` already read --
-    it carries the same ``title`` / ``year`` / ``evidence_snippets`` they use.
-
-    :param question: The benchmark question text.
-    :returns: ``{"action", "summary", "passages"}``, shaped like ``run()``.
-    """
-    results = orchestrator_client.run_agent(
-        question,
-        agent="literature_synthesis",
-        base_url=args.api_base_url,
-        source="sqa-eval",
-        session_prefix=f"sqa-{args.bench}",
-        read_timeout=args.api_timeout,
-    )
-    return {
-        "action": results.get("action", "search"),
-        "summary": results.get("summary", ""),
-        "passages": results.get("papers") or [],
-    }
-
-
-print(
-    f"Transport:  {'orchestrator API ' + args.api_base_url if args.via_api else 'in-process agents'}"
-)
 print(f"Workers:    {args.max_workers}")
 print(f"Output dir: {OUTPUT_DIR}")
 
@@ -646,8 +576,6 @@ def _run_one(q: dict) -> None:
                 max_tokens=8192,
             )
             result = {"action": "reply", "summary": answer, "passages": []}
-        elif args.via_api:
-            result = _run_via_api(q["input"])
         else:
             result = _agent_for_thread().run(q["input"])
         validate_result(result, q["input"], require_passages=not args.no_librarian)
@@ -726,8 +654,6 @@ for retry_round in range(1, args.max_retries + 1):
                     max_tokens=8192,
                 )
                 result = {"action": "reply", "summary": answer, "passages": []}
-            elif args.via_api:
-                result = _run_via_api(q_input)
             else:
                 result = _agent_for_thread().run(q_input)
             validate_result(result, q_input, require_passages=not args.no_librarian)
