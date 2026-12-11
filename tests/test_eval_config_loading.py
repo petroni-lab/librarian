@@ -38,7 +38,9 @@ def test_configuration_loads_on_a_fresh_clone_through_the_python_uv_finds(tmp_pa
     old_python.chmod(0o755)
     # Stands in for uv: `uv python find` answers with a working interpreter.
     stub_uv = tmp_path / "uv"
-    stub_uv.write_text(f'#!/usr/bin/env bash\necho "{sys.executable}"\n')
+    stub_uv.write_text(
+        f'#!/usr/bin/env bash\n[ "$1 $2" = "python find" ] && echo "{sys.executable}"\n'
+    )
     stub_uv.chmod(0o755)
     environment = {
         **os.environ,
@@ -46,7 +48,9 @@ def test_configuration_loads_on_a_fresh_clone_through_the_python_uv_finds(tmp_pa
         # A repository root with no .venv in it.
         "REPO_ROOT": str(tmp_path),
     }
-    environment.pop("LIBRARIAN_MODEL", None)
+    # Settings of the developer's own shell that would change what is loaded.
+    for inherited in ("LIBRARIAN_MODEL", "LITERATURE_EVAL_CONFIG", "BENCH_BASE_PYTHON"):
+        environment.pop(inherited, None)
 
     completed = subprocess.run(
         ["bash", "-c", f'. "{LIT_ROOT}/bench_env.sh" && bench_load_config && echo "$LIBRARIAN_MODEL"'],

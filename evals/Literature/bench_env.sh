@@ -174,15 +174,9 @@ bench_required_python() {
 # read TOML, so ask uv for the version the locks want before falling back.
 bench_boot_python() {
     if [ -x "$REPO_ROOT/.venv/bin/python" ]; then printf '%s' "$REPO_ROOT/.venv/bin/python"; return; fi
-    local want found
-    want="$(bench_required_python)"
-    if [ -n "$want" ] && command -v uv >/dev/null 2>&1; then
-        if found="$(uv python find "$want" 2>/dev/null)" && [ -n "$found" ]; then
-            printf '%s' "$found"; return
-        fi
-    fi
-    if command -v python3 >/dev/null 2>&1; then printf 'python3'; return; fi
-    printf 'python'
+    # The interpreter the environments are built from, without the
+    # `[paths] python` override: the configuration is not read yet.
+    BENCH_BASE_PYTHON='' _bench_base_python
 }
 
 # literature_eval.toml -> the flat variables the runners read. Every entry
