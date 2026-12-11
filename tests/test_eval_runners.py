@@ -190,3 +190,32 @@ def test_sqa_skips_multi_on_a_host_that_cannot_list_its_gpus(tmp_path: Path) -> 
     assert completed.returncode == 0, completed.stderr
     assert "SKIP  multi" in completed.stdout
     assert "found 0" in completed.stdout
+
+
+def test_sqa_does_not_score_a_run_in_which_no_question_was_answered(tmp_path: Path) -> None:
+    """Scoring nothing prints Citation F1 0.00, which reads as a result."""
+    questions = tmp_path / "questions.jsonl"
+    questions.write_text(json.dumps({"input": "Does cadmium cross the placenta?"}) + "\n")
+    # No model answers on this port, so the only question fails.
+    unreachable_model = "http://127.0.0.1:9/v1"
+    script = REPO_ROOT / "evals" / "Literature" / "SQA_bench" / "run_sqa_new_stack.py"
+
+    completed = subprocess.run(
+        [
+            sys.executable, str(script), "--bench", "bio", "--data-file", str(questions),
+            "--synthesis-base-url", unreachable_model, "--synthesis-model", "m",
+            "--librarian-base-url", unreachable_model, "--librarian-model", "m",
+            "--max-retries", "0",
+        ],
+        env={**os.environ, "SCHOLARQA_OUTPUT_DIR": str(tmp_path / "out")},
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        timeout=300,
+    )
+
+    assert completed.returncode != 0
+    assert "no question was answered" in completed.stderr
+    assert "CITATION EVAL" not in completed.stdout
+    # What --resume picks up is on disk before the stop.
+    assert list((tmp_path / "out").glob("pred_*_errors.json"))
