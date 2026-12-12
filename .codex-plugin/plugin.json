@@ -1,6 +1,6 @@
 {
   "name": "librarian",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Retrieve ranked Europe PMC evidence passages for biomedical research questions.",
   "author": {
     "name": "Petroni Lab, EMBL",
