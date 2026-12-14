@@ -18,7 +18,8 @@ It asserts that:
   * `VerificationSettings` still ignores unknown keys (which is why
     `LibrarianSettings` subclasses it) and still has no `retrieval_backend`
     field of its own (which would collide with ours);
-  * `evidence_api` still exports the four functions the one-shot path calls.
+  * `evidence_api` still exports the four functions the one-shot path calls,
+    and each call passes every argument its function requires.
 
 That is not proof the run works, only that the parts we reach for are there.
 """
@@ -70,6 +71,29 @@ def _class(tree: ast.Module, name: str) -> ast.ClassDef:
     raise SystemExit(f"FAIL: class {name} is gone from upstream")
 
 
+def _missing_arguments(function: ast.FunctionDef, call: ast.Call) -> list[str]:
+    """Parameters *function* requires that *call* passes neither by position nor by name."""
+    if any(isinstance(arg, ast.Starred) for arg in call.args) or any(
+        keyword.arg is None for keyword in call.keywords
+    ):
+        return []  # *args / **kwargs: not readable from the source
+    parameters = function.args
+    positional = parameters.posonlyargs + parameters.args
+    required_positional = positional[: len(positional) - len(parameters.defaults)]
+    required_keyword_only = [
+        parameter
+        for parameter, default in zip(parameters.kwonlyargs, parameters.kw_defaults)
+        if default is None
+    ]
+    passed_by_name = {keyword.arg for keyword in call.keywords}
+    not_passed_by_position = required_positional[len(call.args) :]
+    return [
+        parameter.arg
+        for parameter in not_passed_by_position + required_keyword_only
+        if parameter.arg not in passed_by_name
+    ]
+
+
 def check(clone: Path) -> list[str]:
     """Return a list of problems; empty means the seam still fits."""
     problems: list[str] = []
@@ -90,6 +114,24 @@ def check(clone: Path) -> list[str]:
             problems.append(
                 f"evidence_api no longer defines {name}(), which the one-shot "
                 f"path calls"
+            )
+
+    api_functions = {
+        node.name: node
+        for node in api.body
+        if isinstance(node, ast.FunctionDef) and node.name in EVIDENCE_API_FUNCTIONS
+    }
+    one_shot_path = HERE / "backend" / "one_shot.py"
+    one_shot = ast.parse(one_shot_path.read_text(encoding="utf-8"))
+    for node in ast.walk(one_shot):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)):
+            continue
+        function = api_functions.get(node.func.id)
+        missing = _missing_arguments(function, node) if function else []
+        if missing:
+            problems.append(
+                f"evidence_api.{function.name}() requires {', '.join(missing)}, which "
+                f"the call at backend/one_shot.py:{node.lineno} does not pass"
             )
 
     cfg = _module(clone, "proclaim.verification.config")
