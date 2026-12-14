@@ -80,23 +80,32 @@ def test_concurrent_400_for_same_rejected_param_retries_every_in_flight_call(
     assert "reasoning_effort" not in seen_payloads[-1]
 
 
-@pytest.mark.parametrize(
-    ("effort", "expected_attempts"),
-    [
-        (None, 1),
-        ("low", 2),
-    ],
-)
-def test_400_for_param_not_sent_does_not_retry(
+def test_reasoning_effort_is_low_when_none_is_configured(
     monkeypatch: pytest.MonkeyPatch,
-    effort: str | None,
-    expected_attempts: int,
 ) -> None:
-    """A 400 naming a parameter that was not sent surfaces immediately."""
-    if effort is None:
-        monkeypatch.delenv("LLM_REASONING_EFFORT", raising=False)
-    else:
-        monkeypatch.setenv("LLM_REASONING_EFFORT", effort)
+    """With no level asked, a reasoning model can spend the whole reply thinking."""
+    monkeypatch.delenv("LLM_REASONING_EFFORT", raising=False)
+    client = LLMClient(base_url="http://example.test/v1", model_name="test-model")
+    seen_payloads: list[dict[str, Any]] = []
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: int
+    ) -> _FakeResponse:
+        del url, headers, timeout
+        seen_payloads.append(json)
+        return _FakeResponse(200, {"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setattr("librarian.llm_client.requests.post", fake_post)
+
+    assert client.chat_completion([{"role": "user", "content": "q"}]) == "ok"
+    assert seen_payloads[0]["reasoning_effort"] == "low"
+
+
+def test_400_for_param_no_longer_sent_does_not_retry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Once the rejected parameter is dropped, a 400 naming it again surfaces."""
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
 
     client = LLMClient(base_url="http://example.test/v1", model_name="test-model")
     attempts = 0
@@ -122,7 +131,7 @@ def test_400_for_param_not_sent_does_not_retry(
     with pytest.raises(LLMRequestError):
         client.chat_completion([{"role": "user", "content": "q"}])
 
-    assert attempts == expected_attempts
+    assert attempts == 2
 
 
 def test_400_for_dropped_param_keeps_other_params_mentioned_in_message(

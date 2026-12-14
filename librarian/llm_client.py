@@ -7,10 +7,12 @@ env vars — nothing else to configure:
     LLM_BASE_URL         endpoint, e.g. http://localhost:8000/v1   (the default)
     LLM_MODEL            model name to request
     LLM_API_KEY          bearer token (defaults to "EMPTY" for keyless servers)
-    LLM_REASONING_EFFORT optional ``reasoning_effort`` value (e.g. "low") for
-                         reasoning models (GLM-5.3+, etc). Servers that don't
-                         recognize the field reject it once with a 400; the
-                         client drops it and retries automatically.
+    LLM_REASONING_EFFORT ``reasoning_effort`` sent on every call (default
+                         "low"). A reasoning model with no level asked can
+                         spend the whole token budget thinking and return no
+                         answer. Servers that don't recognize the field reject
+                         it once with a 400; the client drops it and retries
+                         automatically.
 """
 
 import json
@@ -87,19 +89,18 @@ class LLMClient:
         ).rstrip("/")
         self.api_key = api_key or os.getenv("LLM_API_KEY", "EMPTY")
         self.model_name = model_name or os.getenv("LLM_MODEL")
-        # Reasoning-model effort level (e.g. "low"); unset means don't send it.
-        self.reasoning_effort = os.getenv("LLM_REASONING_EFFORT")
+        # Always sent: with no level, a reasoning model thinks at its server's
+        # default and can use up max_tokens before it answers.
+        self.reasoning_effort = os.getenv("LLM_REASONING_EFFORT") or "low"
 
         # Optional sampling parameters this endpoint has rejected with a 400.
         self._unsupported: set[str] = set()
         self._unsupported_lock = threading.Lock()
 
-        effort_note = (
+        print(
+            f"LLMClient -> url={self.base_url} model={self.model_name}"
             f" reasoning_effort={self.reasoning_effort}"
-            if self.reasoning_effort
-            else ""
         )
-        print(f"LLMClient -> url={self.base_url} model={self.model_name}{effort_note}")
 
     def _url(self) -> str:
         if self.base_url.endswith("/chat/completions"):
@@ -159,11 +160,12 @@ class LLMClient:
         One exception: a 400 that names an optional sampling parameter (``error
         .param``) makes us drop that parameter and retry immediately.
         """
-        optional = {"temperature": temperature}
+        optional = {
+            "temperature": temperature,
+            "reasoning_effort": self.reasoning_effort,
+        }
         if max_tokens is not None:
             optional["max_tokens"] = int(max_tokens)
-        if self.reasoning_effort:
-            optional["reasoning_effort"] = self.reasoning_effort
 
         last_exception = None
         for attempt in range(self.MAX_RETRIES):
