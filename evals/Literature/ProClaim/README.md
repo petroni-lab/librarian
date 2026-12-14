@@ -136,7 +136,8 @@ this repository, so it is not offered here.
 Written to `--out-dir`:
 
 - `predictions.jsonl` — one row per claim: claim, gold label, predicted label,
-  reasoning, citations, raw output, run metadata.
+  reasoning, citations, raw output, run metadata. The full pipeline's
+  `confidence` is always 0: its verdict prompt does not ask the model for one.
 - `metrics.json` — SIGNOR-Fact, ConnectomeDB-Fact, and combined.
 - `confusion_matrix.csv` — per-subset and combined counts.
 - `summary.md`, `latex_table.tex` — readable summary and paper-ready rows.
