@@ -295,9 +295,11 @@ def render_searches(searches: List[SearchRecord]) -> str:
 def _selected_copy(search: SearchRecord, ledger: List[str]) -> SearchRecord:
     # A context search reduced to the papers selected when its batch was
     # reviewed; one no review covered (the planner failed) to the whole ledger.
+    # Matched by numeric PMID, the only selectable id: a paper without one whose
+    # paper_id happens to equal a selected PMID is a different paper.
     selected_pmids = ledger if search.selected_pmids is None else search.selected_pmids
     selected = set(selected_pmids)
-    passages = [paper for paper in search.passages if passage_key(paper) in selected]
+    passages = [paper for paper in search.passages if _numeric_pmid(paper) in selected]
     return replace(search, passages=passages)
 
 

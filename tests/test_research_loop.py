@@ -276,6 +276,26 @@ def test_interrupt_keeps_finished_retrievals_and_cancels_queued_ones():
     assert [s.question for s in result.context_searches] == ["seed", "A", "B"]
 
 
+def test_a_paper_id_matching_a_selected_pmid_is_not_evidence_for_it():
+    # C1 returns a different paper whose paper_id equals the seed's selected
+    # PMID 345. C1 has no numeric PMID, so no review covers it, and its paper
+    # must not join PMID 345's evidence through the ledger.
+    papers_by_query = {
+        "seed": [{**_paper("345"), "evidence_snippets": ["seed on 345"]}],
+        "C1": [{**_paper(""), "paper_id": "345", "evidence_snippets": ["other"]}],
+    }
+    retriever = SimpleNamespace(
+        run=lambda query: RunResult(papers=papers_by_query[query], debug={})
+    )
+    retrievers = {"seed": retriever, "context": retriever, "specific": retriever}
+    planner = ScriptedPlanner([_reply(context=["C1"], pmids=["345"])])
+    config = replace(load_research_loop_config(), max_rounds=1)
+    result = _run(ResearchLoop(retrievers, planner, TEMPLATE, config))
+    assert result.final_selection is None
+    (paper,) = result.passages
+    assert paper["evidence_snippets"] == ["seed on 345"]
+
+
 def test_questions_over_a_ceiling_make_the_reply_invalid():
     papers = {"seed": ["1"], "A": ["2"], "S1": ["3"]}
     replies = [
