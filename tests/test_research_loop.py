@@ -497,7 +497,8 @@ def _paper_with_snippets(pmid: str, snippets: List[str]) -> Dict[str, Any]:
 def test_events_cover_multi_round_run_failures_and_caller_thread() -> None:
     """Emit every lifecycle event in order on the caller thread with exact counts."""
     seed_papers = [
-        _paper_with_snippets("1", ["dup  span", "dup span", "seed extra"]),
+        _paper_with_snippets("1", ["dup  span", "dup span"]),
+        _paper_with_snippets("1", ["seed extra"]),
         _paper_with_snippets("2", ["evidence 2"]),
     ]
     c1_papers = [
@@ -513,13 +514,16 @@ def test_events_cover_multi_round_run_failures_and_caller_thread() -> None:
     outcomes: Dict[str, RunResult] = {
         "seed": RunResult(papers=seed_papers, debug={"search_queries": ["seed"]}),
         "C1": RunResult(papers=c1_papers, debug={"search_queries": ["C1"]}),
+        "C_debug_none": RunResult(papers=[], debug={"error": None}),
         "S1": RunResult(papers=s1_papers, debug={"search_queries": ["S1"]}),
-        "S_debug_err": RunResult(papers=[], debug={"error": "upstream timeout"}),
+        "S_debug_empty": RunResult(papers=[], debug={"error": ""}),
         "C2": RunResult(papers=c2_papers, debug={"search_queries": ["C2"]}),
     }
 
     def retrieve(query: str) -> RunResult:
-        # Raise on missing queries; return scripted results (including debug error).
+        # Raise on scripted failures; return scripted results otherwise.
+        if query == "S_llm_err":
+            raise LLMRequestError("LLM API request failed: 503")
         if query not in outcomes:
             raise LiteratureSearchError(f"no papers for {query!r}")
         return outcomes[query]
@@ -527,7 +531,11 @@ def test_events_cover_multi_round_run_failures_and_caller_thread() -> None:
     retriever = SimpleNamespace(run=retrieve)
     retrievers = {"seed": retriever, "context": retriever, "specific": retriever}
     replies = [
-        _reply(context=["C1", "missing"], specific=["S1", "S_debug_err"], pmids=["1"]),
+        _reply(
+            context=["C1", "missing", "C_debug_none"],
+            specific=["S1", "S_llm_err", "S_debug_empty"],
+            pmids=["1"],
+        ),
         _reply(context=["C2"], pmids=["3"]),
         _reply(pmids=["7"]),
     ]
@@ -569,8 +577,8 @@ def test_events_cover_multi_round_run_failures_and_caller_thread() -> None:
             {
                 "round": 1,
                 "max_rounds": 2,
-                "context_queries": ["C1", "missing"],
-                "specific_queries": ["S1", "S_debug_err"],
+                "context_queries": ["C1", "missing", "C_debug_none"],
+                "specific_queries": ["S1", "S_llm_err", "S_debug_empty"],
                 "selected_pmids": ["1"],
                 "total_selected_pmids": 1,
             },
@@ -580,10 +588,10 @@ def test_events_cover_multi_round_run_failures_and_caller_thread() -> None:
             {
                 "round": 1,
                 "max_rounds": 2,
-                "context_calls": 2,
-                "specific_calls": 2,
-                "total_calls": 4,
-                "completed_calls": 2,
+                "context_calls": 3,
+                "specific_calls": 3,
+                "total_calls": 6,
+                "completed_calls": 4,
                 "failed_calls": 2,
                 "papers_found": 3,
                 "evidences_found": 4,
@@ -746,3 +754,46 @@ def test_raising_in_on_event_cancels_loop_and_populates_partial_passages() -> No
         "round_retrieved",
         "round_planning",
     ]
+
+
+def test_final_selection_events_skipped_without_eligible_numeric_pmids() -> None:
+    """Omit final selection events when the unreviewed batch has no numeric PMIDs."""
+    non_numeric_paper = {**_paper(""), "paper_id": "PMC123"}
+    papers_by_query = {"seed": [_paper("1")], "C1": [non_numeric_paper]}
+    retriever = SimpleNamespace(
+        run=lambda query: RunResult(papers=papers_by_query[query], debug={})
+    )
+    retrievers = {"seed": retriever, "context": retriever, "specific": retriever}
+    config = replace(load_research_loop_config(), max_rounds=1)
+    events: List[tuple[str, Dict[str, Any]]] = []
+    loop = ResearchLoop(
+        retrievers,
+        ScriptedPlanner([_reply(context=["C1"], pmids=["1"])]),
+        TEMPLATE,
+        config,
+        on_event=lambda event_type, payload: events.append((event_type, payload)),
+    )
+    result = _run(loop)
+
+    assert result.final_selection is None
+    assert [event_type for event_type, _ in events] == [
+        "seed_started",
+        "seed_completed",
+        "round_planning",
+        "round_planned",
+        "round_retrieved",
+    ]
+
+
+def test_seed_failure_emits_only_seed_started() -> None:
+    """Emit seed_started and omit seed_completed when seed retrieval fails."""
+    events: List[tuple[str, Dict[str, Any]]] = []
+    loop, _ = _loop(
+        {},
+        [],
+        on_event=lambda event_type, payload: events.append((event_type, payload)),
+    )
+    with pytest.raises(RuntimeError, match="seed retrieval failed"):
+        _run(loop)
+
+    assert events == [("seed_started", {"question": "seed"})]

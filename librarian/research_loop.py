@@ -443,7 +443,46 @@ def limit_search_papers(search: SearchRecord, max_papers: int) -> SearchRecord:
 
 
 class ResearchLoop:
-    """Seed retrieval, planned context/specific rounds, and a final selection."""
+    """Seed retrieval, planned context/specific rounds, and a final selection.
+
+    When ``on_event`` is provided, :meth:`run` invokes
+    ``on_event(event_type, payload)`` on the calling thread at each lifecycle
+    boundary:
+
+    - ``seed_started``: ``{"question": str}`` — emitted before seed retrieval
+      starts.
+    - ``seed_completed``: ``{"paper_count": int, "evidence_count": int}`` —
+      emitted after seed retrieval succeeds (counts deduplicated keyed papers
+      and evidence spans); omitted when seed retrieval fails and raises
+      ``RuntimeError``.
+    - ``round_planning``: ``{"round": int, "max_rounds": int}`` — emitted
+      before each round's planner call; skipped for remaining rounds after a
+      planner failure (and when ``max_rounds == 0``).
+    - ``round_planned``: ``{"round": int, "max_rounds": int,
+      "context_queries": list[str], "specific_queries": list[str],
+      "selected_pmids": list[str], "total_selected_pmids": int}`` — emitted
+      when a round's planner reply parses, including empty rounds with no new
+      queries; omitted when planning fails.
+    - ``round_planner_failed``: ``{"round": int, "max_rounds": int,
+      "attempts": int}`` — emitted instead of ``round_planned`` when every
+      planner attempt in the round is invalid; ends further rounds.
+    - ``round_retrieved``: ``{"round": int, "max_rounds": int,
+      "context_calls": int, "specific_calls": int, "total_calls": int,
+      "completed_calls": int, "failed_calls": int, "papers_found": int,
+      "evidences_found": int}`` — emitted after a round's retrievals finish;
+      skipped on empty rounds (no context or specific queries) and when
+      planning fails. ``failed_calls`` counts records with
+      ``SearchRecord.error`` set.
+    - ``final_selection_started``: ``{"round": int, "eligible_pmids": int}``
+      — emitted before the final selection-only review; ``round`` is always
+      ``max_rounds + 1``, even after an earlier planner failure. Skipped when
+      the unreviewed context batch has no numeric PMIDs.
+    - ``final_selection_completed``: ``{"round": int,
+      "selected_pmids": list[str], "total_selected_pmids": int,
+      "failed": bool}`` — emitted after the final review finishes (with
+      ``failed=True`` and ``selected_pmids=[]`` when every attempt was
+      invalid); skipped whenever ``final_selection_started`` is skipped.
+    """
 
     def __init__(
         self,
@@ -480,9 +519,10 @@ class ResearchLoop:
             nest under the loop's trace.
         :type tracer: TracingPort or None
         :param on_event: Called with ``(event_type, payload)`` at each
-            lifecycle boundary, always on the thread that called :meth:`run`;
-            an exception raised from it propagates out of :meth:`run` so a
-            caller can use it as a cancellation checkpoint.
+            lifecycle boundary (see the class docstring for event names,
+            payload schemas, and skip conditions), always on the thread that
+            called :meth:`run`; an exception raised from it propagates out of
+            :meth:`run` so a caller can use it as a cancellation checkpoint.
         :type on_event: callable or None
         :raises ValueError: if a required placeholder or retriever is missing.
         """
@@ -571,7 +611,7 @@ class ResearchLoop:
         seed_evidence_count = sum(len(spans) for spans in seed_spans.values())
         self._emit(
             "seed_completed",
-            paper_count=len(seed.passages),
+            paper_count=len(seed_spans),
             evidence_count=seed_evidence_count,
         )
         for round_index in range(1, self._config.max_rounds + 1):
@@ -670,11 +710,7 @@ class ResearchLoop:
             + result.specific_searches[specific_start:]
         )
         total_calls = len(context_questions) + len(specific_questions)
-        failed_calls = sum(
-            1
-            for record in round_records
-            if bool(record.error) or "error" in record.debug
-        )
+        failed_calls = sum(1 for record in round_records if record.error)
         completed_calls = total_calls - failed_calls
         round_passages = [
             paper for record in round_records for paper in record.passages
