@@ -117,8 +117,8 @@ def _self_check() -> None:
     # An omitted effort must not clobber what the environment set.
     import os
 
-    os.environ["LLM_REASONING_EFFORT"] = "low"
-    assert build_llm_client("http://localhost:1/v1", "m").reasoning_effort == "low"
+    os.environ["LLM_REASONING_EFFORT"] = "high"
+    assert build_llm_client("http://localhost:1/v1", "m").reasoning_effort == "high"
     print("llm_compat self-check ok")
 
 
