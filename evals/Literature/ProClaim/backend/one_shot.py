@@ -720,6 +720,9 @@ def verify_librarian_one_shot(cfg) -> Path:
 
     verdict = emit_verdict(
         verdict=verdict_label,
+        # ProClaim requires one; this path's verdict prompt does not ask the
+        # model for a confidence, and the score reads only the label.
+        confidence=0.0,
         reasoning=reasoning,
         key_evidence=key_evidence[:5],
         gaps_remaining=[],
