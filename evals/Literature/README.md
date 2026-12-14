@@ -194,7 +194,7 @@ promise the same digits:
 - **GLM-5 ran with thinking off**, a switch in its chat template that GLM-5.3
   and later no longer have: they always reason, and `low` is the least. The
   client here sends `reasoning_effort: low` on every call unless
-  `LLM_REASONING_EFFORT` sets another level.
+  `LLM_REASONING_EFFORT` sets another level or is set empty to omit it.
 - **ProClaim 0.80 was measured on ProClaim's pre-release tree.** See
   REPRODUCIBILITY in [`ProClaim/NOTICE`](ProClaim/NOTICE).
 - **The data moves.** Europe PMC adds and corrects records every day, so the

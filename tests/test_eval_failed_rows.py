@@ -231,39 +231,97 @@ def test_proclaim_failed_claims_count_as_wrong_and_are_retried_on_resume(
     assert final["agr"] == round(4 / 5, 4)
 
 
-def test_proclaim_sends_the_configured_reasoning_effort_to_the_verdict_model(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(
+    ("env_effort", "extra_args", "expected_efforts"),
+    [
+        (
+            None,
+            ["--librarian-agent", "--reasoning-effort", "high"],
+            ["high", "high", "high"],
+        ),
+        (None, ["--no-agent", "--reasoning-effort", "medium"], ["medium"]),
+        ("", ["--no-agent"], [None]),
+    ],
+    ids=["librarian-and-verdict-high", "cli-medium", "env-empty-omits"],
+)
+def test_proclaim_sends_the_configured_reasoning_effort(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    env_effort: str | None,
+    extra_args: list[str],
+    expected_efforts: list[str | None],
 ) -> None:
-    """The level a run asks for is the one the model is asked to reason at."""
-    sent_efforts: list[str] = []
+    """The level configured via CLI or env reaches every ProClaim model call."""
+    if env_effort is None:
+        monkeypatch.delenv("LLM_REASONING_EFFORT", raising=False)
+    else:
+        monkeypatch.setenv("LLM_REASONING_EFFORT", env_effort)
+
+    csv_body = "id,claim,label\nc1,Claim c1,SUPPORT\n"
+    (tmp_path / "signor.csv").write_text(csv_body, encoding="utf-8")
+    (tmp_path / "connectomedb.csv").write_text(csv_body, encoding="utf-8")
+
+    sent_efforts: list[str | None] = []
 
     class _Reply:
-        status_code = 200
+        def __init__(self, body: dict[str, Any]) -> None:
+            self.status_code = 200
+            self._body = body
 
         def raise_for_status(self) -> None:
             pass
 
         def json(self) -> dict[str, Any]:
-            return {"choices": [{"message": {"content": _verdict("SUPPORT")}}]}
+            return self._body
 
     def fake_post(
         url: str, headers: dict[str, str], json: dict[str, Any], timeout: int
     ) -> _Reply:
         del url, headers, timeout
-        sent_efforts.append(json["reasoning_effort"])
-        return _Reply()
+        sent_efforts.append(json.get("reasoning_effort"))
+        if "--librarian-agent" in extra_args:
+            if len(sent_efforts) == 1:
+                content = '{"queries": ["Claim c1"], "ranking_terms": ["c1"]}'
+            elif len(sent_efforts) == 2:
+                content = '{"relevant_ids": ["paragraph_0_A"]}'
+            else:
+                content = _verdict("SUPPORT")
+        else:
+            content = _verdict("SUPPORT")
+        return _Reply({"choices": [{"message": {"content": content}}]})
+
+    def fake_get(url: str, **kwargs: Any) -> _Reply:
+        del url, kwargs
+        return _Reply(
+            {
+                "resultList": {
+                    "result": [
+                        {
+                            "pmid": "12345",
+                            "title": "T",
+                            "abstractText": "Claim c1 is supported.",
+                            "authorString": "A",
+                            "journalTitle": "J",
+                            "pubYear": "2024",
+                        }
+                    ]
+                }
+            }
+        )
 
     monkeypatch.setattr("librarian.llm_client.requests.post", fake_post)
-    config = verifier.EvalConfig(
-        progress=False,
-        no_agent=True,
-        llm_base_url="http://example.test/v1",
-        llm_model_name="m",
-        reasoning_effort="high",
-    )
+    monkeypatch.setattr("librarian.literature_search.requests.get", fake_get)
 
-    verifier.run_proclaim_evaluation(
-        _proclaim_examples()[:1], config=config, out_dir=tmp_path / "out"
-    )
+    verifier.main(
+        [
+            "--proclaim-path", str(tmp_path),
+            "--subset", "signor",
+            "--out-dir", str(tmp_path / "out"),
+            "--no-progress",
+            "--llm-base-url", "http://example.test/v1",
+            "--llm-model", "m",
+            *extra_args,
+        ]
+    )  # fmt: skip
 
-    assert sent_efforts == ["high"]
+    assert sent_efforts == expected_efforts

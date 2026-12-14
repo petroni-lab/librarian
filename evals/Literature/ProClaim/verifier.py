@@ -94,7 +94,7 @@ class EvalConfig:
 
     llm_base_url: str | None = None
     llm_model_name: str | None = None
-    reasoning_effort: str = "low"
+    reasoning_effort: str | None = "low"
     full_text_enrichment: bool = False
     fallback_label: str = DEFAULT_FALLBACK_LABEL
     cache_enabled: bool = False
@@ -914,13 +914,16 @@ def _build_librarian_agent(config: EvalConfig):
     from librarian.agent import LibrarianAgent
     from librarian.config import load_runtime_config
 
-    return LibrarianAgent(
+    agent = LibrarianAgent(
         runtime_config=load_runtime_config(),
         llm_base_url=config.llm_base_url,
         llm_model_name=config.llm_model_name,
         full_text_enrichment=True,
         verbose=config.verbose,
     )
+    if config.reasoning_effort:
+        agent.llm.reasoning_effort = config.reasoning_effort
+    return agent
 
 
 def _retrieve_librarian_passages_via_api(claim: str) -> list:
@@ -1918,6 +1921,14 @@ def _endpoint_needs_api_key(base_url: str) -> bool:
     return any(host in (base_url or "") for host in API_KEY_HOSTS)
 
 
+def _default_reasoning_effort() -> str | None:
+    # Match LLMClient: default to "low" when unset, or omit when set empty.
+    raw_effort = os.getenv("LLM_REASONING_EFFORT")
+    if raw_effort is None:
+        return "low"
+    return raw_effort.strip() or None
+
+
 def _config_from_args(args: argparse.Namespace) -> EvalConfig:
     payload = _load_model_config(args.model_config)
 
@@ -1930,7 +1941,9 @@ def _config_from_args(args: argparse.Namespace) -> EvalConfig:
     config = EvalConfig(
         llm_base_url=get_config("llm_base_url", "base_url"),
         llm_model_name=get_config("llm_model_name", "model_name", "model"),
-        reasoning_effort=get_config("reasoning_effort", default="low"),
+        reasoning_effort=get_config(
+            "reasoning_effort", default=_default_reasoning_effort()
+        ),
         full_text_enrichment=bool(get_config("full_text_enrichment", default=False)),
         fallback_label=normalize_label(
             get_config("fallback_label", default=DEFAULT_FALLBACK_LABEL)
@@ -2045,9 +2058,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--llm-model", default=None)
     parser.add_argument(
         "--reasoning-effort",
-        choices=("low", "high", "max"),
+        choices=("low", "medium", "high", "max"),
         default=None,
-        help="Reasoning level asked of the models (default: low).",
+        help="Reasoning level asked of the models (default: LLM_REASONING_EFFORT or low).",
     )
     parser.add_argument(
         "--via-api",

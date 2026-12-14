@@ -8,11 +8,11 @@ env vars — nothing else to configure:
     LLM_MODEL            model name to request
     LLM_API_KEY          bearer token (defaults to "EMPTY" for keyless servers)
     LLM_REASONING_EFFORT ``reasoning_effort`` sent on every call (default
-                         "low"). A reasoning model with no level asked can
-                         spend the whole token budget thinking and return no
-                         answer. Servers that don't recognize the field reject
-                         it once with a 400; the client drops it and retries
-                         automatically.
+                         "low"; set to "" to omit the field). A reasoning model
+                         with no level asked can spend the whole token budget
+                         thinking and return no answer. Servers that don't
+                         recognize the field reject it once with a 400 or 422;
+                         the client drops it and retries automatically.
 """
 
 import json
@@ -89,18 +89,24 @@ class LLMClient:
         ).rstrip("/")
         self.api_key = api_key or os.getenv("LLM_API_KEY", "EMPTY")
         self.model_name = model_name or os.getenv("LLM_MODEL")
-        # Always sent: with no level, a reasoning model thinks at its server's
-        # default and can use up max_tokens before it answers.
-        self.reasoning_effort = os.getenv("LLM_REASONING_EFFORT") or "low"
+        # Default to "low" so reasoning models don't spend max_tokens thinking;
+        # an explicit empty env var (LLM_REASONING_EFFORT="") opts out.
+        raw_effort = os.getenv("LLM_REASONING_EFFORT")
+        if raw_effort is None:
+            self.reasoning_effort: Optional[str] = "low"
+        else:
+            self.reasoning_effort = raw_effort.strip() or None
 
-        # Optional sampling parameters this endpoint has rejected with a 400.
+        # Optional sampling parameters this endpoint has rejected with a 400/422.
         self._unsupported: set[str] = set()
         self._unsupported_lock = threading.Lock()
 
-        print(
-            f"LLMClient -> url={self.base_url} model={self.model_name}"
+        effort_note = (
             f" reasoning_effort={self.reasoning_effort}"
+            if self.reasoning_effort
+            else ""
         )
+        print(f"LLMClient -> url={self.base_url} model={self.model_name}{effort_note}")
 
     def _url(self) -> str:
         if self.base_url.endswith("/chat/completions"):
@@ -157,15 +163,14 @@ class LLMClient:
         Retries rate-limit (429), 5xx, and transient network errors with
         exponential backoff + jitter; 4xx client errors are not retried.
 
-        One exception: a 400 that names an optional sampling parameter (``error
-        .param``) makes us drop that parameter and retry immediately.
+        One exception: a 400 or 422 that names an optional sampling parameter
+        makes us drop that parameter and retry immediately.
         """
-        optional = {
-            "temperature": temperature,
-            "reasoning_effort": self.reasoning_effort,
-        }
+        optional: dict[str, Any] = {"temperature": temperature}
         if max_tokens is not None:
             optional["max_tokens"] = int(max_tokens)
+        if self.reasoning_effort:
+            optional["reasoning_effort"] = self.reasoning_effort
 
         last_exception = None
         for attempt in range(self.MAX_RETRIES):
@@ -182,8 +187,10 @@ class LLMClient:
                 response = requests.post(
                     self._url(), headers=self._headers(), json=payload, timeout=timeout
                 )
-                if response.status_code == 400:
-                    last_exception = Exception(f"400: {response.text[:200]}")
+                if response.status_code in (400, 422):
+                    last_exception = Exception(
+                        f"{response.status_code}: {response.text[:200]}"
+                    )
                     if self._drop_rejected_param(response, optional, sent_optional):
                         continue  # same request, minus the rejected parameter
                 if response.status_code == 429:
@@ -218,26 +225,77 @@ class LLMClient:
             f"LLM API request failed after {self.MAX_RETRIES} retries: {last_exception}"
         )
 
+    @staticmethod
+    def _parse_rejected_param(
+        body: Any,
+        optional: dict[str, Any],
+    ) -> tuple[Optional[str], str]:
+        # Extract (param, message) from OpenAI, Gemini (list), or FastAPI/Pydantic 400/422 JSON.
+        if isinstance(body, list):
+            body = body[0] if body else {}
+        if not isinstance(body, dict):
+            return None, ""
+
+        error = body.get("error")
+        message = ""
+        if isinstance(error, dict):
+            message = str(error.get("message") or "")
+            param = error.get("param")
+            # A known error.param takes precedence over other fields mentioned in prose.
+            if param in optional:
+                return param, message
+        elif isinstance(error, str):
+            message = error
+        else:
+            detail = body.get("detail")
+            if isinstance(detail, list):
+                for item in detail:
+                    if not isinstance(item, dict):
+                        continue
+                    loc = item.get("loc")
+                    if isinstance(loc, list):
+                        matched = next(
+                            (part for part in reversed(loc) if part in optional),
+                            None,
+                        )
+                        if matched is not None:
+                            return matched, str(item.get("msg") or "")
+                message = " ".join(
+                    str(item.get("msg") or "")
+                    for item in detail
+                    if isinstance(item, dict)
+                )
+            elif isinstance(detail, str):
+                message = detail
+            elif isinstance(body.get("message"), str):
+                message = body["message"]
+
+        # Fall back to the earliest optional parameter named as a whole word in prose.
+        matches = [
+            (match.start(), key)
+            for key in optional
+            if (match := re.search(rf"\b{re.escape(key)}\b", message)) is not None
+        ]
+        if not matches:
+            return None, message
+        _, earliest_param = min(matches)
+        return earliest_param, message
+
     def _drop_rejected_param(
         self,
         response: requests.Response,
         optional: dict[str, Any],
         sent_optional: dict[str, Any],
     ) -> bool:
-        """Given a 400 code, mark the parameter the endpoint complained about as
-        unsupported. Returns True if that parameter was sent in this attempt (so
-        retrying omits it), False to let the 400 surface to the caller."""
+        """Given a 400/422 response, mark the parameter the endpoint complained about
+        as unsupported. Returns True if that parameter was sent in this attempt (so
+        retrying omits it), False to let the error surface to the caller."""
         try:
-            error = (response.json() or {}).get("error") or {}
+            body = response.json()
         except ValueError:
             return False
 
-        message = str(error.get("message") or "")
-        param = error.get("param")
-        # A known error.param takes precedence over other fields mentioned in prose.
-        if param not in optional:
-            param = next((k for k in optional if f"'{k}'" in message), None)
-
+        param, message = self._parse_rejected_param(body, optional)
         if param not in sent_optional:
             return False
 
