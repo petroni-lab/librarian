@@ -229,3 +229,41 @@ def test_proclaim_failed_claims_count_as_wrong_and_are_retried_on_resume(
     assert final["n"] == 5
     assert final["n_errors"] == 0
     assert final["agr"] == round(4 / 5, 4)
+
+
+def test_proclaim_sends_the_configured_reasoning_effort_to_the_verdict_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The level a run asks for is the one the model is asked to reason at."""
+    sent_efforts: list[str] = []
+
+    class _Reply:
+        status_code = 200
+
+        def raise_for_status(self) -> None:
+            pass
+
+        def json(self) -> dict[str, Any]:
+            return {"choices": [{"message": {"content": _verdict("SUPPORT")}}]}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: int
+    ) -> _Reply:
+        del url, headers, timeout
+        sent_efforts.append(json["reasoning_effort"])
+        return _Reply()
+
+    monkeypatch.setattr("librarian.llm_client.requests.post", fake_post)
+    config = verifier.EvalConfig(
+        progress=False,
+        no_agent=True,
+        llm_base_url="http://example.test/v1",
+        llm_model_name="m",
+        reasoning_effort="high",
+    )
+
+    verifier.run_proclaim_evaluation(
+        _proclaim_examples()[:1], config=config, out_dir=tmp_path / "out"
+    )
+
+    assert sent_efforts == ["high"]

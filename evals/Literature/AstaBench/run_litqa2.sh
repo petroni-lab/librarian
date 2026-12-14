@@ -4,7 +4,7 @@
 # Normally invoked through ../literature_eval.sh --bench litqa2, which does the
 # endpoint preflight; it also runs standalone with LIBRARIAN_URL set.
 #
-# 91 questions, `europepmc_fulltext` split, thinking OFF, judge gpt-4o-2024-11-20.
+# 91 questions, `europepmc_fulltext` split, reasoning effort low, judge gpt-4o-2024-11-20.
 # The full split is the default: --limit is what shrinks a run, and run_evals.py's
 # --max-samples is Inspect's *concurrency*, not a question count.
 # No librarian knob overrides: librarian/config.toml is the single source of truth (7 / 50

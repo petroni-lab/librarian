@@ -456,8 +456,7 @@ class BioAgentAstaWrapper:
         self.llm_base_url = llm_base_url
         self.llm_model_name = llm_model_name
         self.full_text_enrichment = full_text_enrichment
-        # GLM-5.3+ effort level; LLMClient and the deprecated literature agent
-        # both accept it in place of the old thinking bool.
+        # GLM-5.3+ effort level.
         self.reasoning_effort = reasoning_effort
         self.verbose = verbose
         self.usage_recorder = InspectUsageRecorder()
