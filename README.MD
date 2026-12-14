@@ -52,7 +52,7 @@ Librarian improves results over strong published baselines and over web search.
 
 ## 📰 News
 
-* **[2026.12.10]** **v2.0.0** — major release with iterative retrieval, richer full-text
+* **[2026.12.14]** **v2.0.0** — major release with iterative retrieval, richer full-text
   and supplementary-material reading, synthesis routing & scope control, full-text
   caching, thread-safe concurrent runs, and a faster agent skill:
   - **Iterative research loop (`ResearchLoop`, `--research-loop`)**: multi-round
@@ -78,7 +78,7 @@ Librarian improves results over strong published baselines and over web search.
   - **Thread-safe concurrent runs (breaking Python API)**: `LibrarianAgent.run()` and
     `SynthesisAgent.run()` return `RunResult(papers, debug)` and
     `SynthesisResult(answer, debug)` (removing `last_run_debug`), with thread-safe
-    sentence splitting, per-thread BM25 stemmers, concurrent LLM 400 retry handling, and
+    sentence splitting, per-thread BM25 stemmers, concurrent LLM 400/422 retry handling, and
     partial sub-query failure resilience. See
     [Migrating from 1.0.0 to 2.0.0](#migrating-from-100-to-200).
   - **Agent skill overhaul**: runs `LibrarianAgent` directly via a CLI-session client
