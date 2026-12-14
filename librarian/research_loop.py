@@ -443,7 +443,46 @@ def limit_search_papers(search: SearchRecord, max_papers: int) -> SearchRecord:
 
 
 class ResearchLoop:
-    """Seed retrieval, planned context/specific rounds, and a final selection."""
+    """Seed retrieval, planned context/specific rounds, and a final selection.
+
+    When ``on_event`` is provided, :meth:`run` invokes
+    ``on_event(event_type, payload)`` on the calling thread at each lifecycle
+    boundary:
+
+    - ``seed_started``: ``{"question": str}`` — emitted before seed retrieval
+      starts.
+    - ``seed_completed``: ``{"paper_count": int, "evidence_count": int}`` —
+      emitted after seed retrieval succeeds (counts deduplicated keyed papers
+      and evidence spans); omitted when seed retrieval fails and raises
+      ``RuntimeError``.
+    - ``round_planning``: ``{"round": int, "max_rounds": int}`` — emitted
+      before each round's planner call; skipped for remaining rounds after a
+      planner failure (and when ``max_rounds == 0``).
+    - ``round_planned``: ``{"round": int, "max_rounds": int,
+      "context_queries": list[str], "specific_queries": list[str],
+      "selected_pmids": list[str], "total_selected_pmids": int}`` — emitted
+      when a round's planner reply parses, including empty rounds with no new
+      queries; omitted when planning fails.
+    - ``round_planner_failed``: ``{"round": int, "max_rounds": int,
+      "attempts": int}`` — emitted instead of ``round_planned`` when every
+      planner attempt in the round is invalid; ends further rounds.
+    - ``round_retrieved``: ``{"round": int, "max_rounds": int,
+      "context_calls": int, "specific_calls": int, "total_calls": int,
+      "completed_calls": int, "failed_calls": int, "papers_found": int,
+      "evidences_found": int}`` — emitted after a round's retrievals finish;
+      skipped on empty rounds (no context or specific queries) and when
+      planning fails. ``failed_calls`` counts records with
+      ``SearchRecord.error`` set.
+    - ``final_selection_started``: ``{"round": int, "eligible_pmids": int}``
+      — emitted before the final selection-only review; ``round`` is always
+      ``max_rounds + 1``, even after an earlier planner failure. Skipped when
+      the unreviewed context batch has no numeric PMIDs.
+    - ``final_selection_completed``: ``{"round": int,
+      "selected_pmids": list[str], "total_selected_pmids": int,
+      "failed": bool}`` — emitted after the final review finishes (with
+      ``failed=True`` and ``selected_pmids=[]`` when every attempt was
+      invalid); skipped whenever ``final_selection_started`` is skipped.
+    """
 
     def __init__(
         self,
@@ -453,6 +492,7 @@ class ResearchLoop:
         config: ResearchLoopConfig,
         on_progress: Optional[Callable[[str], None]] = None,
         tracer: Optional[TracingPort] = None,
+        on_event: Optional[Callable[[str, Dict[str, Any]], None]] = None,
     ) -> None:
         """Build a loop around its retrievers and planner.
 
@@ -470,13 +510,20 @@ class ResearchLoop:
         :type prompt_template: str
         :param config: Round count, ceilings, planner and retrieval budgets.
         :type config: ResearchLoopConfig
-        :param on_progress: Called with a short status line per step.
+        :param on_progress: Called with a short status line per step, always on
+            the thread that called :meth:`run`; raising from it cancels the run.
         :type on_progress: callable or None
         :param tracer: Span-tracing adapter for the run, its rounds and planner
             calls; defaults to ``NullTracer``. Pass the same tracer to the
             retrievers (``build_retrievers(..., tracer=...)``) so their runs
             nest under the loop's trace.
         :type tracer: TracingPort or None
+        :param on_event: Called with ``(event_type, payload)`` at each
+            lifecycle boundary (see the class docstring for event names,
+            payload schemas, and skip conditions), always on the thread that
+            called :meth:`run`; an exception raised from it propagates out of
+            :meth:`run` so a caller can use it as a cancellation checkpoint.
+        :type on_event: callable or None
         :raises ValueError: if a required placeholder or retriever is missing.
         """
         missing = [key for key in REQUIRED_PLACEHOLDERS if key not in prompt_template]
@@ -490,6 +537,7 @@ class ResearchLoop:
         self._template = prompt_template
         self._config = config
         self._on_progress = on_progress
+        self._on_event = on_event
         self._tracer: TracingPort = tracer if tracer is not None else NullTracer()
 
     def run(self, result: LoopResult) -> None:
@@ -497,6 +545,9 @@ class ResearchLoop:
 
         The caller creates *result*, so it holds the partial state whatever is
         raised (Ctrl-C included) and the rounds already paid for can be saved.
+        ``on_progress`` and ``on_event`` are called only from the thread that
+        called ``run()``; an exception raised from either propagates out of
+        ``run()`` after merging partial ``result.passages``.
 
         :param result: A fresh ``LoopResult(question=...)``; its question is the
             seed, also ``{research_question}``. Filled in place with searches,
@@ -551,10 +602,18 @@ class ResearchLoop:
         # The loop itself; fills *result* in place so a failure leaves it partial.
         first_query = result.question
         self._progress("Seed retrieval")
+        self._emit("seed_started", question=first_query)
         seed = self._retrieve_one("seed", first_query, 0)
         if seed.error:
             raise RuntimeError(f"seed retrieval failed: {seed.error}")
         result.context_searches.append(seed)
+        seed_spans = _grouped_spans(seed.passages)
+        seed_evidence_count = sum(len(spans) for spans in seed_spans.values())
+        self._emit(
+            "seed_completed",
+            paper_count=len(seed_spans),
+            evidence_count=seed_evidence_count,
+        )
         for round_index in range(1, self._config.max_rounds + 1):
             round_attributes = {
                 "openinference.span.kind": "CHAIN",
@@ -571,14 +630,37 @@ class ResearchLoop:
         # Review the last context batch without asking anything further. A batch
         # with nothing to select (every retrieval failed) is not worth the call.
         latest_context = result.context_searches[result.reviewed_context_count :]
-        if _numeric_pmids(latest_context):
+        eligible_pmids = _numeric_pmids(latest_context)
+        if eligible_pmids:
             self._progress("Final selection")
             final_round = self._config.max_rounds + 1
+            self._emit(
+                "final_selection_started",
+                round=final_round,
+                eligible_pmids=len(eligible_pmids),
+            )
             result.final_selection = self._select_and_plan(result, final_round, 0, 0)
+            final_selected = (
+                list(result.final_selection["selected_pmids"])
+                if result.final_selection
+                else []
+            )
+            self._emit(
+                "final_selection_completed",
+                round=final_round,
+                selected_pmids=final_selected,
+                total_selected_pmids=len(result.selected_pmids),
+                failed=result.final_selection is None,
+            )
 
     def _run_round(self, result: LoopResult, round_index: int, span: Any) -> bool:
         # One planner call, then its questions; False when the planner failed.
         self._progress(f"Round {round_index}: planning")
+        self._emit(
+            "round_planning",
+            round=round_index,
+            max_rounds=self._config.max_rounds,
+        )
         trace = self._select_and_plan(
             result,
             round_index,
@@ -586,6 +668,13 @@ class ResearchLoop:
             self._config.max_specific_queries,
         )
         if trace is None:
+            failed_attempts = result.planner_failures[-1]["failed_attempts"]
+            self._emit(
+                "round_planner_failed",
+                round=round_index,
+                max_rounds=self._config.max_rounds,
+                attempts=len(failed_attempts),
+            )
             return False
         result.planning.append(trace)
         context_questions = trace["context_queries"]
@@ -598,13 +687,49 @@ class ResearchLoop:
                 "research_loop.selected_pmid_count": len(result.selected_pmids),
             },
         )
+        self._emit(
+            "round_planned",
+            round=round_index,
+            max_rounds=self._config.max_rounds,
+            context_queries=list(context_questions),
+            specific_queries=list(specific_questions),
+            selected_pmids=list(trace["selected_pmids"]),
+            total_selected_pmids=len(result.selected_pmids),
+        )
         if not context_questions and not specific_questions:
             return True
         self._progress(
             f"Round {round_index}: retrieving {len(context_questions)} context, "
             f"{len(specific_questions)} specific question(s)"
         )
+        context_start = len(result.context_searches)
+        specific_start = len(result.specific_searches)
         self._retrieve_round(result, context_questions, specific_questions, round_index)
+        round_records = (
+            result.context_searches[context_start:]
+            + result.specific_searches[specific_start:]
+        )
+        total_calls = len(context_questions) + len(specific_questions)
+        failed_calls = sum(1 for record in round_records if record.error)
+        completed_calls = total_calls - failed_calls
+        round_passages = [
+            paper for record in round_records for paper in record.passages
+        ]
+        round_spans = _grouped_spans(round_passages)
+        papers_found = len(round_spans)
+        evidences_found = sum(len(spans) for spans in round_spans.values())
+        self._emit(
+            "round_retrieved",
+            round=round_index,
+            max_rounds=self._config.max_rounds,
+            context_calls=len(context_questions),
+            specific_calls=len(specific_questions),
+            total_calls=total_calls,
+            completed_calls=completed_calls,
+            failed_calls=failed_calls,
+            papers_found=papers_found,
+            evidences_found=evidences_found,
+        )
         logger.info(
             "Round %d: %d context, %d specific; %d selected context PMIDs",
             round_index,
@@ -660,6 +785,11 @@ class ResearchLoop:
         # Status line for the caller's spinner, if any.
         if self._on_progress is not None:
             self._on_progress(message)
+
+    def _emit(self, event_type: str, **payload: Any) -> None:
+        # Structured lifecycle event for the caller, always on the run() thread.
+        if self._on_event is not None:
+            self._on_event(event_type, payload)
 
     def _select_and_plan(
         self,
