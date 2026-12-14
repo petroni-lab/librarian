@@ -10,15 +10,17 @@ For questions one retrieval cannot cover:
    questions (one precise point each) under independent ceilings. Both run in
    the same round, one librarian run per question, each type with its own
    retrieval shape. A specific result keeps only its first papers in the
-   judge's ranking. A round that asks nothing ends the loop: no gap is left
-   and no new evidence would come in.
+   judge's ranking. A round that asks nothing retrieves nothing, and the next
+   round plans again: the planner samples, so a later call can still find a gap.
 3. **Final review.** If the last context batch was never reviewed and has a
-   paper to select, one more planner call selects from it; any question it asks
-   is dropped.
+   paper to select, one more planner call selects from it and may ask nothing.
 
-Questions over a ceiling never fail a round: each type keeps its first ones and
-the planning trace records the rest as ``dropped_context_queries`` and
-``dropped_specific_queries``.
+An invalid planner reply is sampled again, up to ``planner_max_retries`` times:
+one that does not parse, and one that asks more new questions of a type than
+its ceiling allows, so the planner, not the loop, decides which questions to
+drop. A planner that stays invalid ends the rounds, not the run: the failure
+goes to ``LoopResult.planner_failures`` and the final review still runs. A
+context search no review covered keeps only its papers already in the ledger.
 
 History shows a context search only through the papers selected when its batch
 was reviewed, so a later selection never revives a discarded paper; specific
@@ -121,12 +123,13 @@ class LoopResult:
     :param planning: One planner trace per round.
     :param final_selection: The selection-only review's trace, or None when the
         last batch had no numeric PMID to select (no context question asked, or
-        every one failed).
-    :param planner_failure: The round and every invalid reply when the planner
-        gave up, which ends the run; None otherwise.
+        every one failed) or the review stayed invalid.
+    :param planner_failures: One entry per planner call that stayed invalid
+        after every retry, a round's or the final review's: its round and every
+        invalid reply.
     :param passages: Selected context evidence and every specific result,
-        merged per paper; filled when the run ends, a failed run included
-        (context searches never reviewed contribute nothing).
+        merged per paper; filled when the run ends, a failed run included. A
+        context search never reviewed contributes its papers in the ledger.
     """
 
     question: str
@@ -136,7 +139,7 @@ class LoopResult:
     reviewed_context_count: int = 0
     planning: List[Dict[str, Any]] = field(default_factory=list)
     final_selection: Optional[Dict[str, Any]] = None
-    planner_failure: Optional[Dict[str, Any]] = None
+    planner_failures: List[Dict[str, Any]] = field(default_factory=list)
     passages: List[Dict[str, Any]] = field(default_factory=list)
 
     def as_dict(self) -> Dict[str, Any]:
@@ -289,19 +292,23 @@ def render_searches(searches: List[SearchRecord]) -> str:
     return "\n".join(blocks)
 
 
-def _selected_copy(search: SearchRecord) -> SearchRecord:
-    # A reviewed context search reduced to the papers selected from its own batch.
-    if search.selected_pmids is None:
-        raise ValueError(f"context search {search.question!r} was never reviewed")
-    selected = set(search.selected_pmids)
-    passages = [paper for paper in search.passages if passage_key(paper) in selected]
+def _selected_copy(search: SearchRecord, ledger: List[str]) -> SearchRecord:
+    # A context search reduced to the papers selected when its batch was
+    # reviewed; one no review covered (the planner failed) to the whole ledger.
+    # Matched by numeric PMID, the only selectable id: a paper without one whose
+    # paper_id happens to equal a selected PMID is a different paper.
+    selected_pmids = ledger if search.selected_pmids is None else search.selected_pmids
+    selected = set(selected_pmids)
+    passages = [paper for paper in search.passages if _numeric_pmid(paper) in selected]
     return replace(search, passages=passages)
 
 
 def _merged_evidence(result: LoopResult) -> List[Dict[str, Any]]:
-    # Selections of the reviewed context searches plus every specific result.
-    reviewed = result.context_searches[: result.reviewed_context_count]
-    selected_context = [_selected_copy(search) for search in reviewed]
+    # Selections of the context searches plus every specific result.
+    selected_context = [
+        _selected_copy(search, result.selected_pmids)
+        for search in result.context_searches
+    ]
     passage_groups = [s.passages for s in selected_context if s.passages]
     passage_groups.extend(s.passages for s in result.specific_searches)
     return merge_passages(passage_groups)
@@ -332,7 +339,7 @@ def parse_planner_reply(
     max_specific_queries: int,
     already_asked: List[str],
     latest_context: List[SearchRecord],
-) -> tuple[List[str], List[str], List[str], List[str], List[str]]:
+) -> tuple[List[str], List[str], List[str]]:
     """Validate one planner reply.
 
     :param raw_response: JSON object with ``context_queries``,
@@ -347,14 +354,13 @@ def parse_planner_reply(
     :param latest_context: The unreviewed context searches, the only ones
         whose papers may be selected.
     :type latest_context: list[SearchRecord]
-    :return: New context questions, new specific questions, selected PMIDs,
-        then the context and specific questions dropped over their ceiling.
+    :return: New context questions, new specific questions, selected PMIDs.
         A selected ID that is not a numeric PMID of the latest context batch
         (history-only, specific-only, invented) is ignored rather than failing
-        the round; repeated questions are dropped; each type keeps its first
-        questions up to its ceiling.
-    :rtype: tuple[list[str], list[str], list[str], list[str], list[str]]
-    :raises ValueError: Invalid schema.
+        the round; repeated questions are dropped.
+    :rtype: tuple[list[str], list[str], list[str]]
+    :raises ValueError: Invalid schema, or more new questions of a type than
+        its ceiling.
     """
     payload = parse_json_response(raw_response)
     if payload is None:
@@ -385,13 +391,17 @@ def parse_planner_reply(
     seen = {" ".join(question.split()).casefold() for question in already_asked}
     context_questions = _normalized_new(context, seen)
     specific_questions = _normalized_new(specific, seen)
-    # Over a ceiling the first questions are kept: a long reply still plans the
-    # round instead of failing a run whose retrievals are already paid for.
-    kept_context = context_questions[:max_context_queries]
-    dropped_context = context_questions[max_context_queries:]
-    kept_specific = specific_questions[:max_specific_queries]
-    dropped_specific = specific_questions[max_specific_queries:]
-    return kept_context, kept_specific, selected, dropped_context, dropped_specific
+    # Over a ceiling the reply is invalid and sampled again: the planner, not
+    # the loop, chooses which questions fit.
+    context_over = len(context_questions) > max_context_queries
+    specific_over = len(specific_questions) > max_specific_queries
+    if context_over or specific_over:
+        raise ValueError(
+            f"planner asked {len(context_questions)} context and "
+            f"{len(specific_questions)} specific new questions, over the ceilings "
+            f"of {max_context_queries} and {max_specific_queries}"
+        )
+    return context_questions, specific_questions, selected
 
 
 def limit_search_papers(search: SearchRecord, max_papers: int) -> SearchRecord:
@@ -480,16 +490,17 @@ class ResearchLoop:
             seed, also ``{research_question}``. Filled in place with searches,
             ledger, planning traces and the selected evidence.
         :type result: LoopResult
-        :raises ValueError: if *result* is not fresh, if a retriever returns
+        :raises ValueError: if *result* is not fresh, or if a retriever returns
             ``evidence_sections`` or ``evidence_section_types`` not aligned
-            with ``evidence_snippets``, or if
-            the planner's reply stays invalid after ``planner_max_retries`` more
-            attempts.
+            with ``evidence_snippets``.
         :raises RuntimeError: if the seed retrieval failed, since an empty
             history would then read as empty literature.
 
         A retrieval error (``LLMRequestError``, ``LiteratureSearchError``)
-        fails only its question; any other retriever error propagates.
+        fails only its question; any other retriever error propagates. A planner
+        reply still invalid after ``planner_max_retries`` more attempts is
+        recorded in ``result.planner_failures`` and ends the rounds; the final
+        review still runs.
         """
         if result != LoopResult(question=result.question):
             raise ValueError("run needs a fresh LoopResult(question=...)")
@@ -540,11 +551,10 @@ class ResearchLoop:
             with self._tracer.start_span(
                 "research_loop.round", attributes=round_attributes
             ) as round_span:
-                asked_anything = self._run_round(result, round_index, round_span)
-            # Every gap is closed and nothing new came in: the next planner call
-            # would re-read the same evidence. The batch is already reviewed, so
-            # the final review is skipped too.
-            if not asked_anything:
+                planned = self._run_round(result, round_index, round_span)
+            # A planner that stayed invalid ends the rounds; the final review
+            # below still reviews the batch it could not.
+            if not planned:
                 break
         # Review the last context batch without asking anything further. A batch
         # with nothing to select (every retrieval failed) is not worth the call.
@@ -555,7 +565,7 @@ class ResearchLoop:
             result.final_selection = self._select_and_plan(result, final_round, 0, 0)
 
     def _run_round(self, result: LoopResult, round_index: int, span: Any) -> bool:
-        # One planner call, then its questions; False when it asked nothing.
+        # One planner call, then its questions; False when the planner failed.
         self._progress(f"Round {round_index}: planning")
         trace = self._select_and_plan(
             result,
@@ -563,6 +573,8 @@ class ResearchLoop:
             self._config.max_context_queries,
             self._config.max_specific_queries,
         )
+        if trace is None:
+            return False
         result.planning.append(trace)
         context_questions = trace["context_queries"]
         specific_questions = trace["specific_queries"]
@@ -575,7 +587,7 @@ class ResearchLoop:
             },
         )
         if not context_questions and not specific_questions:
-            return False
+            return True
         self._progress(
             f"Round {round_index}: retrieving {len(context_questions)} context, "
             f"{len(specific_questions)} specific question(s)"
@@ -610,7 +622,10 @@ class ResearchLoop:
         """
         boundary = result.reviewed_context_count
         last_round = len(result.planning)
-        reviewed = [_selected_copy(s) for s in result.context_searches[:boundary]]
+        reviewed = [
+            _selected_copy(search, result.selected_pmids)
+            for search in result.context_searches[:boundary]
+        ]
         earlier_specific = [
             s for s in result.specific_searches if s.round_index < last_round
         ]
@@ -640,9 +655,10 @@ class ResearchLoop:
         round_index: int,
         max_context: int,
         max_specific: int,
-    ) -> Dict[str, Any]:
+    ) -> Optional[Dict[str, Any]]:
         # One planner call (plus retries on an invalid reply): updates the
-        # ledger and the review boundary, and returns the round's trace.
+        # ledger and the review boundary, and returns the round's trace. None
+        # when every attempt was invalid, recorded in result.planner_failures.
         prompt = self.render_prompt(result, max_context, max_specific)
         boundary = result.reviewed_context_count
         latest_context = result.context_searches[boundary:]
@@ -670,33 +686,13 @@ class ResearchLoop:
                 trace["parse_error"] = str(exc)
                 attempts.append(trace)
                 if attempt == max_attempts:
-                    result.planner_failure = {
-                        "round": round_index,
-                        "failed_attempts": attempts,
-                    }
-                    raise
+                    break
                 logger.warning("Invalid planner reply (%s); retrying", exc)
                 continue
-            (
-                context_questions,
-                specific_questions,
-                pmids,
-                dropped_context,
-                dropped_specific,
-            ) = parsed
-            if dropped_context or dropped_specific:
-                logger.warning(
-                    "Round %d: dropped %d context, %d specific question(s) over "
-                    "the ceilings",
-                    round_index,
-                    len(dropped_context),
-                    len(dropped_specific),
-                )
+            context_questions, specific_questions, pmids = parsed
             trace["parse_error"] = None
             trace["context_queries"] = context_questions
             trace["specific_queries"] = specific_questions
-            trace["dropped_context_queries"] = dropped_context
-            trace["dropped_specific_queries"] = dropped_specific
             trace["selected_pmids"] = pmids
             trace["previous_attempts"] = attempts
             for pmid in pmids:
@@ -708,7 +704,15 @@ class ResearchLoop:
                 search.selected_pmids = [pmid for pmid in pmids if pmid in available]
             result.reviewed_context_count = len(result.context_searches)
             return trace
-        raise AssertionError("planner attempts exhausted without returning or raising")
+        logger.error(
+            "Round %d: no valid planner reply after %d attempts",
+            round_index,
+            max_attempts,
+        )
+        result.planner_failures.append(
+            {"round": round_index, "failed_attempts": attempts}
+        )
+        return None
 
     def _call_planner(
         self, messages: List[dict], round_index: int, attempt: int

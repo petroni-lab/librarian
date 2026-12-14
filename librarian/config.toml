@@ -85,7 +85,8 @@ planner_temperature = 1.0
 # of the planner calls returned no reply.
 planner_max_tokens = 64000
 planner_timeout_seconds = 3600
-# Two more attempts after a reply that does not parse, then the run fails.
+# Two more attempts after an invalid reply, then the rounds end and the final
+# review still runs.
 planner_max_retries = 2
 # 8 cache-cold runs at once ran without Europe PMC timeouts; 16 lost runs to them.
 max_concurrent_retrievals = 8
