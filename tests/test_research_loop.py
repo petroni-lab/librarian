@@ -6,9 +6,11 @@ uv run pytest tests/test_research_loop.py
 import json
 import os
 import signal
+import threading
 import time
 from dataclasses import replace
 from types import SimpleNamespace
+from typing import Any, Callable, Dict, List, Optional
 
 import pytest
 
@@ -124,14 +126,22 @@ class RecordingTracer(NullTracer):
         return fn
 
 
-def _loop(papers_by_question: dict, replies: list, tracer=None, **overrides) -> tuple:
+def _loop(
+    papers_by_question: dict,
+    replies: list,
+    tracer=None,
+    on_event: Optional[Callable[[str, Dict[str, Any]], None]] = None,
+    **overrides,
+) -> tuple:
     """A loop over fake retrievers: two rounds, three papers per specific by default."""
     defaults = {"max_rounds": 2, "specific_max_papers": 3, "planner_max_retries": 2}
     config = replace(load_research_loop_config(), **{**defaults, **overrides})
     retriever = FakeRetriever(papers_by_question)
     retrievers = {"seed": retriever, "context": retriever, "specific": retriever}
     planner = ScriptedPlanner(replies)
-    loop = ResearchLoop(retrievers, planner, TEMPLATE, config, tracer=tracer)
+    loop = ResearchLoop(
+        retrievers, planner, TEMPLATE, config, tracer=tracer, on_event=on_event
+    )
     return loop, planner
 
 
@@ -472,3 +482,267 @@ def test_build_retrievers_disables_supplementary_stage_by_default(
             llm_client=object(),
             literature_source=object(),
         )
+
+
+def _paper_with_snippets(pmid: str, snippets: List[str]) -> Dict[str, Any]:
+    # One paper with custom snippets and matching section metadata.
+    return {
+        "pmid": pmid,
+        "evidence_snippets": list(snippets),
+        "evidence_sections": ["Abstract"] * len(snippets),
+        "evidence_section_types": ["abstract"] * len(snippets),
+    }
+
+
+def test_events_cover_multi_round_run_failures_and_caller_thread() -> None:
+    """Emit every lifecycle event in order on the caller thread with exact counts."""
+    seed_papers = [
+        _paper_with_snippets("1", ["dup  span", "dup span", "seed extra"]),
+        _paper_with_snippets("2", ["evidence 2"]),
+    ]
+    c1_papers = [
+        _paper_with_snippets("3", ["c1 on 3"]),
+        _paper_with_snippets("4", ["shared"]),
+    ]
+    s1_papers = [
+        _paper_with_snippets("4", ["shared", "s1 on 4"]),
+        _paper_with_snippets("5", ["s1 on 5"]),
+        _paper_with_snippets("6", ["omitted"]),
+    ]
+    c2_papers = [_paper_with_snippets("7", ["c2 on 7"])]
+    outcomes: Dict[str, RunResult] = {
+        "seed": RunResult(papers=seed_papers, debug={"search_queries": ["seed"]}),
+        "C1": RunResult(papers=c1_papers, debug={"search_queries": ["C1"]}),
+        "S1": RunResult(papers=s1_papers, debug={"search_queries": ["S1"]}),
+        "S_debug_err": RunResult(papers=[], debug={"error": "upstream timeout"}),
+        "C2": RunResult(papers=c2_papers, debug={"search_queries": ["C2"]}),
+    }
+
+    def retrieve(query: str) -> RunResult:
+        # Raise on missing queries; return scripted results (including debug error).
+        if query not in outcomes:
+            raise LiteratureSearchError(f"no papers for {query!r}")
+        return outcomes[query]
+
+    retriever = SimpleNamespace(run=retrieve)
+    retrievers = {"seed": retriever, "context": retriever, "specific": retriever}
+    replies = [
+        _reply(context=["C1", "missing"], specific=["S1", "S_debug_err"], pmids=["1"]),
+        _reply(context=["C2"], pmids=["3"]),
+        _reply(pmids=["7"]),
+    ]
+    config = replace(
+        load_research_loop_config(),
+        max_rounds=2,
+        specific_max_papers=2,
+        max_concurrent_retrievals=4,
+    )
+    events: List[tuple[str, Dict[str, Any]]] = []
+    event_threads: List[int] = []
+    progress_lines: List[str] = []
+
+    def record_event(event_type: str, payload: Dict[str, Any]) -> None:
+        # Capture every event and the thread that invoked the callback.
+        event_threads.append(threading.get_ident())
+        events.append((event_type, payload))
+
+    caller_thread = threading.get_ident()
+    loop = ResearchLoop(
+        retrievers,
+        ScriptedPlanner(replies),
+        TEMPLATE,
+        config,
+        on_progress=progress_lines.append,
+        on_event=record_event,
+    )
+    _run(loop)
+
+    assert set(event_threads) == {caller_thread}
+    assert progress_lines[0] == "Seed retrieval"
+    assert progress_lines[-1] == "Final selection"
+    assert events == [
+        ("seed_started", {"question": "seed"}),
+        ("seed_completed", {"paper_count": 2, "evidence_count": 3}),
+        ("round_planning", {"round": 1, "max_rounds": 2}),
+        (
+            "round_planned",
+            {
+                "round": 1,
+                "max_rounds": 2,
+                "context_queries": ["C1", "missing"],
+                "specific_queries": ["S1", "S_debug_err"],
+                "selected_pmids": ["1"],
+                "total_selected_pmids": 1,
+            },
+        ),
+        (
+            "round_retrieved",
+            {
+                "round": 1,
+                "max_rounds": 2,
+                "context_calls": 2,
+                "specific_calls": 2,
+                "total_calls": 4,
+                "completed_calls": 2,
+                "failed_calls": 2,
+                "papers_found": 3,
+                "evidences_found": 4,
+            },
+        ),
+        ("round_planning", {"round": 2, "max_rounds": 2}),
+        (
+            "round_planned",
+            {
+                "round": 2,
+                "max_rounds": 2,
+                "context_queries": ["C2"],
+                "specific_queries": [],
+                "selected_pmids": ["3"],
+                "total_selected_pmids": 2,
+            },
+        ),
+        (
+            "round_retrieved",
+            {
+                "round": 2,
+                "max_rounds": 2,
+                "context_calls": 1,
+                "specific_calls": 0,
+                "total_calls": 1,
+                "completed_calls": 1,
+                "failed_calls": 0,
+                "papers_found": 1,
+                "evidences_found": 1,
+            },
+        ),
+        ("final_selection_started", {"round": 3, "eligible_pmids": 1}),
+        (
+            "final_selection_completed",
+            {
+                "round": 3,
+                "selected_pmids": ["7"],
+                "total_selected_pmids": 3,
+                "failed": False,
+            },
+        ),
+    ]
+
+
+def test_empty_round_emits_round_planned_without_round_retrieved() -> None:
+    """An empty round still emits round_planned and skips round_retrieved."""
+    events: List[tuple[str, Dict[str, Any]]] = []
+    replies = [_reply(pmids=["1"]), _reply(context=["C1"]), _reply(pmids=["2"])]
+    loop, _ = _loop(
+        {"seed": ["1"], "C1": ["2"]},
+        replies,
+        on_event=lambda event_type, payload: events.append((event_type, payload)),
+    )
+    _run(loop)
+
+    round1_events = [
+        (event_type, payload)
+        for event_type, payload in events
+        if payload.get("round") == 1
+    ]
+    assert round1_events == [
+        ("round_planning", {"round": 1, "max_rounds": 2}),
+        (
+            "round_planned",
+            {
+                "round": 1,
+                "max_rounds": 2,
+                "context_queries": [],
+                "specific_queries": [],
+                "selected_pmids": ["1"],
+                "total_selected_pmids": 1,
+            },
+        ),
+    ]
+    event_names = [event_type for event_type, _ in events]
+    assert event_names == [
+        "seed_started",
+        "seed_completed",
+        "round_planning",
+        "round_planned",
+        "round_planning",
+        "round_planned",
+        "round_retrieved",
+        "final_selection_started",
+        "final_selection_completed",
+    ]
+
+
+@pytest.mark.parametrize("final_succeeds", [True, False])
+def test_planner_failure_emits_round_planner_failed_then_final_selection(
+    final_succeeds: bool,
+) -> None:
+    """A failed round emits round_planner_failed followed by final selection events."""
+    events: List[tuple[str, Dict[str, Any]]] = []
+    final_replies = [_reply(pmids=["3"])] if final_succeeds else ["not json"] * 3
+    replies = [_reply(context=["C1"], pmids=["1"])] + ["not json"] * 3 + final_replies
+    loop, _ = _loop(
+        {"seed": ["1", "2"], "C1": ["3"]},
+        replies,
+        max_rounds=3,
+        planner_max_retries=2,
+        on_event=lambda event_type, payload: events.append((event_type, payload)),
+    )
+    _run(loop)
+
+    expected_final_completed = (
+        {
+            "round": 4,
+            "selected_pmids": ["3"],
+            "total_selected_pmids": 2,
+            "failed": False,
+        }
+        if final_succeeds
+        else {
+            "round": 4,
+            "selected_pmids": [],
+            "total_selected_pmids": 1,
+            "failed": True,
+        }
+    )
+    assert events[5:] == [
+        ("round_planning", {"round": 2, "max_rounds": 3}),
+        ("round_planner_failed", {"round": 2, "max_rounds": 3, "attempts": 3}),
+        ("final_selection_started", {"round": 4, "eligible_pmids": 1}),
+        ("final_selection_completed", expected_final_completed),
+    ]
+
+
+def test_raising_in_on_event_cancels_loop_and_populates_partial_passages() -> None:
+    """An exception raised from on_event stops the run with partial passages merged."""
+
+    class _Cancelled(RuntimeError):
+        pass
+
+    events: List[tuple[str, Dict[str, Any]]] = []
+
+    def cancel_on_round_two(event_type: str, payload: Dict[str, Any]) -> None:
+        # Record every event and cancel right before round 2 plans.
+        events.append((event_type, payload))
+        if event_type == "round_planning" and payload["round"] == 2:
+            raise _Cancelled("caller cancelled")
+
+    papers = {"seed": ["1", "2"], "C1": ["3"], "S1": ["5"]}
+    replies = [
+        _reply(context=["C1"], specific=["S1"], pmids=["1"]),
+        _reply(context=["C2"], pmids=["3"]),
+    ]
+    loop, planner = _loop(papers, replies, on_event=cancel_on_round_two)
+    result = LoopResult(question="seed")
+    with pytest.raises(_Cancelled, match="caller cancelled"):
+        loop.run(result)
+
+    assert len(planner.prompts) == 1
+    assert [p["pmid"] for p in result.passages] == ["1", "5"]
+    assert [event_type for event_type, _ in events] == [
+        "seed_started",
+        "seed_completed",
+        "round_planning",
+        "round_planned",
+        "round_retrieved",
+        "round_planning",
+    ]
