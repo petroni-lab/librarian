@@ -3,7 +3,7 @@
 Usage:
     python main.py "does metformin extend lifespan in mammals?"
     python main.py "..." --retrieval-only    # ranked evidence, no synthesized answer
-    python main.py "..." --supplementary     # also search supplementary PDF/Word files
+    python main.py "..." --no-supplementary  # skip supplementary PDF/Word/spreadsheet files
     python main.py "..." --save-json out.json  # also save this run's evidence + answer
     python main.py "..." --research-loop     # iterative retrieval, selected evidence only
     python main.py "..." --research-loop --loop-prompt my_loop.md
@@ -49,17 +49,6 @@ load_dotenv()
 
 DEFAULT_QUERY = "What is the role of telomere shortening in cellular senescence?"
 
-# Shown whenever supplementary retrieval is on. The figures are from a LAB-Bench
-# SuppQA sample run against the default (main-text-only) pipeline.
-SUPPLEMENTARY_WARNING = """\
-WARNING: supplementary material retrieval is EXPERIMENTAL.
-  After the judge, the supplementary documents of the papers it kept are
-  downloaded (PMC Open Access on AWS, then BioStudies) and parsed, and the judge
-  reads them, so a query takes longer by up to supplementary_deadline_seconds.
-  Set LIBRARIAN_CACHE_DIR so repeat runs reuse the extracted text. Use at your
-  own risk.
-"""
-
 
 def _parse_args() -> argparse.Namespace:
     """Read the query and the one mode flag off the command line."""
@@ -82,11 +71,12 @@ def _parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--supplementary",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=None,
         help=(
-            "EXPERIMENTAL, off by default: also read the supplementary files "
-            "of the papers the judge keeps (slower; overrides "
-            "supplementary_stage in config.toml for this run)"
+            "read the supplementary files of the papers the judge keeps "
+            "(on by default in config.toml; pass --no-supplementary to "
+            "disable for this run)"
         ),
     )
     parser.add_argument(
@@ -318,10 +308,8 @@ def main() -> None:
     # Tuning knobs come from librarian/config.toml; edit that file to change
     # them, or dataclasses.replace() the loaded config for a one-off run.
     config = load_runtime_config()
-    if args.supplementary:
-        config = replace(config, supplementary_stage=True)
-    if config.supplementary_stage:
-        print(SUPPLEMENTARY_WARNING, file=sys.stderr)
+    if args.supplementary is not None:
+        config = replace(config, supplementary_stage=args.supplementary)
     if args.research_loop:
         _run_loop(args, query, config, interactive)
         return

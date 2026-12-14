@@ -664,7 +664,6 @@ class SupplementaryOptions:
 
     max_bytes: int
     max_records: int
-    pdf_extractor: str = "pypdf"
 
 
 @dataclass
@@ -712,9 +711,7 @@ def _attempt_supplementary(pmcid: str, options: SupplementaryOptions) -> Supplem
         return Supplementary(
             pmcid=pmcid, status=status, error=f"{status or type(exc).__name__}: {exc}"
         )
-    records = extract_supplementary_records(
-        files, {}, options.max_records, failed, pdf_extractor=options.pdf_extractor
-    )
+    records = extract_supplementary_records(files, {}, options.max_records, failed)
     return Supplementary(pmcid=pmcid, records=records, failed=failed, status=200)
 
 
@@ -728,7 +725,7 @@ def fetch_supplementary_outcome(
     re-requested once before it is trusted.
 
     :param pmcid: A PMC id in any form (see ``normalize_pmcid``).
-    :param options: Size budget, record cap and PDF extractor.
+    :param options: Size budget and record cap.
     :return: The extracted records, or the error that replaced them.
     :rtype: Supplementary
     """

@@ -1,6 +1,6 @@
 """Stage-3 judge requests are logged on the run's state with an outcome.
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 from librarian import LibrarianAgent, load_runtime_config

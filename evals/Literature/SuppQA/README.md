@@ -37,7 +37,7 @@ From the repository root, with the librarian's LLM in `.env` (`LLM_*`):
 ```bash
 R=evals/Literature/results/suppqa
 ANSWER=(--model gpt-4o-2024-05-13)   # or a local vLLM: (--model "$LLM_MODEL" --base-url "$LLM_BASE_URL"), with OPENAI_API_KEY=EMPTY
-PY=(uv run --extra supplementary --with openai python -m evals.Literature.SuppQA.run_suppqa_eval)
+PY=(uv run --with openai python -m evals.Literature.SuppQA.run_suppqa_eval)
 
 "${PY[@]}" --arm preflight --out-dir $R/preflight
 "${PY[@]}" --arm baseline --out-dir $R/baseline "${ANSWER[@]}"
@@ -47,9 +47,6 @@ PY=(uv run --extra supplementary --with openai python -m evals.Literature.SuppQA
 uv run --with openai python -m evals.Literature.SuppQA.analyze_suppqa \
     $R/preflight $R/baseline $R/main $R/supp > $R/report.md
 ```
-
-`--extra supplementary` installs the Word and spreadsheet readers. Without it,
-`--arm preflight` and `--arm supp` stop with an `ImportError` that names the extra.
 
 `--resume` keeps finished rows and re-runs errored ones. `--max-examples N` runs
 a pilot, and `--max-workers` (default 4) sets how many questions run concurrently.

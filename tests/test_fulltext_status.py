@@ -1,6 +1,6 @@
 """Every evidence record says whether its full-text body was read, why not, and whether it came from a PDF.
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 import json

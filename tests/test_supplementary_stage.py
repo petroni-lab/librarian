@@ -1,15 +1,23 @@
 """Stage 3b/3c: the supplementary files of the papers the judge kept, through ``run``.
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 import json
 import re
+import sys
 import threading
+from contextlib import contextmanager
 from dataclasses import replace
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import Iterator
 
+import pytest
+
+import main as cli_main
 from librarian import LibrarianAgent, load_runtime_config
 from librarian.literature_search import EuropePmcSource, Fulltext, Supplementary
+from librarian.llm_client import LLMRequestError
 
 _SENTENCE_RE = re.compile(r'"id": "(paragraph_\d+_[A-Z]+)",\s*"text": "((?:[^"\\]|\\.)*)"')
 
@@ -167,3 +175,75 @@ def test_papers_past_the_deadline_lose_only_their_supplementary_records():
     ]
     assert result.debug["supplementary_stage"]["papers_with_records"] == 0
     assert result.debug["supplementary_stage"]["papers_failed"] == 1
+
+
+def test_default_runtime_config_runs_supplementary_stage_out_of_the_box() -> None:
+    """The shipped config.toml enables Stage 3b/3c without caller opt-in."""
+    source = _Source([_record("Table S2: fins regrew 95% by day 14 CITE.")])
+    agent = LibrarianAgent(
+        load_runtime_config(), llm_client=_LLM(), literature_source=source
+    )
+    result = agent.run("How fast do zebrafish fins regenerate?")
+    assert source.fetched == ["PMC1"]
+    assert result.debug["supplementary_evidence_count"] == 1
+
+
+@contextmanager
+def _rejecting_llm_server() -> Iterator[str]:
+    """Local HTTP stub returning 401 immediately so CLI tests never hit the network."""
+
+    class RejectHandler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            self.send_response(401)
+            self.end_headers()
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), RejectHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        host, port = server.server_address
+        yield f"http://{host}:{port}/v1"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@pytest.mark.parametrize("flag", [[], ["--supplementary"]], ids=["default", "explicit"])
+def test_cli_enables_supplementary_by_default_without_experimental_warning(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    flag: list[str],
+) -> None:
+    """Default and --supplementary runs check supplementary readers and emit no warning."""
+    monkeypatch.setitem(sys.modules, "docx", None)
+    monkeypatch.setattr(sys, "argv", ["main.py", *flag, "telomere shortening"])
+    with _rejecting_llm_server() as base_url:
+        monkeypatch.setenv("LLM_BASE_URL", base_url)
+        monkeypatch.setenv("LLM_MODEL", "stub-model")
+        monkeypatch.setenv("LLM_API_KEY", "EMPTY")
+        with pytest.raises(ImportError, match="supplementary"):
+            cli_main.main()
+    stderr = capsys.readouterr().err
+    assert "EXPERIMENTAL" not in stderr
+
+
+def test_cli_no_supplementary_disables_supplementary_stage(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """--no-supplementary turns Stage 3b/3c off so missing readers do not block the run."""
+    monkeypatch.setitem(sys.modules, "docx", None)
+    monkeypatch.setattr(
+        sys, "argv", ["main.py", "--no-supplementary", "telomere shortening"]
+    )
+    with _rejecting_llm_server() as base_url:
+        monkeypatch.setenv("LLM_BASE_URL", base_url)
+        monkeypatch.setenv("LLM_MODEL", "stub-model")
+        monkeypatch.setenv("LLM_API_KEY", "EMPTY")
+        with pytest.raises(LLMRequestError):
+            cli_main.main()
+    stderr = capsys.readouterr().err
+    assert "EXPERIMENTAL" not in stderr

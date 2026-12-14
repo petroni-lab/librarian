@@ -1,6 +1,6 @@
 """PDF page text → minimal JATS that ``extract_body_paragraphs`` reads as a body.
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 from librarian.jats import extract_body_paragraphs

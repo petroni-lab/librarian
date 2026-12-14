@@ -1,6 +1,6 @@
 """CachedSource caches extracted supplementary records (no network).
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 from unittest import mock
