@@ -1,7 +1,7 @@
 """The SuppQA eval keeps the answering-model key out of run_config.json (#97)
 and refuses a preflight it could not read the supplements for.
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 import json

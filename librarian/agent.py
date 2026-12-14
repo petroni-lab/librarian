@@ -970,7 +970,6 @@ class LibrarianAgent:
         self._supplementary_options = SupplementaryOptions(
             max_bytes=runtime_config.max_supplementary_bytes,
             max_records=_SUPPLEMENTARY_RECORD_SAFETY_LIMIT,
-            pdf_extractor=runtime_config.supplementary_pdf_extractor,
         )
 
         self.llm = (
@@ -987,7 +986,7 @@ class LibrarianAgent:
             else default_literature_source()
         )
         if self._supplementary_stage_enabled:
-            require_extraction_dependencies(self._supplementary_options.pdf_extractor)
+            require_extraction_dependencies()
         self._query_prompt = _QUERY_PROMPT_PATH.read_text(encoding="utf-8")
         self._filter_prompt = _FILTER_PROMPT_PATH.read_text(encoding="utf-8")
 
@@ -1693,10 +1692,13 @@ class LibrarianAgent:
         :rtype: List[Dict[str, Any]]
         """
         pmcid = fulltext_pmcid(paper)
-        outcomes = self._source.fetch_supplementary_many(
-            [pmcid], self._supplementary_options
-        )
-        outcome = outcomes[pmcid]
+        fetch = getattr(self._source, "fetch_supplementary_many", None)
+        if fetch is None:
+            return []
+        outcomes = fetch([pmcid], self._supplementary_options)
+        outcome = outcomes.get(pmcid)
+        if outcome is None:
+            return []
         if not outcome.ok:
             self._log(f"supplementary unavailable for {pmcid}: {outcome.error}")
             return []

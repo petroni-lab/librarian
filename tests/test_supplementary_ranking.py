@@ -1,6 +1,6 @@
 """A selected paper's supplementary records are ranked by the question before the cap.
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 from test_supplementary_tables import _supplementary_pool

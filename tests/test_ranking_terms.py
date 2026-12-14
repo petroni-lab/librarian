@@ -1,6 +1,6 @@
 """Stage-1 ranking terms reach the Stage-2 cut and the supplementary cut (#91).
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 import json

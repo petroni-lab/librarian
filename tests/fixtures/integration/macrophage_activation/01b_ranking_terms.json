@@ -1,10 +1,12 @@
 [
-  "IFNG",
-  "JAK1",
-  "JAK2",
+  "IFN-gamma",
+  "interferon-gamma",
   "STAT1",
+  "JAK-STAT",
   "IRF1",
+  "CXCL9",
   "CXCL10",
-  "phosphorylation",
-  "gene induction"
+  "GBP1",
+  "gene induction",
+  "fold change"
 ]

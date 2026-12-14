@@ -154,14 +154,24 @@ class LoopResult:
 def build_retrievers(
     runtime_config: LibrarianRuntimeConfig,
     loop_config: ResearchLoopConfig,
+    *,
+    supplementary_stage: bool = False,
     **agent_kwargs: Any,
 ) -> Dict[QueryKind, LibrarianAgent]:
     """One in-process ``LibrarianAgent`` per query kind, each with its shape.
 
-    :param runtime_config: The base config; only the four sizing knobs change.
+    Supplementary retrieval defaults to off so concurrent loop retrievals do
+    not saturate the shared supplementary fetch pool or exceed each shape's
+    single-judge-batch sizing; pass ``supplementary_stage=True`` to opt in.
+
+    :param runtime_config: The base config; the four sizing knobs and
+        ``supplementary_stage`` are replaced per kind.
     :type runtime_config: LibrarianRuntimeConfig
     :param loop_config: Holds the ``seed``, ``context`` and ``specific`` shapes.
     :type loop_config: ResearchLoopConfig
+    :param supplementary_stage: Whether loop retrievers run Stage 3b/3c
+        (default ``False``).
+    :type supplementary_stage: bool
     :param agent_kwargs: Passed to every ``LibrarianAgent`` (``verbose``,
         ``llm_client``, ``tracer``, ...).
     :return: Agents keyed by query kind.
@@ -171,7 +181,9 @@ def build_retrievers(
     kinds: tuple[QueryKind, ...] = ("seed", "context", "specific")
     for kind in kinds:
         shape = asdict(getattr(loop_config, kind))
-        kind_config = replace(runtime_config, **shape)
+        kind_config = replace(
+            runtime_config, **shape, supplementary_stage=supplementary_stage
+        )
         retrievers[kind] = LibrarianAgent(runtime_config=kind_config, **agent_kwargs)
     return retrievers
 

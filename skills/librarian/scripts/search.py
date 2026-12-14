@@ -24,6 +24,7 @@ import argparse
 import sys
 import tempfile
 import time
+from dataclasses import replace
 from pathlib import Path
 
 from _direct_session import PROVIDERS, CliSessionError, _require_cli, run_direct_session
@@ -82,6 +83,14 @@ def main() -> int:
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=PROVIDERS, required=True)
+    parser.add_argument(
+        "--supplementary",
+        action="store_true",
+        help=(
+            "also read supplementary files of kept papers (off by default in "
+            "the skill to keep CLI-session runs within the timeout budget)"
+        ),
+    )
     parser.add_argument("query", help="the user's research question, verbatim")
     args = parser.parse_args()
     query = args.query.strip()
@@ -94,7 +103,12 @@ def main() -> int:
         raise SystemExit(f"[Librarian] Model/CLI setup: {exc}") from None
 
     client = CliClient(args.provider)
-    agent = LibrarianAgent(runtime_config=load_runtime_config(), llm_client=client)
+    # Keep supplementary retrieval opt-in in the skill: each judge batch launches
+    # a CLI subprocess against the shared RUN_BUDGET_SECONDS wall-clock cap.
+    runtime_config = replace(
+        load_runtime_config(), supplementary_stage=args.supplementary
+    )
+    agent = LibrarianAgent(runtime_config=runtime_config, llm_client=client)
     try:
         result = agent.run(
             query, on_progress=lambda m: print(f"[Librarian] {m}", file=sys.stderr)

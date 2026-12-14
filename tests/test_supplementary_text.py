@@ -1,6 +1,6 @@
 """Plain-text supplementary files → records (no network).
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 from librarian.supplementary import extract_supplementary_records

@@ -2,9 +2,9 @@
 
 ``CachedSource`` wraps a source and serves cached full-text outcomes before
 asking it for the rest; supplementary-file downloads (only made when
-``supplementary_stage`` is on) are cached the same way, under their own key. It stores them in a ``CacheBackend``; ``DiskCacheBackend``
-is the one shipped here, behind the ``cache`` extra (``uv sync --extra cache`` in
-a checkout, or ``pip install "librarian[cache] @ <commit tarball URL>"``).
+``supplementary_stage`` is on) are cached the same way, under their own key. It
+stores them in a ``CacheBackend``; ``DiskCacheBackend`` is the one shipped here
+(backed by ``diskcache``, included in the core dependencies).
 ``default_literature_source`` is what ``LibrarianAgent`` uses when given no
 source: plain Europe PMC, or Europe PMC behind the disk cache when
 ``LIBRARIAN_CACHE_DIR`` names a directory.
@@ -60,7 +60,7 @@ class DiskCacheBackend:
         :param directory: Where diskcache keeps its SQLite files.
         :type directory: str
         """
-        import diskcache  # optional extra: only a disk cache needs it
+        import diskcache  # imported lazily: only needed when LIBRARIAN_CACHE_DIR is set
 
         # diskcache's `timeout` kwarg is the SQLite busy-timeout, not a TTL;
         # entry lifetime is the expire_seconds passed to set().
@@ -284,7 +284,7 @@ class CachedSource:
 
         :param pmcids: PMC ids in any form; blanks are dropped.
         :type pmcids: Iterable[str]
-        :param options: Size budget, record cap and PDF extractor, passed to
+        :param options: Size budget and record cap, passed to
             the source and checked against cached entries.
         :type options: SupplementaryOptions
         :return: One ``Supplementary`` per distinct id the cache or source
@@ -332,7 +332,7 @@ def default_literature_source() -> LiteratureSource:
     Plain Europe PMC requests, unless ``LIBRARIAN_CACHE_DIR`` names a
     directory: then full texts (and supplementary files, when requested) are
     cached on disk there. A cache that cannot
-    be opened (read-only directory, ``diskcache`` not installed, ...) is
+    be opened (read-only directory, unreadable path, ...) is
     logged and skipped, never fatal.
 
     :return: ``EuropePmcSource``, behind a ``CachedSource`` when the disk

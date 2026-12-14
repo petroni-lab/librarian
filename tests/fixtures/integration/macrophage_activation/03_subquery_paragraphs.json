@@ -1,26 +1,26 @@
 [
   {
     "paragraphs": [
-      "42985020 | p580000 w0-140 | 140 words | body:Role in anti-infective immunity | As indicated by research on human metapneumovirus (HMPV), Chikungunya Virus (CHI",
-      "42985020 | p200000 w0-207 | 207 words | body:Amplification and synergy with STAT1 signaling | The relationship between the two arms of this synergy is primarily based on a st",
-      "42985020 | p350000 w0-145 | 145 words | body:Regulation of metabolic pathways associated with M1 | IRF1 is essential for activating macrophages toward an M1 (pro-inflammatory) phe"
+      "43163382 | p160000 w0-189 | 189 words | body:Subclustering of MNPs reveals a disease-specific CXCL9+CXCL10+ macrophage subset enriched in ICI-M | To dissect heterogeneity driving cardiac inflammation, we extracted all MNPs and",
+      "43163382 | p300000 w0-154 | 154 words | body:In silico analysis further supports the potential pathogenic role of CXCL9+CXCL10+ macrophages in human ICI-M | Using scTenifoldKnk, we simulated CXCL9/CXCL10 knockout to predict regulatory ge",
+      "43163382 | p210000 w0-122 | 122 words | fig-caption:Regulatory network decoding in pathogenic CXCL9+CXCL10+ macrophages | Figure 4: Enhanced type II interferon signaling signature in CXCL9+CXCL10+ macro"
     ],
     "query": "interferon-gamma macrophage inflammatory gene expression"
   },
   {
     "paragraphs": [
-      "42836588 | p220000 w0-52 | 52 words | body:IFN‐γ–JAK/STAT Axis: A Potential Inflammatory Signaling Module in SD‐ILD | CXCR3 ligands, particularly CXCL9 and CXCL10, are interferon‐responsive chemokin",
-      "42836588 | p170000 w0-114 | 114 words | body:Type I Interferon Signaling in SD: A Comparative Perspective | It is important to contextualize IFN‐γ within the broader interferon landscape o",
-      "42836588 | p200000 w0-57 | 57 words | body:IFN‐γ–JAK/STAT Axis: A Potential Inflammatory Signaling Module in SD‐ILD | IFN‐γ exerts its immunoregulatory effects principally through the JAK/STAT pathw"
+      "42985020 | p730000 w0-134 | 134 words | body:Making IRF1 stronger to fight infection and tumors | IFN-gamma has potential as a method of enhancing IRF1 through a direct administr",
+      "42985020 | p810000 w200-315 | 115 words | body:Utilizing multi-omics technologies to decipher the IRF1 regulatory network | view of how IRF1 integrates metabolic signals with epigenetic modifications to d",
+      "42985020 | p580000 w0-140 | 140 words | body:Role in anti-infective immunity | As indicated by research on human metapneumovirus (HMPV), Chikungunya Virus (CHI"
     ],
-    "query": "(IFN-gamma OR interferon-gamma) macrophage signaling JAK-STAT"
+    "query": "IFN-gamma human macrophages activation cytokine induction transcription"
   },
   {
     "paragraphs": [
-      "40937568 | p0 w0-243 | 243 words | abstract:Abstract | Cervical cancer remains a significant challenge to global health, necessitating ",
-      "PPR:PPR1106471 | p0 w0-250 | 250 words | abstract:Abstract | Treatments with the ability to slow or reduce biological age have therapeutic po",
-      "PPR:PPR1106471 | p0 w200-252 | 52 words | abstract:Abstract | majority of correlations in bezisterim-treated patients were associated with neu"
+      "41042227 | p0 w0-242 | 242 words | abstract:Abstract | Release of interferon-gamma (IFNG), a pro-inflammatory type II interferon, by th",
+      "43140639 | p60000 w0-104 | 104 words | fig-caption:Addition of IFNg to IPM enhances intracellular killing of Mab | Figure 1: Intracellular killing of M. abscessus by imipenem with or without inte",
+      "43140639 | p590000 w0-90 | 90 words | body:Infection experiments | THP1 cells were differentiated with PMA 20 ng/mL overnight in well plates (detai"
     ],
-    "query": "GENE_PROTEIN:\"interferon gamma\" AND TITLE_ABS:macrophage"
+    "query": "(TITLE_ABS:\"interferon-gamma\" OR TITLE_ABS:\"IFN-gamma\" OR TITLE_ABS:\"IFNG\") AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)"
   }
 ]

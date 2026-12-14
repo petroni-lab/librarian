@@ -34,7 +34,7 @@ them as a public contract (see "Public contract").
 ## Commands
 
 ```bash
-uv sync --locked --extra supplementary   # dev environment, as CI builds it
+uv sync --locked                         # dev environment, as CI builds it
 uv run pytest tests                      # the whole suite, offline (matches CI)
 uv run main.py "<question>"              # one real run; needs LLM_* in .env
 ```
@@ -100,9 +100,8 @@ or passing when it did not run; a skipped test checked nothing.
 - One thing per line; use intermediate variables with specific names.
 - Comment non-obvious paths and the reason behind them, so the next reader recovers the
   intent without rereading the repo.
-- New runtime dependencies need a reason. Optional features go in an extra in
-  `pyproject.toml` (as `cache`, `supplementary` and `docling` do), and the core install
-  stays light.
+- New runtime dependencies need a reason. Keep the core install light and put genuinely
+  heavy optional integrations in an extra in `pyproject.toml`.
 
 ## Config and prompts
 

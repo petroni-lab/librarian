@@ -119,6 +119,12 @@ On Windows use the native PowerShell launcher instead of Bash:
 & "<directory containing this SKILL.md>/scripts/run.ps1" search --provider <claude|codex|antigravity> "<user question>"
 ```
 
+By default the skill runs main-text retrieval only (`supplementary_stage = false`,
+two LLM steps) to stay fast within the 540 s run budget. Pass `--supplementary`
+before the question when the user specifically needs supplementary tables or
+documents (this adds Stage 3b/3c downloads from the PMC Open Access AWS bucket,
+BioStudies, or Europe PMC and an extra judge pass, taking longer).
+
 Both launchers enable UTF-8 for Python and child sessions. If Windows uv reports
 `Missing expected target directory for Python minor version link`, `run.ps1`
 checks the reported directory's `python.exe` and retries setup once with its

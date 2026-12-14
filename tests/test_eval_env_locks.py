@@ -22,9 +22,6 @@ except ImportError:  # Python 3.10
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ENVS = REPO_ROOT / "evals" / "Literature" / "envs"
-# The optional features a benchmark can switch on: the on-disk full-text cache
-# and the supplementary-file readers.
-BENCH_EXTRAS = ("cache", "supplementary")
 # The orchestrator's web server runs in the repository's own environment.
 NOT_IN_BENCHES = {"fastapi", "uvicorn"}
 
@@ -63,18 +60,24 @@ def _is_pinned(requirement: Requirement, pinned: dict[str, str]) -> bool:
 def test_bench_base_lists_the_librarian_runtime_dependencies() -> None:
     """A dependency added to pyproject.toml must reach every benchmark environment."""
     project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    declared = list(project["dependencies"])
-    for extra in BENCH_EXTRAS:
-        declared += project["optional-dependencies"][extra]
     expected = {
         canonicalize_name(requirement.name): str(requirement)
-        for requirement in map(Requirement, declared)
+        for requirement in map(Requirement, project["dependencies"])
         if canonicalize_name(requirement.name) not in NOT_IN_BENCHES
     }
 
     base = _spec_requirements(ENVS / "_librarian.in")
 
     assert {name: str(requirement) for name, requirement in base.items()} == expected
+
+
+def test_pyproject_ships_all_runtime_features_in_core_dependencies() -> None:
+    """All runtime features ship in core dependencies with no optional extras."""
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    core_names = {canonicalize_name(Requirement(dep).name) for dep in project["dependencies"]}
+
+    assert "optional-dependencies" not in project
+    assert "docling" not in core_names
 
 
 @pytest.mark.parametrize("lock", sorted(ENVS.glob("*.lock")), ids=lambda lock: lock.stem)

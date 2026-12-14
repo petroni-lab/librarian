@@ -115,8 +115,8 @@ listed in `envs_optional` may fail to build during eager setup without failing
 the setup; a run that needs it tries again and fails there.
 
 `envs/_librarian.in` is the shared base every bench includes — the librarian's
-own runtime dependencies and its `cache` and `supplementary` extras, since every
-bench runs the agent in-process.
+own runtime dependencies (minus the HTTP orchestrator), since every bench runs
+the agent in-process.
 
 The repository is not a package (`[tool.uv] package = false`), so its code
 reaches a bench environment on `PYTHONPATH` rather than through an install. Only
@@ -177,10 +177,10 @@ runner but is not in the paper table, so it is excluded unless asked for. See
 ## Reference results
 
 The paper's numbers are GLM-5 (`zai-org/GLM-5-FP8`, served as `glm-5-fp8`) with
-the retrieval knobs now in `librarian/config.toml`. These scripts pass no knob
-overrides, so a rerun measures the agent as currently configured: expect close,
-not identical. Say which librarian model you used — a different one makes a
-result incomparable rather than wrong.
+the core retrieval knobs in `librarian/config.toml` and `supplementary_stage =
+false`. These scripts pass no knob overrides, so a rerun measures the agent as
+currently configured: expect close, not identical. Say which librarian model you
+used — a different one makes a result incomparable rather than wrong.
 
 ### Limits of a rerun
 
@@ -191,6 +191,9 @@ promise the same digits:
   release, with an earlier, unreleased form of this harness and an earlier
   version of the librarian. No row has been re-measured end to end with the
   released code.
+- **`supplementary_stage` is now on by default.** `librarian/config.toml`
+  enables Stage 3b/3c out of the box; the paper's numbers were measured with it
+  off (`supplementary_stage = false`).
 - **GLM-5 ran with thinking off**, a switch in its chat template that GLM-5.3
   and later no longer have: they always reason, and `low` is the least. The
   client here sends `reasoning_effort: low` on every call unless

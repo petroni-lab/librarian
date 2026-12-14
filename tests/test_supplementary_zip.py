@@ -1,6 +1,6 @@
 """Regression tests for supplementary downloads (no network).
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 import io

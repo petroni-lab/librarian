@@ -5,10 +5,11 @@
 # LibrarianRuntimeConfig in config.py. Comments in this file explain only why
 # these values are what they are.
 #
-# The values below are the ones that produced the LitQA2 accuracy reported in
-# the README — change them only if you intend to change retrieval behaviour.
-# For a one-off change (an ablation sweep, say), don't edit this file: use
-# dataclasses.replace() on the loaded config (see config.py).
+# The core retrieval knobs below are the ones that produced the LitQA2 accuracy
+# reported in the README (with supplementary_stage = false) — change them only
+# if you intend to change retrieval behaviour. For a one-off change (an ablation
+# sweep, say), don't edit this file: use dataclasses.replace() on the loaded
+# config (see config.py).
 
 # Model requested when llm_model_name isn't passed to LibrarianAgent.
 # Empty means "no opinion": the LLM client falls back to the LLM_MODEL env var,
@@ -45,12 +46,12 @@ filter_temperature = 0.1
 # silently truncated. Reasoning models need more (their trace counts against it).
 filter_max_tokens = 8192
 
-# Supplementary material (Stage 3b/3c): off by default, because the values above
-# are the ones that produced the published LitQA2 numbers and they were measured
-# without it. Turning it on downloads, after the judge, the supplementary files of
-# the papers it kept that declare any, so a run takes longer by at most the
-# deadline below plus one judge round.
-supplementary_stage = false
+# Supplementary material (Stage 3b/3c): on by default. Downloads, after the
+# judge, the supplementary files of the papers it kept that declare any, so a
+# run takes longer by at most the deadline below plus one judge round. The
+# published paper numbers were measured before this stage (supplementary_stage =
+# false).
+supplementary_stage = true
 # Downloads are cached (LIBRARIAN_CACHE_DIR), so a paper read once is fast after.
 supplementary_deadline_seconds = 120
 # 15 MB of documents per paper. Measured on PMC supplements: median 1.7 MB per
@@ -62,11 +63,6 @@ max_supplementary_bytes = 15_000_000
 # 40 records ≈ a 40-page PDF: the paper's best 40 for the question by BM25, not
 # its first 40. With 8 papers kept that is about 3 judge batches.
 max_supplementary_records_per_paper = 40
-# pypdf flattens PDF tables into run-on text; "docling" keeps their rows and
-# headers (it recovered a SuppQA answer pypdf lost) but costs ~6 s per page on
-# CPU plus ~0.5 GB of models, so it is opt-in. Records are cached (see
-# LIBRARIAN_CACHE_DIR), so each file is converted once.
-supplementary_pdf_extractor = "pypdf"
 
 # ── Research loop (librarian/research_loop.py) ──────────────────────────────
 # Read by load_research_loop_config(); LibrarianRuntimeConfig ignores this table.

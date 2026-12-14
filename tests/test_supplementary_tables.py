@@ -1,6 +1,6 @@
 """CSV/TSV/XLSX supplementary tables → records (no network).
 
-uv run --extra supplementary pytest tests
+uv run pytest tests
 """
 
 import io

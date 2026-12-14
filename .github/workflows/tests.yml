@@ -27,9 +27,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.2 # setup-uv publishes no major-version tag
         with:
           python-version: ${{ matrix.python-version }}
-      # The supplementary extra is needed by the supplementary-extraction tests;
-      # the dev group (pytest) is included by default. --locked fails on a stale uv.lock.
-      - run: uv sync --locked --extra supplementary
+      # The dev group (pytest) is included by default; --locked fails on a stale uv.lock.
+      - run: uv sync --locked
       - run: uv run pytest tests
   pytest:
     # Stable check name required by the main branch ruleset; aggregates the Python matrix.

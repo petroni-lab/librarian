@@ -38,4 +38,3 @@ supplementary_stage = false
 supplementary_deadline_seconds = 120
 max_supplementary_bytes = 15_000_000
 max_supplementary_records_per_paper = 40
-supplementary_pdf_extractor = "pypdf"
