@@ -103,11 +103,6 @@ parser.add_argument(
 )
 
 parser.add_argument(
-    "--thinking",
-    action="store_true",
-    help="Enable thinking/reasoning mode on the synthesis agent.",
-)
-parser.add_argument(
     "--librarian-num-subqueries",
     type=int,
     default=None,

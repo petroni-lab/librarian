@@ -10,7 +10,7 @@ Three things differ:
 - ``generate_structured_output(prompt, system_message)`` is gone. It was a thin
   wrapper — system message plus user prompt, one ``chat_completion`` — so it is
   reimplemented here verbatim.
-- ``thinking=`` / ``reasoning_effort=`` was a constructor argument. It is now an
+- ``reasoning_effort=`` was a constructor argument. It is now an
   attribute the client seeds from ``LLM_REASONING_EFFORT`` and reads on every
   call, so a per-run override is an assignment rather than an argument.
 - ``usage_callback=`` has no equivalent. The shipped client returns the
@@ -50,27 +50,11 @@ class EvalLLMClient(LLMClient):
         )
 
 
-def as_effort(thinking: bool | str | None) -> str | None:
-    """Map the benchmarks' ``--thinking`` flag to a ``reasoning_effort`` value.
-
-    The internal client took ``thinking=`` as either a bool or an effort string
-    and normalised it the same way. The benchmarks still pass the bool.
-
-    :param thinking: ``True``/``False``, an effort string, or ``None``.
-    :returns: The effort string, or ``None`` to leave the client's own alone.
-    """
-    if thinking is None:
-        return None
-    if isinstance(thinking, str):
-        return thinking
-    return "max" if thinking else "low"
-
-
 def build_llm_client(
     base_url: str | None = None,
     model_name: str | None = None,
     api_key: str | None = None,
-    reasoning_effort: bool | str | None = None,
+    reasoning_effort: str | None = None,
     usage_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> EvalLLMClient:
     """Build the client the benchmarks expect.
@@ -79,16 +63,14 @@ def build_llm_client(
         resolve ``LLM_BASE_URL``.
     :param model_name: Model id, or ``None`` to let it resolve ``LLM_MODEL``.
     :param api_key: Bearer token, or ``None`` to let it resolve ``LLM_API_KEY``.
-    :param reasoning_effort: Per-run effort level, as an effort string or the
-        benchmarks' ``--thinking`` bool (see :func:`as_effort`). ``None`` keeps
-        whatever the constructor read from ``LLM_REASONING_EFFORT``.
+    :param reasoning_effort: Per-run effort level. ``None`` keeps whatever the
+        constructor read from ``LLM_REASONING_EFFORT``.
     :param usage_callback: Accepted for call-site compatibility; ignored, see
         the module docstring.
     """
     client = EvalLLMClient(base_url=base_url, api_key=api_key, model_name=model_name)
-    effort = as_effort(reasoning_effort)
-    if effort:
-        client.reasoning_effort = effort
+    if reasoning_effort:
+        client.reasoning_effort = reasoning_effort
     return client
 
 
@@ -108,17 +90,11 @@ def _self_check() -> None:
         {"role": "user", "content": "Q"},
     ], captured
 
-    # The benchmarks pass a bool, which must become an effort string rather
-    # than reaching the API as `"reasoning_effort": true`.
-    assert as_effort(True) == "max" and as_effort(False) == "low"
-    assert as_effort("high") == "high" and as_effort(None) is None
-    assert build_llm_client("http://localhost:1/v1", "m", reasoning_effort=True).reasoning_effort == "max"
-
     # An omitted effort must not clobber what the environment set.
     import os
 
-    os.environ["LLM_REASONING_EFFORT"] = "low"
-    assert build_llm_client("http://localhost:1/v1", "m").reasoning_effort == "low"
+    os.environ["LLM_REASONING_EFFORT"] = "high"
+    assert build_llm_client("http://localhost:1/v1", "m").reasoning_effort == "high"
     print("llm_compat self-check ok")
 
 

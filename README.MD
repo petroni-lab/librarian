@@ -610,7 +610,7 @@ to retrieval tuning:
 | Env var | Default | Meaning |
 |---|---|---|
 | `LITERATURE_BM25_STEMMING` | on | Snowball stemming for BM25 (`0` to disable) |
-| `LLM_REASONING_EFFORT` | unset | `reasoning_effort` sent on every chat completion (e.g. `low`, `medium`, `high`); omit for models that don't support it |
+| `LLM_REASONING_EFFORT` | `low` | `reasoning_effort` sent on every chat completion (e.g. `low`, `medium`, `high`); set empty (`LLM_REASONING_EFFORT=`) to omit. An endpoint that rejects the field with 400 or 422 gets it once; the client then drops it |
 | `LIBRARIAN_CACHE_DIR` | unset | Cache full texts on disk in this directory (needs the `cache` extra: `uv sync --extra cache` in a checkout, or `pip install "librarian[cache] @ https://github.com/petroni-lab/librarian/archive/<sha>.tar.gz"`; the agent skill runs without it). Successes live 60 days, confirmed 404s 7; capped at 1 GB |
 
 </details>

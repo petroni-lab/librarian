@@ -84,7 +84,7 @@ as incorrect (`n_errors` in `metrics.json` counts them). It is never cached, and
 `--resume` runs it again.
 
 `--subset` takes `signor`, `connectomedb` or `all`. `--model-config` reads
-agent settings (`llm_base_url`, `llm_model_name`, `thinking`, …) from a JSON or
+agent settings (`llm_base_url`, `llm_model_name`, `reasoning_effort`, …) from a JSON or
 YAML file; CLI flags override it. A `tqdm` progress bar appears when `tqdm` is
 installed — `--no-progress` restores per-example log lines. One librarian agent
 is reused for the run, but each claim is a fresh prompt with no history.
