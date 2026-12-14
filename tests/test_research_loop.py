@@ -170,13 +170,16 @@ def test_ledger_rounds_and_final_selection():
     assert result.final_selection["round"] == 3
 
 
-def test_round_without_questions_ends_the_loop():
-    # Two rounds allowed, but the first asks nothing: no second round, no final review.
-    loop, planner = _loop({"seed": ["1"]}, [_reply(pmids=["1"])])
+def test_round_without_questions_does_not_end_the_loop():
+    # Round 1 asks nothing; round 2 still plans, from an empty latest batch.
+    replies = [_reply(pmids=["1"]), _reply(context=["C1"]), _reply(pmids=["2"])]
+    loop, planner = _loop({"seed": ["1"], "C1": ["2"]}, replies)
     result = _run(loop)
-    assert len(planner.prompts) == 1
-    assert result.final_selection is None
-    assert [p["pmid"] for p in result.passages] == ["1"]
+    assert len(planner.prompts) == 3
+    assert planner.prompts[1].split("LAST")[1] == "\nnull\n[] 16 64"
+    assert [trace["context_queries"] for trace in result.planning] == [[], ["C1"]]
+    assert result.final_selection["round"] == 3
+    assert [p["pmid"] for p in result.passages] == ["1", "2"]
 
 
 def test_final_review_is_skipped_when_the_batch_has_nothing_to_select():
@@ -199,7 +202,7 @@ def test_loop_traces_its_run_rounds_and_planner_calls():
     assert tracer.bound == 1
 
 
-def test_invalid_replies_are_retried_twice_then_raise():
+def test_invalid_replies_are_retried():
     valid = _reply(context=["seed", " SEED "], pmids=["1"])
     loop, _ = _loop(
         {"seed": ["1"]}, ["not json", '{"context_queries": []}', valid, _reply()]
@@ -210,16 +213,51 @@ def test_invalid_replies_are_retried_twice_then_raise():
     # The seed question, however spelled, is never asked again.
     assert trace["context_queries"] == []
 
-    # Round 2's planner gives up: the caller's result keeps the searches, every
-    # failed attempt and the evidence selected so far (C1 was never reviewed).
+
+def _snippet_retriever(papers_by_question: dict) -> SimpleNamespace:
+    """A retriever whose snippets name the question, so merged copies stay apart."""
+
+    def run(query: str) -> RunResult:
+        """Return each listed PMID with a snippet naming *query*."""
+        papers = [
+            {
+                **_paper(pmid),
+                "evidence_snippets": [f"{query} on {pmid}"],
+            }
+            for pmid in papers_by_question[query]
+        ]
+        return RunResult(papers=papers, debug={})
+
+    return SimpleNamespace(run=run)
+
+
+def test_planner_failure_ends_the_rounds_and_the_final_review_still_runs():
+    # Round 2's planner gives up: no third round, and the final review selects
+    # from C1, the batch round 2 could not review.
     replies = [_reply(context=["C1"], pmids=["1"])] + ["not json"] * 3
-    loop, _ = _loop({"seed": ["1", "2"], "C1": ["3"]}, replies)
-    partial = LoopResult(question="seed")
-    with pytest.raises(ValueError, match="JSON object"):
-        loop.run(partial)
-    assert [s.question for s in partial.context_searches] == ["seed", "C1"]
-    assert len(partial.planner_failure["failed_attempts"]) == 3
-    assert [p["pmid"] for p in partial.passages] == ["1"]
+    replies.append(_reply(pmids=["3"]))
+    loop, planner = _loop({"seed": ["1", "2"], "C1": ["3"]}, replies, max_rounds=3)
+    result = _run(loop)
+    assert len(planner.prompts) == 5
+    assert [failure["round"] for failure in result.planner_failures] == [2]
+    assert len(result.planner_failures[0]["failed_attempts"]) == 3
+    assert result.final_selection["round"] == 4
+    assert [p["pmid"] for p in result.passages] == ["1", "3"]
+
+
+def test_unreviewed_batch_keeps_only_its_ledger_papers():
+    # Round 2 and the final review both fail: C1 was never reviewed, so it keeps
+    # only the papers the ledger already holds (1), not the unselected 3.
+    retriever = _snippet_retriever({"seed": ["1", "2"], "C1": ["1", "3"]})
+    retrievers = {"seed": retriever, "context": retriever, "specific": retriever}
+    replies = [_reply(context=["C1"], pmids=["1"])] + ["not json"] * 6
+    config = replace(load_research_loop_config(), max_rounds=2, planner_max_retries=2)
+    loop = ResearchLoop(retrievers, ScriptedPlanner(replies), TEMPLATE, config)
+    result = _run(loop)
+    assert [failure["round"] for failure in result.planner_failures] == [2, 3]
+    assert result.final_selection is None
+    (paper,) = result.passages
+    assert paper["evidence_snippets"] == ["seed on 1", "C1 on 1"]
 
 
 def test_interrupt_keeps_finished_retrievals_and_cancels_queued_ones():
@@ -238,24 +276,38 @@ def test_interrupt_keeps_finished_retrievals_and_cancels_queued_ones():
     assert [s.question for s in result.context_searches] == ["seed", "A", "B"]
 
 
-def test_questions_over_a_ceiling_are_dropped_not_failed():
+def test_questions_over_a_ceiling_make_the_reply_invalid():
     papers = {"seed": ["1"], "A": ["2"], "S1": ["3"]}
     replies = [
-        _reply(context=["A", "B"], specific=["S1", "S2"], pmids=["1"]),
-        # The final review asks again: the questions are dropped, the run ends.
-        _reply(context=["C"], specific=["S3"], pmids=["2"]),
+        # Two new context questions over a ceiling of one: sampled again.
+        _reply(context=["A", "B"], specific=["S1"], pmids=["1"]),
+        # The seed was already asked, so only A counts against the ceiling.
+        _reply(context=["seed", "A"], specific=["S1"], pmids=["1"]),
+        # The final review allows no question at all: sampled again.
+        _reply(specific=["S2"], pmids=["2"]),
+        _reply(pmids=["2"]),
     ]
     loop, _ = _loop(
         papers, replies, max_rounds=1, max_context_queries=1, max_specific_queries=1
     )
     result = _run(loop)
     trace = result.planning[0]
+    assert trace["attempt"] == 2
+    assert "ceiling" in trace["previous_attempts"][0]["parse_error"]
     assert trace["context_queries"] == ["A"] and trace["specific_queries"] == ["S1"]
-    assert trace["dropped_context_queries"] == ["B"]
-    assert trace["dropped_specific_queries"] == ["S2"]
-    assert result.final_selection["dropped_context_queries"] == ["C"]
-    assert result.final_selection["dropped_specific_queries"] == ["S3"]
+    assert result.final_selection["attempt"] == 2
+    assert "ceiling" in result.final_selection["previous_attempts"][0]["parse_error"]
     assert result.selected_pmids == ["1", "2"]
+
+
+def test_zero_rounds_review_the_seed_batch_only():
+    loop, planner = _loop({"seed": ["1", "2"]}, [_reply(pmids=["2"])], max_rounds=0)
+    result = _run(loop)
+    assert len(planner.prompts) == 1
+    assert planner.prompts[0].endswith('["1", "2"] 0 0')
+    assert result.planning == []
+    assert result.final_selection["round"] == 1
+    assert [p["pmid"] for p in result.passages] == ["2"]
 
 
 def test_planner_client_ignores_reasoning_content(monkeypatch):
@@ -367,7 +419,7 @@ def test_prompt_contract_and_config():
     with pytest.raises(ValueError, match="max_concurrent_retrievals"):
         replace(loop_config, max_concurrent_retrievals=0)
     with pytest.raises(ValueError, match="max_rounds"):
-        replace(loop_config, max_rounds=0)
+        replace(loop_config, max_rounds=-1)
 
 
 def test_only_numeric_pmid_fields_are_selectable():

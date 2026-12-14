@@ -290,7 +290,7 @@ def _run_loop(
         with spinner:
             loop.run(result)
     except BaseException:
-        # Save the partial loop (planner failure, Ctrl-C) before failing.
+        # Save the partial loop (Ctrl-C, a failed seed) before failing.
         if args.save_json:
             _save_loop(Path(args.save_json), result, partial=True)
         raise

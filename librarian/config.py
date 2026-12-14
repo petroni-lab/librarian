@@ -141,7 +141,7 @@ class ResearchLoopConfig:
     No field has a default, like ``LibrarianRuntimeConfig``.
     """
 
-    # Most planning rounds after the seed; a round that asks nothing ends the loop.
+    # Planning rounds after the seed; 0 runs the seed and the final review only.
     max_rounds: int
     # Independent ceilings on the context and specific questions of one round.
     max_context_queries: int
@@ -149,7 +149,7 @@ class ResearchLoopConfig:
     # Papers a specific result keeps, in the judge's ranking; 0 keeps all.
     specific_max_papers: int
     # Planner LLM call: sampling, completion cap, read timeout, and the extra
-    # attempts after a reply that does not parse.
+    # attempts after an invalid reply (unparseable, or over a ceiling).
     planner_temperature: float
     planner_max_tokens: int
     planner_timeout_seconds: int
@@ -170,7 +170,7 @@ class ResearchLoopConfig:
         :raises ValueError: naming the first field below its minimum.
         """
         minimums = {
-            "max_rounds": 1,
+            "max_rounds": 0,
             "max_context_queries": 0,
             "max_specific_queries": 0,
             "specific_max_papers": 0,

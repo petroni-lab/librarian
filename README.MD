@@ -271,7 +271,10 @@ retrieval, then each of three rounds lets an LLM planner select the useful paper
 the latest *context* searches into a ledger and ask new questions of two kinds —
 *context* questions that explore the topic and *specific* questions about one
 precise point each — run as separate librarian retrievals with their own sizes. A
-final call reviews the last batch. It prints the selected context evidence plus
+final call reviews the last batch. A planner reply that does not parse or asks more
+questions than a ceiling is sampled again; one still invalid after its retries
+ends the rounds early, the final review still runs, and the saved JSON lists it in
+`planner_failures`. It prints the selected context evidence plus
 every specific result (first 3 papers each), with no synthesis: what to extract
 from it is up to you. Budgets are the `[research_loop]` table in
 [`config.toml`](librarian/config.toml); the planner prompt is
