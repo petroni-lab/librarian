@@ -794,9 +794,11 @@ class LiteratureSource(Protocol):
     and ``error``, so any object with those attributes will do.
 
     ``fetch_supplementary_many(pmcids, options)`` returns one
-    ``Supplementary`` per id, the same way. The agent calls it only when
-    ``supplementary_stage`` is on (``LibrarianAgent.read_supplementary``), so
-    only a source used with the stage on needs it.
+    ``Supplementary`` per id, the same way. ``load_runtime_config()`` enables
+    ``supplementary_stage`` by default, so a custom source that wants Stage
+    3b/3c to read supplementary files should implement it; sources that omit
+    it (directly or behind ``CachedSource``) are skipped without failing the
+    run.
     """
 
     def search(self, query: str, page_size: int) -> List[Dict[str, Any]]:

@@ -75,8 +75,9 @@ def _parse_args() -> argparse.Namespace:
         default=None,
         help=(
             "read the supplementary files of the papers the judge keeps "
-            "(on by default in config.toml; pass --no-supplementary to "
-            "disable for this run)"
+            "(on by default in single-pass runs, off by default in "
+            "--research-loop; pass --no-supplementary or --supplementary to "
+            "override for this run)"
         ),
     )
     parser.add_argument(
@@ -268,7 +269,12 @@ def _run_loop(
     loop_config = load_research_loop_config()
     prompt_path = args.loop_prompt or DEFAULT_LOOP_PROMPT_PATH
     template = prompt_path.read_text(encoding="utf-8")
-    retrievers = build_retrievers(config, loop_config, verbose=not interactive)
+    retrievers = build_retrievers(
+        config,
+        loop_config,
+        supplementary_stage=bool(args.supplementary),
+        verbose=not interactive,
+    )
     planner = create_llm_client(model_name=config.default_model_name, content_only=True)
     spinner = Spinner()
     loop = ResearchLoop(
@@ -308,11 +314,11 @@ def main() -> None:
     # Tuning knobs come from librarian/config.toml; edit that file to change
     # them, or dataclasses.replace() the loaded config for a one-off run.
     config = load_runtime_config()
-    if args.supplementary is not None:
-        config = replace(config, supplementary_stage=args.supplementary)
     if args.research_loop:
         _run_loop(args, query, config, interactive)
         return
+    if args.supplementary is not None:
+        config = replace(config, supplementary_stage=args.supplementary)
     librarian = LibrarianAgent(runtime_config=config, verbose=not interactive)
 
     # Spinner disables itself off a TTY and update() is then inert, so both

@@ -22,6 +22,7 @@ from librarian.research_loop import (
     ResearchLoop,
     SearchRecord,
     _numeric_pmids,
+    build_retrievers,
     merge_passages,
 )
 from librarian.tracing_port import NullTracer
@@ -446,3 +447,28 @@ def test_only_numeric_pmid_fields_are_selectable():
     papers = [{"pmid": " 12 "}, {"pmid": "", "paper_id": "345"}, {"pmid": "PMC9"}]
     search = SearchRecord(1, "context", "q", passages=papers)
     assert _numeric_pmids([search]) == {"12"}
+
+
+def test_build_retrievers_disables_supplementary_stage_by_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Loop retrievers keep supplementary off by default unless explicitly opted in."""
+    import sys
+
+    monkeypatch.setitem(sys.modules, "docx", None)
+    runtime_config = load_runtime_config()
+    loop_config = load_research_loop_config()
+
+    retrievers = build_retrievers(
+        runtime_config, loop_config, llm_client=object(), literature_source=object()
+    )
+    assert set(retrievers) == {"seed", "context", "specific"}
+
+    with pytest.raises(ImportError, match="supplementary"):
+        build_retrievers(
+            runtime_config,
+            loop_config,
+            supplementary_stage=True,
+            llm_client=object(),
+            literature_source=object(),
+        )

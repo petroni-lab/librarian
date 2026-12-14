@@ -258,7 +258,9 @@ Restart the agent after updating.
 
 The skill's two LLM stages (query planning, relevance judging) run as short-lived
 child sessions of the authenticated CLI, not through the `LLM_*` settings used by
-`main.py`. Defaults:
+`main.py`. The skill keeps `supplementary_stage` off by default so runs stay
+within CLI session timeouts (pass `--supplementary` to `run.sh` / `run.ps1` to opt
+in). Defaults:
 
 | Provider | Child model | Effort | Overrides |
 |---|---|---|---|
@@ -315,7 +317,9 @@ from it is up to you. Budgets are the `[research_loop]` table in
 [`config.toml`](librarian/config.toml); the planner prompt is
 [`prompts/research_loop.md`](librarian/prompts/research_loop.md), or your own with
 `--loop-prompt` (it must contain `{previous_searches}` and `{last_searches}`).
-A loop runs dozens of retrievals, so expect tens of minutes.
+Loop retrievals keep supplementary material off by default (pass `--supplementary`
+or `build_retrievers(..., supplementary_stage=True)` to opt in). A loop runs dozens
+of retrievals, so expect tens of minutes.
 
 ```bash
 uv run main.py "How does the gut microbiome affect response to cancer immunotherapy?" --research-loop --save-json loop.json
@@ -349,7 +353,10 @@ plug in your own pieces through the constructor and `run()`:
   pool, ...), implementing `LiteratureSource` in
   [`literature_search.py`](librarian/literature_search.py). The default,
   `EuropePmcSource`, calls Europe PMC directly and fetches full texts concurrently,
-  from the PMC Open Access bucket on AWS first.
+  from the PMC Open Access bucket on AWS first. Because `load_runtime_config()`
+  enables `supplementary_stage` by default, implement `fetch_supplementary_many` on
+  a custom source to include supplementary files (sources without it are skipped
+  without failing the run).
   To cache full texts, wrap any source in `CachedSource(inner, backend)` from
   [`fulltext_cache.py`](librarian/fulltext_cache.py), with your own `CacheBackend`
   (anything with `get(key)` and `set(key, value, expire_seconds)`), or set
@@ -504,8 +511,13 @@ Other breaking changes since 1.0.0:
   `max_supplementary_records_per_paper`); see
   [`librarian/config.toml`](librarian/config.toml) and
   [`librarian/config.py`](librarian/config.py). `supplementary_stage` is `true` by
-  default in the shipped `config.toml`; pass `--no-supplementary` on the CLI or
-  `replace(load_runtime_config(), supplementary_stage=False)` in Python to skip it.
+  default in `config.toml` for single-pass CLI (`main.py`), HTTP (`orchestrator.py`),
+  and direct `load_runtime_config()` callers — pass `--no-supplementary` on the CLI
+  or `replace(load_runtime_config(), supplementary_stage=False)` in Python to skip
+  it. The agent skill (`skills/librarian/`) and `ResearchLoop` (`--research-loop`,
+  `build_retrievers`) keep it off by default (`--supplementary` /
+  `supplementary_stage=True` opts in). Custom `LiteratureSource` implementations
+  without `fetch_supplementary_many` are skipped cleanly.
 - **No optional extras** — the Word/spreadsheet supplementary readers and `diskcache`
   are now core dependencies in `pyproject.toml` (install `librarian` directly with no
   `[extra]` suffix; the unused `docling` extra was removed).

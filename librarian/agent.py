@@ -1692,10 +1692,13 @@ class LibrarianAgent:
         :rtype: List[Dict[str, Any]]
         """
         pmcid = fulltext_pmcid(paper)
-        outcomes = self._source.fetch_supplementary_many(
-            [pmcid], self._supplementary_options
-        )
-        outcome = outcomes[pmcid]
+        fetch = getattr(self._source, "fetch_supplementary_many", None)
+        if fetch is None:
+            return []
+        outcomes = fetch([pmcid], self._supplementary_options)
+        outcome = outcomes.get(pmcid)
+        if outcome is None:
+            return []
         if not outcome.ok:
             self._log(f"supplementary unavailable for {pmcid}: {outcome.error}")
             return []

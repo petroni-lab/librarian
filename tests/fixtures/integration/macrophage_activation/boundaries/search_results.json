@@ -1,125 +1,47 @@
 {
-  "(IFN-gamma OR interferon-gamma) macrophage signaling JAK-STAT": [
+  "(TITLE_ABS:\"interferon-gamma\" OR TITLE_ABS:\"IFN-gamma\" OR TITLE_ABS:\"IFNG\") AND (TITLE_ABS:macrophage OR TITLE_ABS:monocyte)": [
     {
-      "abstract": "Mesenchymal stem cells (MSCs) possess potent immunoregulatory properties and are emerging as a promising therapeutic approach for host-directed therapies. However, their microenvironment-dependent effects can constrain their efficacy in infectious diseases such as tuberculosis. Here, we investigated whether cytokine priming with interleukin-1β (IL-1β) or interferon-γ (IFN-γ) enhances MSCs-mediated modulation of macrophages antimicrobial responses against Mycobacterium tuberculosis (M. tb). M. tb-infected THP-1-derived macrophages were co-cultured with cytokine primed MSCs in a transwell system, followed by assessment of cytokine secretion, reactive oxygen species (ROS) production, intracellular bacterial load, apoptosis, pyroptosis and transcriptional changes. IL-1β-primed MSCs significantly reduced intracellular bacterial load relative to the unprimed MSCs, selectively increased TNF-α expression, ROS production, early and late apoptosis and upregulated NLRP3, caspase-1 and GSDMD-N as well as induced host-defense, antigen presentation, NOD-like receptor signaling and tuberculosis-associated and phagosome-related transcriptional programs. IFN-γ-primed MSCs also significantly reduced intracellular bacterial load relative to unprimed MSCs, increased IL-1β, IL-6, IL-18 and TNF-α but without a significant change in ROS production reduced NLRP3, caspase-1 and GSDMD-N and inducedantigen-presentation, lysosomal, NOD-like receptor, tuberculosis-associated and JAK-STAT-associated responses. RT-qPCR confirmed upregulation of selected differentially expressed genes, including NOXO1, TP53AIP1, GBP1, GBP4, CXCL9, and CXCL10 to confirm transcriptomic profiling. Collectively, IL-1β or IFN-γ priming potentiates MSC-driven enhancement of macrophage antimicrobial functions, supporting cytokine-priming as a promising strategy to optimize MSCs for host-directed therapies against tuberculosis.",
+      "abstract": "<i>Mycobacterium abscessus</i> (Mab) causes difficult-to-treat infections, particularly in individuals with chronic lung disease or impaired interferon gamma (IFNg) immunity. IFNg is sometimes used as adjunctive therapy, though its limited efficacy remains unexplained. Using a THP-1 macrophage infection model, we assessed intracellular Mab following treatment with IFNg and imipenem (IPM), alone or in combination, using flow cytometry, RNA sequencing, and cytokine measurements. Early in infection, IFNg pathway signaling, as assessed by STAT1 phosphorylation level, was preserved while TNFa, IL-1b, and IL-6 inflammatory pathways were altered. After 24 h, Mab infection impaired IFNg signaling with reduced STAT1 phosphorylation. IPM abolished this impairment and significantly reduced intracellular bacterial load. After 48 h of infection, IFNg receptor 1 surface expression was significantly reduced. Our results show that IPM restores IFNg responsiveness and enhances macrophage-mediated bacterial clearance. These findings identify a mechanism of Mab immune evasion and support targeting host-pathogen interactions to improve therapeutic strategies for refractory infections.",
       "authorFullNames": [
-        "Waqas Farooq",
-        "Yiqun Zhou",
-        "Qianwei Yang",
-        "Qimiao Liu",
-        "Yating Zhang",
-        "Hong Wang",
-        "Changxin Wu",
-        "Mingyuan Hao",
-        "Li Dong"
+        "Eva Le Run",
+        "Amanda Elias Rivera",
+        "Skyler Kuhn",
+        "Justin Lack",
+        "Steven M Holland",
+        "Adrian M Zelazny"
       ],
-      "authors": "Farooq W, Zhou Y, Yang Q, Liu Q, Zhang Y, Wang H, Wu C, Hao M, Dong L.",
+      "authors": "Le Run E, Elias Rivera A, Kuhn S, Lack J, Holland SM, Zelazny AM.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
-          "name": "Waqas Farooq"
+          "affiliation": "Immunopathogenesis Section, LCIM, NIAID, National Institutes of Health, Bethesda, MD, USA.",
+          "name": "Eva Le Run"
         },
         {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
-          "name": "Yiqun Zhou"
+          "affiliation": "Immunopathogenesis Section, LCIM, NIAID, National Institutes of Health, Bethesda, MD, USA.",
+          "name": "Amanda Elias Rivera"
         },
         {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
-          "name": "Qianwei Yang"
+          "affiliation": "Research Technologies Branch, Division of Intramural Research, National Institute of Allergy and Infectious Diseases, National Institutes of Health, Bethesda, MD, USA.",
+          "name": "Skyler Kuhn"
         },
         {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
-          "name": "Qimiao Liu"
+          "affiliation": "Research Technologies Branch, Division of Intramural Research, National Institute of Allergy and Infectious Diseases, National Institutes of Health, Bethesda, MD, USA.",
+          "name": "Justin Lack"
         },
         {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
-          "name": "Yating Zhang"
+          "affiliation": "Immunopathogenesis Section, LCIM, NIAID, National Institutes of Health, Bethesda, MD, USA.",
+          "name": "Steven M Holland"
         },
         {
-          "affiliation": "The Second People's Hospital in Hulunbuir, Zaerdong, 162650, China.",
-          "name": "Hong Wang"
-        },
-        {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China.",
-          "name": "Changxin Wu"
-        },
-        {
-          "affiliation": "The Second People's Hospital in Hulunbuir, Zaerdong, 162650, China.",
-          "name": "Mingyuan Hao"
-        },
-        {
-          "affiliation": "Biomedicine and Health Laboratory in Shanxi Province, Key Laboratory of Chemical Biology and Molecular Engineering of Ministry of Education and Institutes of Biomedical Sciences, Shanxi University, Taiyuan, 030006, China. Electronic address: dongli@sxu.edu.cn.",
-          "name": "Li Dong"
+          "affiliation": "Microbiology Service, Department of Laboratory Medicine, Clinical Center, National Institutes of Health, Bethesda, MD, USA.",
+          "name": "Adrian M Zelazny"
         }
       ],
-      "doi": "10.1016/j.bbrc.2026.154873",
-      "epmcId": "43063776",
-      "epmcSource": "MED",
-      "fullTextIds": [],
-      "fullTextUrls": [
-        {
-          "availability": "Subscription required",
-          "availabilityCode": "S",
-          "documentStyle": "doi",
-          "site": "DOI",
-          "url": "https://doi.org/10.1016/j.bbrc.2026.154873"
-        }
-      ],
-      "hasFreeFullText": false,
-      "hasPDF": false,
-      "inEPMC": false,
-      "isOpenAccess": false,
-      "journal": "Biochemical and biophysical research communications",
-      "pmcid": "",
-      "pmid": "43063776",
-      "source": "Europe PMC",
-      "sourceCode": "MED",
-      "title": "Cytokine-primed mesenchymal stem cells enhance macrophage defense against Mycobacterium tuberculosis.",
-      "url": "https://europepmc.org/article/MED/43063776",
-      "year": "2026"
-    },
-    {
-      "abstract": "<h4>Background</h4>Sjögren's disease (SD) is a chronic systemic autoimmune disorder that can affect multiple organ systems. Interstitial lung disease (ILD) is a clinically significant pulmonary manifestation of SD and is associated with impaired quality of life and increased mortality. Interferon-γ (IFN-γ), a major effector cytokine of Th1 immunity, has been implicated in immune dysregulation and chronic inflammation; however, its contribution to SD-associated ILD (SD-ILD) and its relationship with fibrotic remodeling remain incompletely understood.<h4>Materials and methods</h4>This pathway-oriented narrative review synthesized evidence identified through a structured and iterative search of PubMed, Embase, and Web of Science, updated through August 2026. Priority was given to direct evidence from SD-ILD. When disease-specific evidence was limited, mechanistic findings from SD without characterized ILD, related connective tissue disease-associated ILDs, fibrotic lung diseases, and experimental models were considered and interpreted as indirect or extrapolated evidence.<h4>Results</h4>Available evidence supports a conceptual network in which IFN-γ may function as a potential signaling node interacting with JAK/STAT, PI3K/AKT, NF-κB, MAPK, WNT/β-catenin, and IDO-kynurenine-AhR pathways. These pathways may contribute at different levels to immune-cell activation, inflammatory amplification, immunometabolic regulation, epithelial injury, fibroblast activation, and fibrotic remodeling. Evidence is strongest for the biological relevance of IFN-γ-JAK/STAT signaling, whereas support for PI3K/AKT, NF-κB, and MAPK is more indirect, and the relevance of WNT/β-catenin and particularly IDO-Kyn-AhR to SD-ILD remains less well established.<h4>Discussion</h4>The proposed IFN-γ-associated network should be regarded as a conceptual mechanistic framework rather than a fully validated signaling hierarchy in SD-ILD. Distinguishing direct disease-specific evidence from mechanistic extrapolation highlights important knowledge gaps and provides a rationale for future investigation of pathway-informed biomarkers and stage-specific therapeutic strategies. Prospective SD-ILD studies integrating longitudinal clinical data with spatial and single-cell approaches are needed to validate these relationships and clarify their translational relevance.",
-      "authorFullNames": [
-        "Qianqian Chen",
-        "Yuhan Li",
-        "Yiming Chen",
-        "Yuhua Su",
-        "Xiaodong Wang",
-        "Chunxiao Guan"
-      ],
-      "authors": "Chen Q, Li Y, Chen Y, Su Y, Wang X, Guan C.",
-      "authorsWithAffiliations": [
-        {
-          "affiliation": "Department of Rheumatology and Immunology, Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University, Weifang, China.",
-          "name": "Qianqian Chen"
-        },
-        {
-          "affiliation": "Department of Rheumatology and Immunology, Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University, Weifang, China.",
-          "name": "Yuhan Li"
-        },
-        {
-          "affiliation": "Department of Rheumatology and Immunology, Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University, Weifang, China.",
-          "name": "Yiming Chen"
-        },
-        {
-          "affiliation": "Department of Rheumatology and Immunology, Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University, Weifang, China.",
-          "name": "Yuhua Su"
-        },
-        {
-          "affiliation": "Department of Rheumatology and Immunology, Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University, Weifang, China.",
-          "name": "Xiaodong Wang"
-        },
-        {
-          "affiliation": "Department of Rheumatology and Immunology, Shandong Province Rheumatic Disease Key Speciality Affiliated Hospital of Shandong Second Medical University, Weifang, China.",
-          "name": "Chunxiao Guan"
-        }
-      ],
-      "doi": "10.1002/iid3.70547",
-      "epmcId": "42836588",
+      "doi": "10.1016/j.isci.2026.118319",
+      "epmcId": "43140639",
       "epmcSource": "MED",
       "fullTextIds": [
-        "PMC13640525"
+        "PMC13834250"
       ],
       "fullTextUrls": [
         {
@@ -127,82 +49,105 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1002/iid3.70547"
+          "url": "https://doi.org/10.1016/j.isci.2026.118319"
         },
         {
           "availability": "Open access",
           "availabilityCode": "OA",
           "documentStyle": "html",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13640525"
+          "url": "https://europepmc.org/articles/PMC13834250"
         },
         {
           "availability": "Open access",
           "availabilityCode": "OA",
           "documentStyle": "pdf",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13640525?pdf=render"
+          "url": "https://europepmc.org/articles/PMC13834250?pdf=render"
         }
       ],
       "hasFreeFullText": true,
       "hasPDF": true,
       "inEPMC": true,
       "isOpenAccess": true,
-      "journal": "Immunity, inflammation and disease",
-      "pmcid": "PMC13640525",
-      "pmid": "42836588",
+      "journal": "iScience",
+      "pmcid": "PMC13834250",
+      "pmid": "43140639",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "IFN-γ-Associated Signaling Networks in Interstitial Lung Disease Associated With Sjögren's Disease.",
-      "url": "https://europepmc.org/article/MED/42836588",
+      "title": "&lt;i&gt;Mycobacterium abscessus&lt;/i&gt; inhibits IFNg activation, impairing control of intracellular infection.",
+      "url": "https://europepmc.org/article/MED/43140639",
       "year": "2026"
-    }
-  ],
-  "GENE_PROTEIN:\"interferon gamma\" AND TITLE_ABS:macrophage": [
+    },
     {
-      "abstract": "Cervical cancer remains a significant challenge to global health, necessitating the development of reliable clinical prognostic models to predict patient survival outcomes with accuracy. This study aims to develop an mRNA signature model based on tumor immune infiltration characteristics of cervical cancer. By employing RNA sequencing technologies at both tissue and single-cell resolutions, a survival predictive gene signature was constructed for cervical cancer through the application of machine learning methods. To further validate the key prognostic genes identified in the prognostic signature, we performed additional experiments, including tissue microarray (TMA) analysis and in vitro assays. Our developed signature model comprised nine genes, which ranks at the top tier when compared to previously published mRNA signature models. Gamma-interferon-inducible lysosomal thiol reductase (IFI30) emerged as a critical prognostic marker, validated externally through immunohistochemistry (IHC) and multiplex immunohistochemistry staining (mIHC) on cervical cancer TMAs. Notably, IFI30 exhibited pronounced expression in macrophages compared to other cell types within the tumor microenvironment (TME). We further investigated the potential role of IFI30 in regulating macrophage polarization. Specifically, a reduced expression of IFI30 in macrophages co-cultured with HeLa cells induced a polarization transition from the M2 to the M1 phenotype. In conclusion, we have successfully established a prognostic model on the basis of tumor immune infiltration characteristic of cervical cancer, highlighting IFI30 as a pivotal prognostic marker potentially involved in macrophage polarization. Future investigation is required to explore the underlying mechanisms for the advancement of therapeutic strategies in cervical cancer.",
+      "abstract": "Release of interferon-gamma (IFNG), a pro-inflammatory type II interferon, by the early conceptus is critical for pregnancy establishment in the pig. Yet, the cellular and molecular mechanisms underpinning conceptus-derived IFNG actions in maternal peripheral immune cells and at the embryo-maternal interface remain unclear. Here we show that pregnancy status up-regulates expression of IRF1, an IFNG target-gene, in peripheral blood mononuclear cells on day 15 of pregnancy in the pig. In a second study, loss-of-function IFNG (IFNG-/-) embryos were generated by using CRISPR/Cas9 gene editing and somatic cell nuclear transfer. Single-nuclei RNA sequencing of endometrium from gilts carrying wild-type (Control) or IFNG-/- conceptuses on day 15 of pregnancy revealed cell-type-specific signatures at the embryo-maternal interface in response to conceptus IFNG. Changes in the transcriptome of epithelial and IFNG receptor-expressing immune cells were evident between Control and IFNG-/- samples, along with a downregulation of IFNG target-genes involved in chemotaxis and immune cell differentiation in IFNG-/- recipient endometria. A notable reduction in monocytes and macrophages was observed in IFNG-/- samples, confirmed by immunohistochemistry for AIF1. Differential gene expression (DEG) analysis revealed 391 DEGs in monocytes, implicating IFNG in macrophage polarization, with evidence suggesting a shift toward an M2 phenotype. The study concludes that conceptus IFNG plays an important role in monocyte recruitment and macrophage polarization at the embryo-maternal interface for regulation of inflammation upon conceptus attachment. Insufficient numbers or skewed IFNG-activated macrophages within the endometrium may contribute to pregnancy failure in the IFNG-/- pig model.",
       "authorFullNames": [
-        "Wei Wang",
-        "Yuhua Deng",
-        "Yinglin Feng",
-        "Rufang Chen",
-        "Meng Xu",
-        "Pengchen Chen",
-        "Songhua Yuan"
+        "Mariana Sponchiado",
+        "Weihong Gu",
+        "Darling Melany de C Madrid",
+        "Rachel A Carroll",
+        "Kimberly M Davenport",
+        "Caroline G Lucas",
+        "Riley M Sullivan",
+        "Kevin D Wells",
+        "John P Driver",
+        "Wesley C Warren",
+        "Randall S Prather",
+        "Rodney D Geisert"
       ],
-      "authors": "Wang W, Deng Y, Feng Y, Chen R, Xu M, Chen P, Yuan S.",
+      "authors": "Sponchiado M, Gu W, Madrid DMC, Carroll RA, Davenport KM, Lucas CG, Sullivan RM, Wells KD, Driver JP, Warren WC, Prather RS, Geisert RD.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Department of Obstetrics, The Affiliated Foshan Women and Children Hospital, Guangdong Medical University, Foshan, China.",
-          "name": "Wei Wang"
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Mariana Sponchiado"
         },
         {
-          "affiliation": "Institute of Translational Medicine Research, The First People's Hospital of Foshan, Foshan, China.",
-          "name": "Yuhua Deng"
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Weihong Gu"
         },
         {
-          "affiliation": "Department of Obstetrics, The Affiliated Foshan Women and Children Hospital, Guangdong Medical University, Foshan, China.",
-          "name": "Yinglin Feng"
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Darling Melany de C Madrid"
         },
         {
-          "affiliation": "Department of Obstetrics, The Affiliated Foshan Women and Children Hospital, Guangdong Medical University, Foshan, China.",
-          "name": "Rufang Chen"
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Rachel A Carroll"
         },
         {
-          "affiliation": "Institute of Translational Medicine Research, The First People's Hospital of Foshan, Foshan, China.",
-          "name": "Meng Xu"
+          "affiliation": "Department of Animal Sciences, Washington State University, Pullman, WA, USA.",
+          "name": "Kimberly M Davenport"
         },
         {
-          "affiliation": "Guizhou Provincial Key Laboratory of Pathogenesis and Drug Research on Common Chronic Diseases, Guizhou Medical University, Guiyang, China.",
-          "name": "Pengchen Chen"
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Caroline G Lucas"
         },
         {
-          "affiliation": "Department of Obstetrics and Gynecology, The First People's Hospital of Foshan, Foshan, China.",
-          "name": "Songhua Yuan"
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Riley M Sullivan"
+        },
+        {
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Kevin D Wells"
+        },
+        {
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "John P Driver"
+        },
+        {
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Wesley C Warren"
+        },
+        {
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Randall S Prather"
+        },
+        {
+          "affiliation": "Division of Animal Sciences, University of Missouri, Columbia, MO, USA.",
+          "name": "Rodney D Geisert"
         }
       ],
-      "doi": "10.1002/iub.70056",
-      "epmcId": "40937568",
+      "doi": "10.1093/biolre/ioaf221",
+      "epmcId": "41042227",
       "epmcSource": "MED",
       "fullTextIds": [],
       "fullTextUrls": [
@@ -211,92 +156,24 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.1002/iub.70056"
+          "url": "https://doi.org/10.1093/biolre/ioaf221"
         }
       ],
       "hasFreeFullText": false,
       "hasPDF": false,
       "inEPMC": false,
       "isOpenAccess": false,
-      "journal": "IUBMB life",
+      "journal": "Biology of reproduction",
       "pmcid": "",
-      "pmid": "40937568",
+      "pmid": "41042227",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "Unveiling Gamma-Interferon-Inducible Lysosomal Thiol Reductase (IFI30) as a Regulator of Macrophage Polarization and Prognostic Biomarker by Multi-Transcriptome Analysis in Cervical Cancer.",
-      "url": "https://europepmc.org/article/MED/40937568",
-      "year": "2025"
-    },
-    {
-      "abstract": "Treatments with the ability to slow or reduce biological age have therapeutic potential in diseases of aging, including late-onset Alzheimer’s disease (AD). We previously reported that bezisterim, a novel anti-inflammatory insulin sensitizer, modulated epigenetic age acceleration (EAA) in a randomized, placebo-controlled, 30-week AD trial. Here, we expand on those findings through integrative mechanistic analyses and by linking bezisterim-induced EAA changes with clinical outcomes. Thirty weeks of bezisterim treatment in patients with mild-to-moderate AD significantly reduced EAA across 13 independent biological clocks versus placebo. The reduced EAA was predominantly associated with biomarkers of inflammation and cognition, including transcriptional regulators that orchestrate broader gene networks. Genome-wide methylation profiling revealed 2,154 genes with significant differential promoter methylation (DPM) between bezisterim and placebo groups. Among those DPM genes, increased promoter methylation was observed in 432 genes associated with microglial neuroinflammation, pro-inflammatory kinase activity, cognitive decline, lipid metabolism, and transcriptional regulation, whereas decreased methylation was observed in 15 genes that might increase autophagy and anti-inflammatory phosphatases, and might decrease macrophage polarization. Finally, separate correlational analyses among the bezisterim and placebo groups suggest that the observed changes in potentially beneficial DPM genes might contribute to the previously reported clinical effects of bezisterim in AD. Notably, the majority of correlations in bezisterim-treated patients were associated with neurologic and metabolic improvements; 11 of these DPMs were correlated with two to five clinical measures each. Bezisterim appears to exert pleiotropic effects through coordinated modulation of aging-related epigenetic programs, potentially counteracting neurodegenerative processes at the intersection of inflammation, metabolism, and transcriptional control.",
-      "authorFullNames": [
-        "Christopher Reading",
-        "Jiayan Yan",
-        "Clarence Ahlem",
-        "Penelope Markham",
-        "Stephen O’Quinn",
-        "Joseph Palumbo",
-        "Varun Dwaraka"
-      ],
-      "authors": "Reading C, Yan J, Ahlem C, Markham P, O’Quinn S, Palumbo JM, Dwaraka VB.",
-      "authorsWithAffiliations": [
-        {
-          "affiliation": "",
-          "name": "Christopher Reading"
-        },
-        {
-          "affiliation": "",
-          "name": "Jiayan Yan"
-        },
-        {
-          "affiliation": "",
-          "name": "Clarence Ahlem"
-        },
-        {
-          "affiliation": "",
-          "name": "Penelope Markham"
-        },
-        {
-          "affiliation": "",
-          "name": "Stephen O’Quinn"
-        },
-        {
-          "affiliation": "",
-          "name": "Joseph Palumbo"
-        },
-        {
-          "affiliation": "",
-          "name": "Varun Dwaraka"
-        }
-      ],
-      "doi": "10.1101/2025.10.20.25338385",
-      "epmcId": "PPR1106471",
-      "epmcSource": "PPR",
-      "fullTextIds": [],
-      "fullTextUrls": [
-        {
-          "availability": "Free",
-          "availabilityCode": "F",
-          "documentStyle": "doi",
-          "site": "DOI",
-          "url": "https://doi.org/10.1101/2025.10.20.25338385"
-        }
-      ],
-      "hasFreeFullText": false,
-      "hasPDF": false,
-      "inEPMC": false,
-      "isOpenAccess": false,
-      "journal": "",
-      "pmcid": "",
-      "pmid": "",
-      "source": "Europe PMC",
-      "sourceCode": "PPR",
-      "title": "Bezisterim-associated anti-inflammatory epigenetic modulation of age acceleration and Alzheimer’s disease genes",
-      "url": "https://europepmc.org/article/PPR/PPR1106471",
+      "title": "Programming of the endometrial immune milieu by interferon gamma during early pregnancy in pigs†.",
+      "url": "https://europepmc.org/article/MED/41042227",
       "year": "2025"
     }
   ],
-  "interferon-gamma macrophage inflammatory gene expression": [
+  "IFN-gamma human macrophages activation cytokine induction transcription": [
     {
       "abstract": "Macrophageexhibit remarkable functional plasticity and adopt M1-like pro-inflammatory or M2-like anti-inflammatory/pro-resolving states in response to microenvironmental stimuli. Notably, this binary functional classification originates largely from <i>in-vitro</i> experimental systems; tissue-resident macrophages <i>in vivo</i> display a continuous spectrum of activation phenotypes rather than discrete subsets. Dysregulated macrophage polarization drives the pathogenesis of infectious diseases, malignancies, and metabolic-inflammatory disorders. Interferon regulatory factor 1 (IRF1) is a pivotal transcription factor governing macrophage fate, yet its multilayered regulatory circuits and context-dependent dual impacts on M1-like and M2-like transcriptional programs remain to be systematically summarized. This review synthesizes recent advances in IRF1-centered regulatory networks of macrophage polarization. We recapitulate IRF1 crosstalk with core signaling cascades including JAK/STAT, TLR/MyD88 and IFN-γ pathways, as well as its transcriptional control of target genes such as iNOS, IL-12, and CXCL10. Multi-layer regulatory mechanisms modulating IRF1 activity are outlined, including transcriptional, epigenetic, non-coding-RNA-mediated post-transcriptional, and post-translational modifications. We further dissect IRF1-linked immunometabolic reprogramming and epigenetic remodeling, and describe its versatile pathophysiological roles in infection, cancer and metabolic inflammatory diseases based on multi-omics and single-cell sequencing evidence. Collectively, this review illustrates IRF1 as a key transcriptional node that orchestrates macrophage polarization, and highlights prospective therapeutic targets and intervention strategies for IRF1-associated immune-mediated disorders.",
       "authorFullNames": [
@@ -377,62 +254,37 @@
       "year": "2026"
     },
     {
-      "abstract": "<h4>Background/aim</h4>Macrophages are key regulators of innate and adaptive immune responses through antigen presentation and the production of inflammatory mediators and growth factors. Imbalances in the activation and inhibition of pro-inflammatory type 1-like macrophages (M1) and anti-inflammatory type 2-like macrophages (M2) are closely associated with various autoimmune and chronic inflammatory diseases, underscoring the need for targeted therapeutic approaches. Numerous studies have shown that sulfated polysaccharides from marine algae, especially fucoidans from brown algae, exhibit a wide range of anti-inflammatory activities. This study aims to investigate the anti-inflammatory mode of action of algae-derived fucoidans in monocyte-derived macrophages and to identify the key regulatory proteins and inflammatory mediators involved.<h4>Materials and methods</h4>We applied data-independent mass spectrometry to comprehensively evaluate protein profiles of monocyte-derived M1/M2-like macrophages under the influence of sulfated polysaccharides from different algae species, namely fucoidans from the brown algae <i>Saccharina latissima</i>, <i>Fucus evanescens</i>, and <i>Laminaria digitata</i>, as well as the sulfated xylogalactan from the red alga <i>Delesseria sanguinea</i>. Furthermore, a series of gradually depolymerized fractions of the fucoidan from <i>Saccharina latissima</i> was investigated to elucidate the impact of molecular weight (MW) on protein expression levels and cytokine secretion patterns using membrane-based cytokine arrays and ELISA measurements.<h4>Results</h4>Among the tested sulfated polysaccharides, especially the fucoidan from <i>Saccharina latissima</i> showed anti-inflammatory effects. They significantly reduced expression levels of pro-inflammatory tryptophanyl-tRNA synthetase (WARS1), the cytokines interferon gamma-induced protein 10 (IP-10, syn. CXCL10) and macrophage migration inhibitory factor (MIF), as well as urokinase-type plasminogen activator receptor (uPAR) in pro-inflammatory M1-like macrophages, whereby their effects turned out to be independent of the MW.<h4>Conclusion</h4>Our study provides novel insights into the anti-inflammatory mode of action of fucoidan from <i>Saccharina latissimima</i> on monocyte-derived macrophages. Further <i>in vitro</i> and <i>in vivo</i> studies are required to better understand the underlying molecular pathways, the associated mechanism and to evaluate potential medical applications.",
+      "abstract": "Guanylate-binding protein 5 (GBP5) is a vertebrate-specific paralog that retains the highly conserved dynamin-like GTPase fold but has undergone rapid sequence evolution. While sharing a conserved structural core that is recruited to damaged membranes, GBP5 has adapted to function as a context-dependent signaling node in mammalian immunity. During specific intracellular infection, GBP5 provides vital defense by scaffolding the cytosolic NLRP3 inflammasome and contributes to protective pyroptosis. Yet, in sterile pathologies, GBP5 has been proposed to interact with the STAT1 transcription factor and promote an M1-polarized macrophage state, although this model awaits independent replication. Within tumors, this dual-signaling hub, integrating cytosolic inflammasome and nuclear STAT1 signaling, acts as a context-dependent molecular switch, driving either immune evasion via PD-L1 upregulation or anti-tumor immunity. Ultimately, resolving the energetic basis of GBP5's GTPase cycle, namely how nucleotide binding and hydrolysis control its conformational dynamics and interactions, remains a key unresolved question for therapeutically uncoupling its pathological roles in sterile inflammation and tumor immune evasion from antimicrobial defense.",
       "authorFullNames": [
-        "Jasmin Ostermann",
-        "Timo Gemoll",
-        "Tabea Schnüttgen",
-        "Marie-Theres Tischhöfer",
-        "Kirstin Plötze-Martin",
-        "Jonas Fleckner",
-        "Karl-Ludwig Bruchhage",
-        "Susanne Alban",
-        "Ralph Pries"
+        "Tao Wang",
+        "Yuchang Song",
+        "Shiqi Jia",
+        "Lixin Zhu"
       ],
-      "authors": "Ostermann J, Gemoll T, Schnüttgen T, Tischhöfer MT, Plötze-Martin K, Fleckner J, Bruchhage KL, Alban S, Pries R.",
+      "authors": "Wang T, Song Y, Jia S, Zhu L.",
       "authorsWithAffiliations": [
         {
-          "affiliation": "Section for Translational Surgical Oncology and Biobanking, Department of Surgery, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Jasmin Ostermann"
+          "affiliation": "Institutes of Biomedical Sciences, School of Life Sciences, Inner Mongolia University, Hohhot, PR China.",
+          "name": "Tao Wang"
         },
         {
-          "affiliation": "Section for Translational Surgical Oncology and Biobanking, Department of Surgery, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Timo Gemoll"
+          "affiliation": "Institutes of Biomedical Sciences, School of Life Sciences, Inner Mongolia University, Hohhot, PR China.",
+          "name": "Yuchang Song"
         },
         {
-          "affiliation": "Department of Otorhinolaryngology, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Tabea Schnüttgen"
+          "affiliation": "Institutes of Biomedical Sciences, School of Life Sciences, Inner Mongolia University, Hohhot, PR China. shiqijia@imu.edu.cn.",
+          "name": "Shiqi Jia"
         },
         {
-          "affiliation": "Pharmaceutical Institute, University of Kiel, Luebeck, Kiel, Germany.",
-          "name": "Marie-Theres Tischhöfer"
-        },
-        {
-          "affiliation": "Department of Otorhinolaryngology, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Kirstin Plötze-Martin"
-        },
-        {
-          "affiliation": "Department of Otorhinolaryngology, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Jonas Fleckner"
-        },
-        {
-          "affiliation": "Department of Otorhinolaryngology, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Karl-Ludwig Bruchhage"
-        },
-        {
-          "affiliation": "Pharmaceutical Institute, University of Kiel, Luebeck, Kiel, Germany.",
-          "name": "Susanne Alban"
-        },
-        {
-          "affiliation": "Department of Otorhinolaryngology, University of Luebeck, Luebeck, Kiel, Germany.",
-          "name": "Ralph Pries"
+          "affiliation": "Institutes of Biomedical Sciences, School of Life Sciences, Inner Mongolia University, Hohhot, PR China. lixinzhu@imu.edu.cn.",
+          "name": "Lixin Zhu"
         }
       ],
-      "doi": "10.3389/fimmu.2026.1868665",
-      "epmcId": "42756851",
+      "doi": "10.1038/s42003-026-11387-2",
+      "epmcId": "43073296",
       "epmcSource": "MED",
       "fullTextIds": [
-        "PMC13583666"
+        "PMC13793594"
       ],
       "fullTextUrls": [
         {
@@ -440,21 +292,181 @@
           "availabilityCode": "S",
           "documentStyle": "doi",
           "site": "DOI",
-          "url": "https://doi.org/10.3389/fimmu.2026.1868665"
+          "url": "https://doi.org/10.1038/s42003-026-11387-2"
         },
         {
           "availability": "Open access",
           "availabilityCode": "OA",
           "documentStyle": "html",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13583666"
+          "url": "https://europepmc.org/articles/PMC13793594"
         },
         {
           "availability": "Open access",
           "availabilityCode": "OA",
           "documentStyle": "pdf",
           "site": "Europe_PMC",
-          "url": "https://europepmc.org/articles/PMC13583666?pdf=render"
+          "url": "https://europepmc.org/articles/PMC13793594?pdf=render"
+        }
+      ],
+      "hasFreeFullText": true,
+      "hasPDF": true,
+      "inEPMC": true,
+      "isOpenAccess": true,
+      "journal": "Communications biology",
+      "pmcid": "PMC13793594",
+      "pmid": "43073296",
+      "source": "Europe PMC",
+      "sourceCode": "MED",
+      "title": "Guanylate-binding protein 5 at the crossroads of infection, sterile immunity, and malignancy.",
+      "url": "https://europepmc.org/article/MED/43073296",
+      "year": "2026"
+    }
+  ],
+  "interferon-gamma macrophage inflammatory gene expression": [
+    {
+      "abstract": "<h4>Background</h4>Immune checkpoint inhibitor-associated myocarditis (ICI-M) is a rare but potentially fatal immune-related adverse event. Although CXCL9+CXCL10+ macrophages have been implicated in murine ICI-M, their pathogenic role and the prognostic value of circulating cytokines in human ICI-M remain poorly defined.<h4>Methods</h4>We integrated publicly available single-cell RNA sequencing data from 17 human heart samples, including 14 samples from patients with histologically confirmed ICI-M and 3 control samples from ICI-treated patients without ICI-M. Seurat, Harmony, and Uniform Manifold Approximation and Projection (UMAP) were used for clustering, and mononuclear phagocytes (MNPs) were re-clustered. Differential expression analysis, Hallmark, Gene Ontology (GO), and Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment, CellChat, pySCENIC, and scTenifoldKnk virtual knockout analyses were performed. In parallel, we retrospectively included 46 patients with ICI-M from a single center. Serum interleukin-6 (IL-6), tumor necrosis factor-α (TNF-α), and interferon-γ (IFN-γ) levels at onset were assessed for associations with Common Terminology Criteria for Adverse Events (CTCAE) grade, 7-day major adverse cardiovascular events (MACEs), and 1-year all-cause mortality using receiver operating characteristic (ROC) analysis, logistic regression, Cox regression, and Kaplan-Meier analysis.<h4>Results</h4>In human ICI-M hearts, CXCL9+CXCL10+ macrophages constituted 39.41% of MNPs in ICI-M versus 7.38% in controls and were enriched in IFN-γ and interferon-α (IFN-α) responses, TNF-α/NF-κB, inflammatory response, and IL-6/JAK/STAT3 signaling. CellChat inferred these macrophages to be important inflammatory signaling hubs, with enhanced IFNG-IFNGR1/IFNGR2 crosstalk with T cells. pySCENIC predicted dominant STAT1, IRF1, IRF3, IRF8, and ATF3 regulons. Virtual CXCL9/CXCL10 knockout was predicted to affect the IFN-γ response. Clinically, patients with high-grade ICI-M had higher IL-6 and TNF-α levels but not higher IFN-γ levels. IL-6 was associated with 7-day MACEs (odds ratio [OR] = 1.03, P = 0.033; area under the curve [AUC] = 0.738) and 1-year mortality (hazard ratio [HR] = 1.03, P = 0.003); TNF-α was associated with 1-year mortality (HR = 1.06, P = 0.007). Higher IL-6 or TNF-α levels were associated with poorer survival.<h4>Conclusions</h4>This in silico analysis further supports the possibility that CXCL9+CXCL10+ macrophages may play an important role in human ICI-M, although causality cannot be established. Serum IL-6 and TNF-α were associated with disease severity and adverse outcomes, and IL-6 may aid early risk stratification. These findings are hypothesis-generating and warrant external validation.",
+      "authorFullNames": [
+        "Zhenli Li",
+        "Yingjie Guo",
+        "Jingtao Ma",
+        "Liqiang Chen",
+        "Linjie Wu",
+        "Jing Liu"
+      ],
+      "authors": "Li Z, Guo Y, Ma J, Chen L, Wu L, Liu J.",
+      "authorsWithAffiliations": [
+        {
+          "affiliation": "Department of Cardiology, The Fourth Hospital of Hebei Medical University/the Tumor Hospital of Hebei Province, Shijiazhuang, Hebei, China.",
+          "name": "Zhenli Li"
+        },
+        {
+          "affiliation": "Graduate School, Hebei Medical University, Shijiazhuang, Hebei, China.",
+          "name": "Yingjie Guo"
+        },
+        {
+          "affiliation": "Department of Cardiology, The Fourth Hospital of Hebei Medical University/the Tumor Hospital of Hebei Province, Shijiazhuang, Hebei, China.",
+          "name": "Jingtao Ma"
+        },
+        {
+          "affiliation": "Department of Cardiology, The Fourth Hospital of Hebei Medical University/the Tumor Hospital of Hebei Province, Shijiazhuang, Hebei, China.",
+          "name": "Liqiang Chen"
+        },
+        {
+          "affiliation": "Department of Cardiology, The Fourth Hospital of Hebei Medical University/the Tumor Hospital of Hebei Province, Shijiazhuang, Hebei, China.",
+          "name": "Linjie Wu"
+        },
+        {
+          "affiliation": "Department of Cardiology, The Fourth Hospital of Hebei Medical University/the Tumor Hospital of Hebei Province, Shijiazhuang, Hebei, China.",
+          "name": "Jing Liu"
+        }
+      ],
+      "doi": "10.3389/fonc.2026.1994457",
+      "epmcId": "43163382",
+      "epmcSource": "MED",
+      "fullTextIds": [
+        "PMC13849564"
+      ],
+      "fullTextUrls": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.3389/fonc.2026.1994457"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "html",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC13849564"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "pdf",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC13849564?pdf=render"
+        }
+      ],
+      "hasFreeFullText": true,
+      "hasPDF": true,
+      "inEPMC": true,
+      "isOpenAccess": true,
+      "journal": "Frontiers in oncology",
+      "pmcid": "PMC13849564",
+      "pmid": "43163382",
+      "source": "Europe PMC",
+      "sourceCode": "MED",
+      "title": "Potential pathogenic role of CXCL9+CXCL10+ macrophages and prognostic value of cytokines in human immune checkpoint inhibitor-associated myocarditis: a single-cell analysis with a retrospective clinical study.",
+      "url": "https://europepmc.org/article/MED/43163382",
+      "year": "2026"
+    },
+    {
+      "abstract": "Macrophageexhibit remarkable functional plasticity and adopt M1-like pro-inflammatory or M2-like anti-inflammatory/pro-resolving states in response to microenvironmental stimuli. Notably, this binary functional classification originates largely from <i>in-vitro</i> experimental systems; tissue-resident macrophages <i>in vivo</i> display a continuous spectrum of activation phenotypes rather than discrete subsets. Dysregulated macrophage polarization drives the pathogenesis of infectious diseases, malignancies, and metabolic-inflammatory disorders. Interferon regulatory factor 1 (IRF1) is a pivotal transcription factor governing macrophage fate, yet its multilayered regulatory circuits and context-dependent dual impacts on M1-like and M2-like transcriptional programs remain to be systematically summarized. This review synthesizes recent advances in IRF1-centered regulatory networks of macrophage polarization. We recapitulate IRF1 crosstalk with core signaling cascades including JAK/STAT, TLR/MyD88 and IFN-γ pathways, as well as its transcriptional control of target genes such as iNOS, IL-12, and CXCL10. Multi-layer regulatory mechanisms modulating IRF1 activity are outlined, including transcriptional, epigenetic, non-coding-RNA-mediated post-transcriptional, and post-translational modifications. We further dissect IRF1-linked immunometabolic reprogramming and epigenetic remodeling, and describe its versatile pathophysiological roles in infection, cancer and metabolic inflammatory diseases based on multi-omics and single-cell sequencing evidence. Collectively, this review illustrates IRF1 as a key transcriptional node that orchestrates macrophage polarization, and highlights prospective therapeutic targets and intervention strategies for IRF1-associated immune-mediated disorders.",
+      "authorFullNames": [
+        "Shuqi Cao",
+        "Shuang Feng",
+        "Yue Gao",
+        "Zhiyuan Sun",
+        "Shiyao Bai",
+        "Xinming Su"
+      ],
+      "authors": "Cao S, Feng S, Gao Y, Sun Z, Bai S, Su X.",
+      "authorsWithAffiliations": [
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Shuqi Cao"
+        },
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Shuang Feng"
+        },
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Yue Gao"
+        },
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Zhiyuan Sun"
+        },
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Shiyao Bai"
+        },
+        {
+          "affiliation": "Department of Respiratory and Critical Care Medicine, The First Hospital of China Medical University, Shenyang, China.",
+          "name": "Xinming Su"
+        }
+      ],
+      "doi": "10.3389/fimmu.2026.1884705",
+      "epmcId": "42985020",
+      "epmcSource": "MED",
+      "fullTextIds": [
+        "PMC13732450"
+      ],
+      "fullTextUrls": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.3389/fimmu.2026.1884705"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "html",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC13732450"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "pdf",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC13732450?pdf=render"
         }
       ],
       "hasFreeFullText": true,
@@ -462,12 +474,12 @@
       "inEPMC": true,
       "isOpenAccess": true,
       "journal": "Frontiers in immunology",
-      "pmcid": "PMC13583666",
-      "pmid": "42756851",
+      "pmcid": "PMC13732450",
+      "pmid": "42985020",
       "source": "Europe PMC",
       "sourceCode": "MED",
-      "title": "Decreased expression of immune activator WARS1 and other pro-inflammatory mediators in type 1-like macrophages as an associated mode of action in response to fucoidan from marine brown algae.",
-      "url": "https://europepmc.org/article/MED/42756851",
+      "title": "Interferon regulatory factor 1: a key transcriptional node orchestrating macrophage polarization: mechanisms and therapeutic potential.",
+      "url": "https://europepmc.org/article/MED/42985020",
       "year": "2026"
     }
   ]
