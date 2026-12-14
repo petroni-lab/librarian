@@ -31,6 +31,7 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -356,6 +357,11 @@ def _is_empty_result(entry: dict) -> bool:
     return entry.get("passage_count", 0) == 0
 
 
+def _row_succeeded(entry: dict[str, Any]) -> bool:
+    # An answered row has non-empty prose and, for retrieval runs, at least one passage.
+    return bool(str(entry.get("output") or "").strip()) and not _is_empty_result(entry)
+
+
 # ---------------------------------------------------------------------------
 # Resume state
 # ---------------------------------------------------------------------------
@@ -408,9 +414,7 @@ if args.resume:
         print(f"Resuming from: {pred_file}")
         if not pred_file.endswith("_wip.json"):
             resumed_path = pred_file
-    answered_inputs = {
-        p["input"] for p in predictions if p.get("output") and not _is_empty_result(p)
-    }
+    answered_inputs = {p["input"] for p in predictions if _row_succeeded(p)}
     questions_to_run = [q for q in all_questions if q["input"] not in answered_inputs]
     pred_by_input = {p["input"]: i for i, p in enumerate(predictions)}
     print(
@@ -585,6 +589,7 @@ def _run_one(q: dict) -> None:
                 predictions[pred_by_input[q["input"]]] = entry
             else:
                 predictions.append(entry)
+                pred_by_input[q["input"]] = len(predictions) - 1
             n_success += 1
             if in_docker:
                 print(
@@ -607,16 +612,19 @@ def _run_one(q: dict) -> None:
                     "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
                 }
             )
-            if not (args.resume and q["input"] in pred_by_input):
-                predictions.append(
-                    {
-                        "input": q["input"],
-                        "output": "",
-                        "action": "",
-                        "ctxs": [],
-                        "passage_count": 0,
-                    }
-                )
+            placeholder = {
+                "input": q["input"],
+                "output": "",
+                "action": "",
+                "ctxs": [],
+                "passage_count": 0,
+            }
+            if args.resume and q["input"] in pred_by_input:
+                # Overwrite any stale soft-failed row so it is never scored with 0 passages.
+                predictions[pred_by_input[q["input"]]] = placeholder
+            else:
+                predictions.append(placeholder)
+                pred_by_input[q["input"]] = len(predictions) - 1
             n_errors += 1
             if progress_bar is not None:
                 progress_bar.update(1)
@@ -659,7 +667,7 @@ for retry_round in range(1, args.max_retries + 1):
             validate_result(result, q_input, require_passages=not args.no_librarian)
             entry = build_prediction_entry(q_input, result)
             for idx, p in enumerate(predictions):
-                if p["input"] == q_input and not p["output"]:
+                if p["input"] == q_input and not _row_succeeded(p):
                     predictions[idx] = entry
                     break
             print("  ✓ succeeded")
@@ -700,7 +708,7 @@ else:
 os.replace(predictions_path, final_path)
 os.replace(errors_path, final_errors_path)
 
-n_success = sum(1 for p in predictions if p.get("output"))
+n_success = sum(1 for p in predictions if _row_succeeded(p))
 print(f"\n{'=' * 60}")
 print("DONE")
 print(f"  Total:       {len(predictions)}")
@@ -709,6 +717,12 @@ print(f"  Failed:      {len(predictions) - n_success}")
 print(f"  Predictions: {final_path}")
 print(f"  Errors:      {final_errors_path}")
 print(f"{'=' * 60}")
+if n_success == 0:
+    # Scoring an empty set prints Citation F1 0.00, which reads as a result.
+    sys.exit(
+        "ERROR: no question was answered, so there is nothing to score. "
+        "Fix the failures above and re-run with --resume."
+    )
 if len(predictions) > n_success:
     # The scorers skip a question with no answer, so it leaves the denominator
     # of each score instead of counting against it.

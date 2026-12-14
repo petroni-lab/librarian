@@ -29,7 +29,8 @@ passages it returns, and writes one predictions file per run.
 
 A question that failed is saved with an empty answer, which the scorers skip,
 so it leaves the denominator of each score. The run prints how many did;
-`--resume`, which `run_sqa.sh` always passes, runs them again.
+`--resume`, which `run_sqa.sh` always passes, runs them again. A run in which no
+question was answered stops with an error instead of scoring nothing.
 
 ### Citation format
 
