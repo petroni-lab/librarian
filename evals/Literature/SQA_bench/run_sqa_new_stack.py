@@ -31,6 +31,7 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -41,7 +42,6 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 
 from librarian.config import load_runtime_config  # noqa: E402
-from evals.Literature import orchestrator_client  # noqa: E402
 from librarian.agent import LibrarianAgent  # noqa: E402
 from evals.Literature.SQA_bench.numbered_citations import (  # noqa: E402
     NumberedCitationSynthesisAgent,
@@ -103,11 +103,6 @@ parser.add_argument(
 )
 
 parser.add_argument(
-    "--thinking",
-    action="store_true",
-    help="Enable thinking/reasoning mode on the synthesis agent.",
-)
-parser.add_argument(
     "--librarian-num-subqueries",
     type=int,
     default=None,
@@ -122,12 +117,10 @@ parser.add_argument(
 parser.add_argument(
     "--resume",
     action="store_true",
-    help="Skip questions that already have an output in a previous predictions file.",
-)
-parser.add_argument(
-    "--retry",
-    action="store_true",
-    help="Re-run only questions that previously failed (reads *_errors.json).",
+    help=(
+        "Continue a previous predictions file: questions it answered are kept, "
+        "and those that failed or were never reached are run."
+    ),
 )
 parser.add_argument(
     "--max-retries",
@@ -164,24 +157,7 @@ parser.add_argument(
 parser.add_argument(
     "--via-api",
     action="store_true",
-    help=(
-        "Run each question on the orchestrator (POST /run-agent/stream) instead "
-        "of an in-process agent. The run lands on whichever replica has a free "
-        "MAX_CONCURRENT_AGENTS slot, so Stage-2 BM25 uses pod CPUs and each "
-        "question costs one round trip instead of one per LLM call. "
-        "Incompatible with the librarian ablation flags."
-    ),
-)
-parser.add_argument(
-    "--api-base-url",
-    default=os.environ.get("LIBRARIAN_API_URL", "http://localhost:8080"),
-    help="Orchestrator API base for --via-api (env: LIBRARIAN_API_URL).",
-)
-parser.add_argument(
-    "--api-timeout",
-    type=float,
-    default=1800.0,
-    help="Read timeout in seconds for one --via-api question (default: 1800).",
+    help="Not supported for this benchmark; accepted only to say why.",
 )
 parser.add_argument(
     "--verbose", action="store_true", help="Enable agent verbose logging."
@@ -215,25 +191,15 @@ parser.add_argument(
 )
 args = parser.parse_args()
 
-# The orchestrator runs the configuration its pods were deployed with, so no
-# per-run knob applies on that path. Refuse rather than report an arm's number
-# for a run that never varied anything.
+# orchestrator.py answers with SynthesisAgent, which cites as author-year links.
+# Citation F1 is scored on [n] citations only, so such a run would complete and
+# report a Citation F1 near zero. Refuse it instead.
 if args.via_api:
-    _api_conflicts = [
-        flag
-        for flag, is_set in (
-            ("--no-librarian", args.no_librarian),
-            ("--no-librarian-full-text", args.no_librarian_full_text),
-            ("--librarian-num-subqueries", args.librarian_num_subqueries is not None),
-            (
-                "--librarian-paragraphs-per-subquery",
-                args.librarian_paragraphs_per_subquery is not None,
-            ),
-        )
-        if is_set
-    ]
-    if _api_conflicts:
-        parser.error(f"--via-api cannot be combined with: {', '.join(_api_conflicts)}")
+    parser.error(
+        "--via-api is not supported for ScholarQA-Bench: the orchestrator writes "
+        "author-year citations, and Citation F1 is scored on numbered [n] "
+        "citations only. Run in-process instead (drop --via-api)."
+    )
 
 # ---------------------------------------------------------------------------
 # Resolve model / base-URL for each agent
@@ -278,17 +244,12 @@ def _sanitize(s: str) -> str:
     return s.replace("/", "_").replace(" ", "_")
 
 
-# The predictions filename, which --resume also matches on. Under --via-api the
-# model flags are inert -- the pods serve their own -- so the tag says "api"
-# rather than naming a model this side did not choose.
-if args.via_api:
-    synth_tag = lib_tag = "api"
+# The predictions filename, which --resume also matches on.
+synth_tag = _sanitize(synthesis_model or "default")
+if args.no_librarian:
+    lib_tag = "none"
 else:
-    synth_tag = _sanitize(synthesis_model or "default")
-    if args.no_librarian:
-        lib_tag = "none"
-    else:
-        lib_tag = _sanitize(librarian_model or "default")
+    lib_tag = _sanitize(librarian_model or "default")
 model_file_tag = f"synth-{synth_tag}_lib-{lib_tag}"
 
 OUTPUT_DIR = os.environ.get(
@@ -391,8 +352,13 @@ def _is_empty_result(entry: dict) -> bool:
     return entry.get("passage_count", 0) == 0
 
 
+def _row_succeeded(entry: dict[str, Any]) -> bool:
+    # An answered row has non-empty prose and, for retrieval runs, at least one passage.
+    return bool(str(entry.get("output") or "").strip()) and not _is_empty_result(entry)
+
+
 # ---------------------------------------------------------------------------
-# Resume / retry state
+# Resume state
 # ---------------------------------------------------------------------------
 def _find_pred_file(out_dir, tag):
     wip = os.path.join(out_dir, f"pred_{tag}_wip.json")
@@ -436,31 +402,14 @@ def _load_predictions(path):
 #: back into it rather than into a new one per attempt.
 resumed_path: str | None = None
 
-if args.retry:
-    pred_file = _find_pred_file(OUTPUT_DIR, model_file_tag)
-    err_file = pred_file.replace(".json", "_errors.json") if pred_file else None
-    if not pred_file or not (err_file and os.path.exists(err_file)):
-        print("ERROR: --retry requires existing predictions and errors files.")
-        sys.exit(1)
-    with open(pred_file) as f:
-        predictions = json.load(f)
-    with open(err_file) as f:
-        prev_errors = json.load(f)
-    failed_inputs = {e["input"] for e in prev_errors}
-    questions_to_run = [q for q in all_questions if q["input"] in failed_inputs]
-    pred_by_input = {p["input"]: i for i, p in enumerate(predictions)}
-    answered_inputs = set()
-    print(f"RETRY MODE: {len(questions_to_run)} questions")
-elif args.resume:
+if args.resume:
     pred_file = _find_pred_file(OUTPUT_DIR, model_file_tag)
     predictions = _load_predictions(pred_file) if pred_file else []
     if pred_file:
         print(f"Resuming from: {pred_file}")
         if not pred_file.endswith("_wip.json"):
             resumed_path = pred_file
-    answered_inputs = {
-        p["input"] for p in predictions if p.get("output") and not _is_empty_result(p)
-    }
+    answered_inputs = {p["input"] for p in predictions if _row_succeeded(p)}
     questions_to_run = [q for q in all_questions if q["input"] not in answered_inputs]
     pred_by_input = {p["input"]: i for i, p in enumerate(predictions)}
     print(
@@ -487,8 +436,7 @@ class _LibrarianSynthesisPipeline:
     The two agents are separate in this repository -- ``LibrarianAgent`` returns
     ranked passages and ``SynthesisAgent`` writes over them -- so this composes
     them into the one ``{"action", "summary", "passages"}`` record the rest of
-    this script (``validate_result``, ``build_prediction_entry``) reads, which is
-    also what the ``--via-api`` transport returns.
+    this script (``validate_result``, ``build_prediction_entry``) reads.
 
     There is no router: SQA questions are always literature questions, so every
     one retrieves. That is the ``action: "search"`` branch an internal router
@@ -531,42 +479,6 @@ def _agent_for_thread() -> _LibrarianSynthesisPipeline:
     return _thread_local.agent
 
 
-# ---------------------------------------------------------------------------
-# API transport (--via-api)
-# ---------------------------------------------------------------------------
-# The alternative to the in-process agents above; see
-# evals/Literature/orchestrator_client.py. SQA asks for `literature_synthesis`
-# rather than `librarian`: Citation F1 is scored on the written summary, which
-# the librarian agent alone never produces.
-def _run_via_api(question: str) -> dict:
-    """Answer one question through the orchestrator instead of in-process.
-
-    The wire contract drops ``passages`` and ``evidence`` (they restate
-    ``papers``), so ``papers`` is returned under the ``passages`` key that
-    :func:`build_prediction_entry` and :func:`validate_result` already read --
-    it carries the same ``title`` / ``year`` / ``evidence_snippets`` they use.
-
-    :param question: The benchmark question text.
-    :returns: ``{"action", "summary", "passages"}``, shaped like ``run()``.
-    """
-    results = orchestrator_client.run_agent(
-        question,
-        agent="literature_synthesis",
-        base_url=args.api_base_url,
-        source="sqa-eval",
-        session_prefix=f"sqa-{args.bench}",
-        read_timeout=args.api_timeout,
-    )
-    return {
-        "action": results.get("action", "search"),
-        "summary": results.get("summary", ""),
-        "passages": results.get("papers") or [],
-    }
-
-
-print(
-    f"Transport:  {'orchestrator API ' + args.api_base_url if args.via_api else 'in-process agents'}"
-)
 print(f"Workers:    {args.max_workers}")
 print(f"Output dir: {OUTPUT_DIR}")
 
@@ -663,17 +575,16 @@ def _run_one(q: dict) -> None:
                 max_tokens=8192,
             )
             result = {"action": "reply", "summary": answer, "passages": []}
-        elif args.via_api:
-            result = _run_via_api(q["input"])
         else:
             result = _agent_for_thread().run(q["input"])
         validate_result(result, q["input"], require_passages=not args.no_librarian)
         entry = build_prediction_entry(q["input"], result)
         with write_lock:
-            if (args.retry or args.resume) and q["input"] in pred_by_input:
+            if args.resume and q["input"] in pred_by_input:
                 predictions[pred_by_input[q["input"]]] = entry
             else:
                 predictions.append(entry)
+                pred_by_input[q["input"]] = len(predictions) - 1
             n_success += 1
             if in_docker:
                 print(
@@ -696,16 +607,19 @@ def _run_one(q: dict) -> None:
                     "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
                 }
             )
-            if not args.retry and not (args.resume and q["input"] in pred_by_input):
-                predictions.append(
-                    {
-                        "input": q["input"],
-                        "output": "",
-                        "action": "",
-                        "ctxs": [],
-                        "passage_count": 0,
-                    }
-                )
+            placeholder = {
+                "input": q["input"],
+                "output": "",
+                "action": "",
+                "ctxs": [],
+                "passage_count": 0,
+            }
+            if args.resume and q["input"] in pred_by_input:
+                # Overwrite any stale soft-failed row so it is never scored with 0 passages.
+                predictions[pred_by_input[q["input"]]] = placeholder
+            else:
+                predictions.append(placeholder)
+                pred_by_input[q["input"]] = len(predictions) - 1
             n_errors += 1
             if progress_bar is not None:
                 progress_bar.update(1)
@@ -743,14 +657,12 @@ for retry_round in range(1, args.max_retries + 1):
                     max_tokens=8192,
                 )
                 result = {"action": "reply", "summary": answer, "passages": []}
-            elif args.via_api:
-                result = _run_via_api(q_input)
             else:
                 result = _agent_for_thread().run(q_input)
             validate_result(result, q_input, require_passages=not args.no_librarian)
             entry = build_prediction_entry(q_input, result)
             for idx, p in enumerate(predictions):
-                if p["input"] == q_input and not p["output"]:
+                if p["input"] == q_input and not _row_succeeded(p):
                     predictions[idx] = entry
                     break
             print("  ✓ succeeded")
@@ -791,7 +703,7 @@ else:
 os.replace(predictions_path, final_path)
 os.replace(errors_path, final_errors_path)
 
-n_success = sum(1 for p in predictions if p.get("output"))
+n_success = sum(1 for p in predictions if _row_succeeded(p))
 print(f"\n{'=' * 60}")
 print("DONE")
 print(f"  Total:       {len(predictions)}")
@@ -800,6 +712,19 @@ print(f"  Failed:      {len(predictions) - n_success}")
 print(f"  Predictions: {final_path}")
 print(f"  Errors:      {final_errors_path}")
 print(f"{'=' * 60}")
+if n_success == 0:
+    # Scoring an empty set prints Citation F1 0.00, which reads as a result.
+    sys.exit(
+        "ERROR: no question was answered, so there is nothing to score. "
+        "Fix the failures above and re-run with --resume."
+    )
+if len(predictions) > n_success:
+    # The scorers skip a question with no answer, so it leaves the denominator
+    # of each score instead of counting against it.
+    print(
+        f"WARNING: {len(predictions) - n_success} question(s) failed and are "
+        "EXCLUDED from the scores. Re-run with --resume to retry them."
+    )
 
 # ---------------------------------------------------------------------------
 # Citation eval (AutoAIS)

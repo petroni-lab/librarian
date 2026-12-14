@@ -84,13 +84,6 @@ def _get_librarian_agent():
         )
     verbose = os.environ.get("EVIDENCE_DEBUG", "0") == "1"
 
-    # The agent used to take reasoning_effort= as a constructor argument. The
-    # shipped LibrarianAgent has no such parameter: its LLMClient reads
-    # LLM_REASONING_EFFORT once, at construction. Setting it here keeps the
-    # "low" this benchmark was measured with, without overriding a caller who
-    # asked for something else.
-    os.environ.setdefault("LLM_REASONING_EFFORT", "low")
-
     agent = LibrarianAgent(
         runtime_config=load_runtime_config(),
         llm_base_url=base_url,

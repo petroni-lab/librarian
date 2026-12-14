@@ -74,6 +74,7 @@ from evals.Literature.ProClaim.verifier import (  # noqa: E402
     render_confusion_matrix_csv,
     render_latex_table,
     render_summary_markdown,
+    row_succeeded,
     _append_jsonl,
     _load_prediction_rows,
     _prediction_row,
@@ -207,21 +208,6 @@ def _safe_float(value: Any, default: float = 0.0) -> float:
         return default
 
 
-def _row_succeeded(row: dict[str, Any]) -> bool:
-    """Return True when a saved prediction row is a durable success.
-
-    A row is reusable on ``--resume`` only if the claim produced a real
-    verdict. Rows from a subprocess crash, timeout, or missing/garbled verdict
-    count as failures so ``--resume`` (with ``--retry-failed``) re-runs them.
-    """
-    if row.get("parse_failure"):
-        return False
-    metadata = row.get("metadata") or {}
-    if metadata.get("parse_failure") or metadata.get("subprocess_failed"):
-        return False
-    return True
-
-
 def _make_librarian_progress_bar(total: int, enabled: bool):
     """Create the librarian eval progress bar with an explicit colour."""
     if not enabled or tqdm is None:
@@ -246,9 +232,11 @@ def _live_progress_text(rows: list[dict[str, Any]], last_id: str | None = None) 
     seen = int(metrics.get("n") or 0)
     agr = metrics.get("agr")
     correct = sum(
-        1 for row in rows if row.get("predicted_label") == row.get("gold_label")
+        1
+        for row in rows
+        if row_succeeded(row) and row.get("predicted_label") == row.get("gold_label")
     )
-    failures = int(metrics.get("parse_failures") or 0)
+    failures = int(metrics.get("n_errors") or 0)
     prefix = f"last={last_id} " if last_id else ""
     agr_text = "--" if agr is None else f"{float(agr):.3f}"
     return f"{prefix}AGR={agr_text} {correct}/{seen} failures={failures}"
@@ -522,7 +510,7 @@ def run_librarian_evaluation(
     rows_by_id = {
         key: row
         for key, row in existing_rows.items()
-        if key in selected_ids and (_row_succeeded(row) or not retry_failed)
+        if key in selected_ids and (row_succeeded(row) or not retry_failed)
     }
 
     if resume:

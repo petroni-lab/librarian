@@ -17,7 +17,7 @@
 <!-- <img src="assets/PLACEHOLDER-demo.gif" alt="Demo: a natural-language question going in, ranked evidence passages coming out" width="90%"> -->
 
 [![Paper](https://img.shields.io/badge/arXiv-2607.28229-b31b1b.svg?style=for-the-badge)](https://arxiv.org/abs/2607.28229)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg?style=for-the-badge)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg?style=for-the-badge)](https://www.python.org/)
 ![Visitors](https://hits.sh/github.com/petroni-lab/librarian.svg?style=for-the-badge&label=visitors&color=44cc11)
 [![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![Europe PMC](https://img.shields.io/badge/Europe_PMC-40M%2B_records-0A5032?style=for-the-badge)](https://europepmc.org/)
@@ -381,9 +381,11 @@ curl localhost:8080/run-agent -H 'content-type: application/json' \
 `{"query": ..., "full_text_enrichment": true}`. `GET /health` is the liveness probe;
 interactive docs are at `/docs`.
 
-> **Reproducing the paper's numbers.** All reported results use **GLM-5**
-> (`glm-5-fp8`) served through [vLLM](https://github.com/vllm-project/vllm) for every
-> LLM stage, with the shipped [`config.toml`](librarian/config.toml). Librarian runs
+> **The paper's numbers.** All reported results were measured before this release, with
+> **GLM-5** (`glm-5-fp8`) served through [vLLM](https://github.com/vllm-project/vllm)
+> for every LLM stage. [`evals/Literature`](evals/Literature/README.md) holds the harness
+> they were measured with and the
+> [limits of re-running it](evals/Literature/README.md#limits-of-a-rerun). Librarian runs
 > with any OpenAI-compatible endpoint, but weaker models give noticeably different
 > evidence quality — the planner has to emit valid Europe PMC fielded syntax.
 
@@ -488,6 +490,11 @@ completed. Debug details contain only the stages completed before the failure.
 
 Other breaking changes since 1.0.0:
 
+- **Python 3.11+** — `requires-python` is now `>=3.11`; Python 3.10 is no longer
+  supported.
+- **`reasoning_effort` is sent by default** — every chat completion carries
+  `reasoning_effort: low` unless `LLM_REASONING_EFFORT` sets another level; set it
+  empty to omit the field. In 1.0.0 the field was sent only when the variable was set.
 - **`LibrarianRuntimeConfig` required fields** — custom TOML files or explicit
   constructors now require `filter_max_tokens` and the supplementary-stage knobs
   (`supplementary_stage`, `supplementary_deadline_seconds`, `max_supplementary_bytes`,
@@ -683,7 +690,7 @@ to retrieval tuning:
 | Env var | Default | Meaning |
 |---|---|---|
 | `LITERATURE_BM25_STEMMING` | on | Snowball stemming for BM25 (`0` to disable) |
-| `LLM_REASONING_EFFORT` | unset | `reasoning_effort` sent on every chat completion (e.g. `low`, `medium`, `high`); omit for models that don't support it |
+| `LLM_REASONING_EFFORT` | `low` | `reasoning_effort` sent on every chat completion (e.g. `low`, `medium`, `high`); set empty (`LLM_REASONING_EFFORT=`) to omit. An endpoint that rejects the field with 400 or 422 gets it once; the client then drops it |
 | `LIBRARIAN_CACHE_DIR` | unset | Cache full texts and extracted supplementary records on disk in this directory (needs the `cache` extra: `uv sync --extra cache` in a checkout, or `pip install "librarian[cache] @ https://github.com/petroni-lab/librarian/archive/<sha>.tar.gz"`; the agent skill runs without it). Successes live 60 days, confirmed 404s 7; capped at 1 GB |
 
 </details>

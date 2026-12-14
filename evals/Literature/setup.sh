@@ -111,12 +111,14 @@ relock_one() {
     [ -f "$spec" ] || { echo "ERROR: no spec at $spec" >&2; return 1; }
     command -v uv >/dev/null 2>&1 || { echo "ERROR: --relock needs uv" >&2; return 1; }
     echo "RELOCK  $bench: $(basename "$spec") -> $(basename "$lock")"
-    # --generate-hashes pins file content, not just a version number.
+    # --generate-hashes pins file content, not just a version number. Run from
+    # the repository root on repo-relative paths: uv copies its arguments into
+    # the lock header, and an absolute path there would be committed.
     # shellcheck disable=SC2046
-    uv pip compile --quiet --generate-hashes \
+    (cd "$REPO_ROOT" && uv pip compile --quiet --generate-hashes \
         --python-version "$(_bench_base_python_version)" \
         $(bench_compile_args "$bench") \
-        --output-file "$lock" "$spec"
+        --output-file "${lock#"$REPO_ROOT/"}" "${spec#"$REPO_ROOT/"}")
 }
 
 if [ "$RELOCK" = true ]; then

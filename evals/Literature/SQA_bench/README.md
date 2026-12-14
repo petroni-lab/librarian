@@ -27,6 +27,11 @@ passages it returns, and writes one predictions file per run.
   citation scoring, then each Prometheus judge started under Apptainer around
   its own pass. Both passes merge into one `judge_eval/results.json`.
 
+A question that failed is saved with an empty answer, which the scorers skip,
+so it leaves the denominator of each score. The run prints how many did;
+`--resume`, which `run_sqa.sh` always passes, runs them again. A run in which no
+question was answered stops with an error instead of scoring nothing.
+
 ### Citation format
 
 Citation F1 is scored on the citations in the written answer, and the AutoAIS
@@ -40,6 +45,10 @@ to roughly zero, with the run completing normally and reporting the number.
 synthesises through instead — papers rendered as `[REF_n]` blocks with a lookup
 table, plus the matching summarizer prompt. Retrieval, ranking and the evidence
 are untouched; only how the answer names a paper changes.
+
+That is also why this benchmark refuses `--via-api`: `orchestrator.py` answers
+with the shipped `SynthesisAgent`, so the run would report that near-zero
+Citation F1.
 
 The scorers are derived from ScholarQABench (MIT) but live in
 [`scorers/`](scorers/NOTICE), not in the clone: `citation_correctness_eval.py`

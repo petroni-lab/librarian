@@ -298,8 +298,7 @@ def load_questions(
     ``task`` must be a key of ``TASKS``. If ``data_file`` is given, reads a local
     JSONL (the ``<task>-v1-public.jsonl`` shipped in the LAB-Bench repo).
     Otherwise loads the task's config from the HuggingFace dataset
-    (``futurehouse/lab-bench``) — the dataset is gated, so a HuggingFace login
-    may be required.
+    (``futurehouse/lab-bench``), which is public and needs no login.
 
     Each row's options are shuffled deterministically with ``seed + index`` so
     repeated runs (and the baseline vs knowledge-layer comparison) see the same

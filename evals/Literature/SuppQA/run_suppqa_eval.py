@@ -81,13 +81,16 @@ from librarian.literature_search import (  # noqa: E402
 from librarian.supplementary import (  # noqa: E402
     SUPPLEMENTARY_SECTION_TYPE,
     extract_supplementary_records,
+    require_extraction_dependencies,
 )
 
 LOGGER = logging.getLogger("suppqa")
 
+# Pinned to the commit that last changed the file, so an upstream edit cannot
+# change the questions between two runs.
 DATA_URL = (
-    "https://raw.githubusercontent.com/Future-House/LAB-Bench/main/"
-    "SuppQA/suppqa-v1-public.jsonl"
+    "https://raw.githubusercontent.com/Future-House/LAB-Bench/"
+    "a767892307ad38a5f4f77cd00d30c2442aaea791/SuppQA/suppqa-v1-public.jsonl"
 )
 # Share of the key passage's distinct words a text must contain to count as
 # containing it. Below 1 so PDF extraction noise (hyphenation, ligatures,
@@ -645,6 +648,11 @@ def _read_rows(path: Path) -> list[dict[str, Any]]:
 
 
 def run(args: argparse.Namespace) -> None:
+    if args.arm == "preflight":
+        # preflight extracts the supplements itself, where a missing reader
+        # reads every Word or spreadsheet file as empty; for `supp` the agent
+        # makes the same check.
+        require_extraction_dependencies()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     predictions = out_dir / "predictions.jsonl"
@@ -699,7 +707,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--arm", required=True, choices=["preflight", "baseline", "main", "supp"])
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--data-file", help="Local suppqa-v1-public.jsonl (default: fetched from GitHub).")
+    parser.add_argument("--data-file", help="Local suppqa-v1-public.jsonl (default: fetched from GitHub at a pinned commit).")
     parser.add_argument("--model", help="Answering model (not needed for preflight).")
     parser.add_argument("--base-url", help="OpenAI-compatible URL of the answering model.")
     parser.add_argument("--api-key", help="Answering model key (default: OPENAI_API_KEY).")

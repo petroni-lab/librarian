@@ -34,7 +34,9 @@ does not pass those fields to the librarian.
   `ProClaim_src/` from [saezlab/ProClaim](https://github.com/saezlab/ProClaim)
   (**GPL-3.0**). Our librarian retrieval backend lives in [`backend/`](NOTICE)
   and is grafted on at run time by `direct_entry.py`; the clone itself stays
-  pristine, which `../setup.sh --check` asserts.
+  pristine, which `../setup.sh --check` asserts. The run is prompted with our
+  stance and verdict definitions rather than ProClaim's defaults — see
+  `backend/config.py` for both the text and the reason.
 
   This arm has its own environment (`proclaim-pipeline`, resolved for Linux and
   CUDA) and a third endpoint, the evidence subagent, which the runner starts
@@ -77,8 +79,12 @@ python -m evals.Literature.ProClaim.verifier \
   --cache
 ```
 
+A claim that errored or returned no parseable verdict stays in the denominator
+as incorrect (`n_errors` in `metrics.json` counts them). It is never cached, and
+`--resume` runs it again.
+
 `--subset` takes `signor`, `connectomedb` or `all`. `--model-config` reads
-agent settings (`llm_base_url`, `llm_model_name`, `thinking`, …) from a JSON or
+agent settings (`llm_base_url`, `llm_model_name`, `reasoning_effort`, …) from a JSON or
 YAML file; CLI flags override it. A `tqdm` progress bar appears when `tqdm` is
 installed — `--no-progress` restores per-example log lines. One librarian agent
 is reused for the run, but each claim is a fresh prompt with no history.

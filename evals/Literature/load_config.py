@@ -4,9 +4,11 @@ The runners are shell scripts that read plain environment variables
 (``LIBRARIAN_URL``, ``ANSWER_MODEL``, ...). This is the one place that maps the
 TOML onto those names.
 
-Prints ``export`` lines for a shell to evaluate::
+Prints ``export`` lines for a shell to evaluate. Capture them first, so a
+failed load stops the shell instead of evaluating nothing::
 
-    eval "$(python evals/Literature/load_config.py)"
+    exports="$(python evals/Literature/load_config.py)" || exit 1
+    eval "$exports"
 
 A variable already set and non-empty in the environment is left alone, so a
 real environment variable always beats the file::
@@ -22,14 +24,11 @@ from __future__ import annotations
 import os
 import shlex
 import sys
+import tomllib
 from pathlib import Path
 from string import Template
 from typing import Any
 
-try:  # Python 3.11+
-    import tomllib
-except ModuleNotFoundError:  # 3.10, via mashumaro[toml]
-    import tomli as tomllib  # type: ignore[no-redef]
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_CONFIG = HERE / "literature_eval.toml"

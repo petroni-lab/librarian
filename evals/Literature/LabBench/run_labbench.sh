@@ -9,9 +9,9 @@
 # model name and narrows to it. TableQA exists in the runner but is not in the
 # paper table, so it is excluded by default; reach it with --only TableQA.
 #
-# No --data-file: the gated HF futurehouse/lab-bench dataset is the paper's ~80%
+# No --data-file: the public HF futurehouse/lab-bench dataset is the paper's ~80%
 # public subset (n = 520 / 600 / 108 / 33) and is streamed at run time, so
-# `hf auth login` is the only data prerequisite.
+# there is no data prerequisite.
 #
 # Baseline row: the same command with --mode baseline (parametric LLM).
 #

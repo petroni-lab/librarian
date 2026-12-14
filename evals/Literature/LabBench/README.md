@@ -28,7 +28,7 @@ retrieval-only, ignoring the dataset's table image and source DOI.
 That builds the bench's locked environment; the first run builds it anyway if
 you skip this. Set `OPENAI_API_KEY` for the answering model, in the repo `.env`
 or the environment. The dataset streams from `futurehouse/lab-bench` on the
-Hugging Face Hub and is gated, so run `hf auth login` once; `--data-file` takes
+Hugging Face Hub, which is public and needs no login; `--data-file` takes
 a downloaded `<task>-v1-public.jsonl` instead.
 
 ## Reproduce the paper's +Librarian row
@@ -66,6 +66,10 @@ Other flags: `--evidence-char-budget` (raw passage characters per paper),
 `--no-strip-query-sequences`, `--full-text` / `--no-full-text`, `--top-k`,
 `--max-workers`, `--resume`, `--max-examples`, `--via-api`. `--mode librarian`
 is a deprecated alias of `--mode knowledge`.
+
+A question whose literature search or model call failed is not answered. Its
+row is written with `error: true`, left out of the rates (`n_errors` in
+`metrics.json` counts them), and run again by `--resume`.
 
 ## Outputs (in `--out-dir`)
 
