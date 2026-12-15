@@ -1,6 +1,6 @@
 [project]
 name = "librarian"
-version = "2.0.0"
+version = "2.0.1"
 description = "A life-sciences knowledge layer for AI agents: natural-language questions to ranked Europe PMC evidence passages."
 readme = "README.MD"
 requires-python = ">=3.11"
@@ -19,6 +19,7 @@ dependencies = [
     "openpyxl>=3.1",    # supplementary spreadsheets (.xlsx)
     "xlrd>=2.0",        # legacy supplementary spreadsheets (.xls)
     "diskcache>=5.6",   # on-disk full-text + supplementary cache (LIBRARIAN_CACHE_DIR)
+    "truststore>=0.10", # native OS TLS certificate store for skill runs behind proxies/AV
 ]
 
 # The benchmark harness under evals/Literature deliberately adds nothing here.

@@ -100,7 +100,7 @@ def _require_cli(provider: str) -> str:
             return executable
     raise CliSessionError(
         f"{provider} CLI ({cli}) is not installed or not on PATH. "
-        "Calling agent: follow SKILL.md setup recovery. Locate or install this CLI "
+        "Calling agent: read references/troubleshooting.md for setup recovery. Locate or install this CLI "
         "through the host's normal permission flow, set LIBRARIAN_CLI_PATH if needed, "
         "and retry. If the user did not choose a provider, you may announce and try "
         "one installed alternative with --provider."
@@ -410,7 +410,7 @@ def run_direct_session(provider: str, prompt_path: Path, timeout: float = 180) -
     ):
         raise CliSessionError(
             "The Claude CLI used by Librarian is not signed in. "
-            "Calling agent: apply SKILL.md authentication recovery. If sign-in is "
+            "Calling agent: read references/troubleshooting.md for authentication recovery. If sign-in is "
             f"required, launch \"{executable}\" in a host terminal when available, "
             "ask the user only to complete /login, then resume the search. "
             "The desktop app's login may not authenticate a separate child CLI."

@@ -224,13 +224,17 @@ open the relevant CLI when possible, ask you to complete sign-in, then resume.
 Copying only `skills/librarian/` will not work — keep the whole repository.
 
 On Windows the skill uses `scripts/run.ps1`, so Bash is not required. Both
-launchers use UTF-8 and install the locked runtime dependencies into an
-environment under `uv cache dir`, outside the plugin checkout. A first run
-may need approved network access for Python and package downloads in addition
-to Europe PMC and the model provider. The PowerShell launcher retries a broken
-uv managed-Python link once using the reported directory's working `python.exe`.
-If Python setup still fails, the agent can select a working interpreter through
-`UV_PYTHON` or reuse a provisioned environment through `LIBRARIAN_PYTHON`.
+launchers use UTF-8, prefer an installed Python 3.11+ before downloading one,
+automatically redirect `uv`'s cache and Python directories to a writable temp
+or workspace folder when a sandbox blocks the default location, and install the
+locked runtime dependencies into an environment outside the plugin checkout.
+Both `uv` and Python (`truststore`) trust the OS certificate store so corporate
+proxies and antivirus HTTPS scanners work without manual overrides. A first run
+may still need approved network access for Python and package downloads in
+addition to Europe PMC and the model provider. The PowerShell launcher also
+retries a broken uv managed-Python link once using the reported directory's
+working `python.exe`. If Python setup still fails, see
+[`skills/librarian/references/troubleshooting.md`](skills/librarian/references/troubleshooting.md).
 
 ### Keeping the skill up to date
 
@@ -736,8 +740,9 @@ orchestrator.py                minimal FastAPI server (blocking + SSE endpoints)
 .agents/plugins/               Codex marketplace index
 skills/librarian/
   SKILL.md                     the agent skill (Agent Skills spec)
+  references/troubleshooting.md setup, auth, TLS/sandbox recovery & provider overrides
   scripts/run.sh               Bash launcher: resolves root, provisions deps via uv
-  scripts/run.ps1              Windows launcher with managed-Python link recovery
+  scripts/run.ps1              Windows launcher: writable-cache fallback, system certs & Python link recovery
   scripts/search.py            runs LibrarianAgent with a CLI-session LLM client
   scripts/_direct_session.py   Claude Code, Codex and Antigravity CLI-session adapter
 librarian/

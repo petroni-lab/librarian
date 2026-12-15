@@ -12,15 +12,18 @@ What this relies on from ``librarian`` (run.sh puts the repo root on
 
 - ``LibrarianAgent`` and ``load_runtime_config``;
 - the client contract ``chat_completion(messages, temperature, max_tokens) -> str``;
-- the reply keys the agent parses, ``queries`` and ``relevant_ids``, which the
-  Codex/AGY schema in ``_direct_session.py`` hard-codes;
-- ``RunResult.debug["search_queries"]`` and ``["paragraph_count"]``;
+- the reply keys the agent parses, ``queries``, ``ranking_terms``, and
+  ``relevant_ids``, which the Codex/AGY schema in ``_direct_session.py``
+  hard-codes;
+- ``RunResult.debug["search_queries"]``, ``["paragraph_count"]``, and
+  ``["failed_subqueries"]``;
 - ``citations.render_report`` and ``prompts/summarizer.md``.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import tempfile
 import time
@@ -77,10 +80,36 @@ class CliClient:
             raise
 
 
+def _configure_tls() -> None:
+    # Trust the OS certificate store (corporate proxies, antivirus HTTPS
+    # scanning) unless the caller pinned an explicit CA bundle.
+    if any(
+        os.environ.get(var, "").strip()
+        for var in ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE")
+    ):
+        return
+    ssl_cert_file = os.environ.get("SSL_CERT_FILE", "").strip()
+    if ssl_cert_file:
+        # requests ignores SSL_CERT_FILE and would fall back to certifi.
+        os.environ["REQUESTS_CA_BUNDLE"] = ssl_cert_file
+        return
+    try:
+        import truststore
+
+        truststore.inject_into_ssl()
+    except Exception as exc:
+        print(
+            f"[Librarian] WARNING: could not enable OS certificate store ({exc}); "
+            "falling back to bundled CA certificates.",
+            file=sys.stderr,
+        )
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+    _configure_tls()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=PROVIDERS, required=True)
     parser.add_argument(
@@ -128,6 +157,17 @@ def main() -> int:
             raise SystemExit(f"[Librarian] {failed}")
         print(f"[Librarian] WARNING: {failed} Evidence may be incomplete.", file=sys.stderr)
     debug = result.debug
+    failed_subqueries = debug.get("failed_subqueries") or []
+    if failed_subqueries:
+        subquery_errors = " | ".join(
+            dict.fromkeys(item["error"] for item in failed_subqueries)
+        )
+        print(
+            f"[Librarian] WARNING: {len(failed_subqueries)} of "
+            f"{len(debug['search_queries'])} sub-query search(es) failed: "
+            f"{subquery_errors} Evidence may be incomplete.",
+            file=sys.stderr,
+        )
     # paragraph_count is absent when the agent returns early on no paragraphs.
     queries, paragraphs = len(debug["search_queries"]), debug.get("paragraph_count", 0)
     print(f"[Librarian] queries={queries} paragraphs={paragraphs} relevant={len(evidence)}")

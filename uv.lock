@@ -375,7 +375,7 @@ wheels = [
 
 [[package]]
 name = "librarian"
-version = "2.0.0"
+version = "2.0.1"
 source = { virtual = "." }
 dependencies = [
     { name = "bm25s" },
@@ -389,6 +389,7 @@ dependencies = [
     { name = "python-docx" },
     { name = "python-dotenv" },
     { name = "requests" },
+    { name = "truststore" },
     { name = "uvicorn" },
     { name = "xlrd" },
 ]
@@ -413,6 +414,7 @@ requires-dist = [
     { name = "python-docx", specifier = ">=1.1" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "requests", specifier = ">=2.31" },
+    { name = "truststore", specifier = ">=0.10" },
     { name = "uvicorn", specifier = ">=0.27" },
     { name = "xlrd", specifier = ">=2.0" },
 ]
