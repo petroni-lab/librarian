@@ -367,6 +367,10 @@ plug in your own pieces through the constructor and `run()`:
   `LIBRARIAN_CACHE_DIR` for the built-in disk cache (see Configuration).
 - `progress_callback=` on `run()` — called with step `0`, `1`, `2` from the calling
   thread; raise from it to cancel the run.
+- `ResearchLoop(..., on_event=...)` — called with `(event_type, payload)` at each
+  lifecycle boundary from the calling thread; raise from it to cancel the run. See
+  [`librarian/research_loop.py`](librarian/research_loop.py) for the event names,
+  payload schemas, and skip conditions.
 - `librarian=` on `SynthesisAgent` — lets `synthesis.run(query, conversation_history=...)`
   route the question (answering from conversation history or searching Europe PMC through
   the injected `LibrarianAgent` when literature is needed) instead of only summarizing
