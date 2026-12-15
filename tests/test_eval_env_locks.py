@@ -22,8 +22,9 @@ except ImportError:  # Python 3.10
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ENVS = REPO_ROOT / "evals" / "Literature" / "envs"
-# The orchestrator's web server runs in the repository's own environment.
-NOT_IN_BENCHES = {"fastapi", "uvicorn"}
+# The orchestrator's web server and the skill launcher run in the repository's
+# own environment rather than in the benchmark environments.
+NOT_IN_BENCHES = {"fastapi", "uvicorn", "truststore"}
 
 
 def _spec_requirements(spec: Path) -> dict[str, Requirement]:
