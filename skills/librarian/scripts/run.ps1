@@ -39,10 +39,15 @@ function Test-WritableDir([string]$Path) {
 
 function Get-FallbackUvRoot {
     # Prefer TEMP (survives across tasks); fall back to the workspace when TEMP is blocked.
-    $candidates = @(
-        (Join-Path ([IO.Path]::GetTempPath()) "librarian-uv"),
-        (Join-Path (Get-Location).Path ".librarian-uv")
-    )
+    $candidates = @()
+    $tempPath = [IO.Path]::GetTempPath()
+    if ($tempPath) {
+        $candidates += (Join-Path $tempPath "librarian-uv")
+    }
+    $currentPath = (Get-Location).Path
+    if ($currentPath) {
+        $candidates += (Join-Path $currentPath ".librarian-uv")
+    }
     foreach ($candidate in $candidates) {
         if (Test-WritableDir $candidate) {
             return $candidate
@@ -70,10 +75,10 @@ if (-not $python) {
         $env:PATH += [IO.Path]::PathSeparator + "$HOME/.local/bin" + [IO.Path]::PathSeparator + "$HOME/.cargo/bin"
         $uv = (Get-Command uv -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 
-        # Sandboxed Windows hosts often block %LOCALAPPDATA%; redirect uv's writable
-        # directories automatically before uv runs so the agent does not burn turns.
+        # Sandboxed Windows hosts often block %LOCALAPPDATA% or %APPDATA%; redirect
+        # uv's writable directories automatically before uv runs.
         $localAppData = [Environment]::GetFolderPath('LocalApplicationData')
-        $defaultCacheDir = Join-Path $localAppData 'uv\cache'
+        $defaultCacheDir = if ($localAppData) { Join-Path $localAppData 'uv\cache' } else { "" }
         if ($uv -and -not $env:UV_CACHE_DIR) {
             $ErrorActionPreference = "Continue"
             $detectedCache = (& $uv cache dir 2>$null | Select-Object -First 1)
@@ -90,18 +95,12 @@ if (-not $python) {
                 $env:UV_CACHE_DIR = Join-Path $fallbackRoot "cache"
             }
         }
-        $defaultPythonDir = Join-Path $localAppData 'uv\python'
-        if (-not $env:UV_PYTHON_INSTALL_DIR -and -not (Test-WritableDir $defaultPythonDir)) {
-            if (-not $fallbackRoot) {
-                $fallbackRoot = Get-FallbackUvRoot
-            }
-            if ($fallbackRoot) {
-                $env:UV_PYTHON_INSTALL_DIR = Join-Path $fallbackRoot "python"
-            }
-        }
 
         if (-not $uv) {
             $uvCache = if ($env:UV_CACHE_DIR) { $env:UV_CACHE_DIR } else { $defaultCacheDir }
+            if (-not $uvCache) {
+                throw '[Librarian] Python setup: could not determine a writable uv cache directory.'
+            }
             $uvBinDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath((Join-Path $uvCache 'librarian-bin'))
             $uv = Join-Path $uvBinDir 'uv.exe'
             if (-not (Test-Path -LiteralPath $uv -PathType Leaf)) {
@@ -116,6 +115,28 @@ if (-not $python) {
                 }
                 if (-not (Test-Path -LiteralPath $uv -PathType Leaf)) {
                     throw '[Librarian] Python setup: the uv installer did not produce uv.exe.'
+                }
+            }
+        }
+
+        # uv stores managed Pythons under %APPDATA%\uv\python on Windows (reported by
+        # `uv python dir`); probe that path once uv is available.
+        if (-not $env:UV_PYTHON_INSTALL_DIR) {
+            $appData = [Environment]::GetFolderPath('ApplicationData')
+            $defaultPythonDir = if ($appData) { Join-Path $appData 'uv\python' } else { "" }
+            $ErrorActionPreference = "Continue"
+            $detectedPythonDir = (& $uv python dir 2>$null | Select-Object -First 1)
+            $detectPythonCode = $LASTEXITCODE
+            $ErrorActionPreference = "Stop"
+            if ($detectPythonCode -eq 0 -and $detectedPythonDir) {
+                $defaultPythonDir = $detectedPythonDir.Trim()
+            }
+            if (-not (Test-WritableDir $defaultPythonDir)) {
+                if (-not $fallbackRoot) {
+                    $fallbackRoot = Get-FallbackUvRoot
+                }
+                if ($fallbackRoot) {
+                    $env:UV_PYTHON_INSTALL_DIR = Join-Path $fallbackRoot "python"
                 }
             }
         }
@@ -153,7 +174,9 @@ if (-not $python) {
         $setup = & $uv @syncArgs 2>&1
         $setupCode = $LASTEXITCODE
         $setupText = ($setup | ForEach-Object { $_.ToString() }) -join [Environment]::NewLine
-        [Console]::Error.WriteLine($setupText.TrimEnd())
+        if ($setupText.Trim()) {
+            [Console]::Error.WriteLine($setupText.TrimEnd())
+        }
         if ($setupCode -ne 0 -and $setupText -match 'Missing expected target directory for Python minor version link at\s+["'']?([^\r\n"'']+)') {
             $candidate = Join-Path $Matches[1].Trim() "python.exe"
             if (Test-Path -LiteralPath $candidate -PathType Leaf) {

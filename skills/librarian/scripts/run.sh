@@ -24,17 +24,32 @@ fi
 
 _is_writable_dir() {
     local dir="$1" probe
+    [ -n "$dir" ] || return 1
     mkdir -p "$dir" 2>/dev/null || return 1
     probe="$dir/.librarian-write-test-$$"
     : > "$probe" 2>/dev/null || return 1
     rm -f "$probe" 2>/dev/null || true
 }
 
+_is_private_writable_dir() {
+    # Reject symlinks and foreign-owned directories before installing or executing
+    # uv/Python from a shared temporary location such as /tmp.
+    local dir="$1"
+    [ -n "$dir" ] || return 1
+    [ ! -L "$dir" ] || return 1
+    mkdir -p -m 0700 "$dir" 2>/dev/null || return 1
+    [ -d "$dir" ] && [ ! -L "$dir" ] && [ -O "$dir" ] || return 1
+    chmod 0700 "$dir" 2>/dev/null || return 1
+    _is_writable_dir "$dir"
+}
+
 _fallback_uv_root() {
-    # Prefer TMPDIR (survives across tasks); fall back to the workspace when TMPDIR is blocked.
-    local candidate
-    for candidate in "${TMPDIR:-/tmp}/librarian-uv" "$PWD/.librarian-uv"; do
-        if _is_writable_dir "$candidate"; then
+    # Prefer a UID-scoped TMPDIR path (survives across tasks without multi-user
+    # collisions); fall back to the workspace when TMPDIR is blocked or unsafe.
+    local candidate uid
+    uid="$(id -u)"
+    for candidate in "${TMPDIR:-/tmp}/librarian-uv-$uid" "$PWD/.librarian-uv"; do
+        if _is_private_writable_dir "$candidate"; then
             printf '%s\n' "$candidate"
             return 0
         fi
@@ -71,15 +86,6 @@ if [ -z "${UV_CACHE_DIR:-}" ] && ! _is_writable_dir "$default_cache"; then
         export UV_CACHE_DIR="$fallback_root/cache"
     fi
 fi
-default_python_dir="${XDG_DATA_HOME:-$HOME/.local/share}/uv/python"
-if [ -z "${UV_PYTHON_INSTALL_DIR:-}" ] && ! _is_writable_dir "$default_python_dir"; then
-    if [ -z "$fallback_root" ]; then
-        fallback_root="$(_fallback_uv_root || true)"
-    fi
-    if [ -n "$fallback_root" ]; then
-        export UV_PYTHON_INSTALL_DIR="$fallback_root/python"
-    fi
-fi
 
 if [ -z "$uv" ]; then
     uv_cache="${UV_CACHE_DIR:-$default_cache}"
@@ -93,6 +99,22 @@ if [ -z "$uv" ]; then
             curl -fsSL --max-time 60 https://astral.sh/uv/0.12.0/install.sh -o "$installer"
             UV_UNMANAGED_INSTALL="$uv_bin_dir" sh "$installer" >&2
         )
+    fi
+fi
+
+if [ -z "${UV_PYTHON_INSTALL_DIR:-}" ]; then
+    default_python_dir="${XDG_DATA_HOME:-$HOME/.local/share}/uv/python"
+    detected_python_dir="$("$uv" python dir 2>/dev/null || true)"
+    if [ -n "$detected_python_dir" ]; then
+        default_python_dir="$detected_python_dir"
+    fi
+    if ! _is_writable_dir "$default_python_dir"; then
+        if [ -z "$fallback_root" ]; then
+            fallback_root="$(_fallback_uv_root || true)"
+        fi
+        if [ -n "$fallback_root" ]; then
+            export UV_PYTHON_INSTALL_DIR="$fallback_root/python"
+        fi
     fi
 fi
 
@@ -135,8 +157,9 @@ else
         if "$uv" sync --project "$ROOT" --locked --no-dev >&2; then
             rm -f "$sync_log"
             exec "$uv" run --project "$ROOT" --no-sync python "$HERE/$step.py" "$@"
+        else
+            setup_code=$?
         fi
-        setup_code=$?
     fi
     rm -f "$sync_log"
     echo "[Librarian] Python setup failed. Use the uv error above and read references/troubleshooting.md for setup recovery." >&2

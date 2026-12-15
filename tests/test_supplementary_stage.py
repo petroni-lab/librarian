@@ -306,6 +306,7 @@ def test_skill_search_defaults_to_supplementary_off_and_supports_opt_in(
     scripts_dir = Path(__file__).resolve().parents[1] / "skills" / "librarian" / "scripts"
     monkeypatch.syspath_prepend(str(scripts_dir))
     import search as skill_search
+    import truststore
 
     stub_cli = tmp_path / "stub-cli"
     stub_cli.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
@@ -313,15 +314,18 @@ def test_skill_search_defaults_to_supplementary_off_and_supports_opt_in(
     monkeypatch.setenv("LIBRARIAN_CLI_PATH", str(stub_cli))
     monkeypatch.setitem(sys.modules, "docx", None)
 
-    monkeypatch.setattr(sys, "argv", ["search.py", "--provider", "claude", "telomeres"])
-    with pytest.raises(SystemExit):
-        skill_search.main()
+    try:
+        monkeypatch.setattr(sys, "argv", ["search.py", "--provider", "claude", "telomeres"])
+        with pytest.raises(SystemExit):
+            skill_search.main()
 
-    monkeypatch.setattr(
-        sys, "argv", ["search.py", "--provider", "claude", "--supplementary", "telomeres"]
-    )
-    with pytest.raises(ImportError, match="supplementary"):
-        skill_search.main()
+        monkeypatch.setattr(
+            sys, "argv", ["search.py", "--provider", "claude", "--supplementary", "telomeres"]
+        )
+        with pytest.raises(ImportError, match="supplementary"):
+            skill_search.main()
+    finally:
+        truststore.extract_from_ssl()
 
 
 def test_cli_research_loop_defaults_to_supplementary_off_and_supports_opt_in(

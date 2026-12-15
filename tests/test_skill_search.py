@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -12,6 +13,7 @@ from typing import Any
 
 import pytest
 import requests
+import truststore
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "skills" / "librarian" / "scripts"
@@ -85,7 +87,10 @@ def test_skill_search_warns_on_partial_subquery_failure(
         sys, "argv", ["search.py", "--provider", "claude", "does metformin extend lifespan?"]
     )
 
-    exit_code = skill_search.main()
+    try:
+        exit_code = skill_search.main()
+    finally:
+        truststore.extract_from_ssl()
     captured = capsys.readouterr()
 
     assert exit_code == 0
@@ -96,18 +101,19 @@ def test_skill_search_warns_on_partial_subquery_failure(
 
 
 @pytest.mark.parametrize(
-    ("extra_env", "expected_module"),
+    ("extra_env", "expected_module", "expected_verify"),
     [
-        ({}, "truststore._api"),
-        ({"REQUESTS_CA_BUNDLE": "/custom/ca.pem"}, "ssl"),
-        ({"SSL_CERT_FILE": "/custom/ca.pem"}, "ssl"),
+        ({}, "truststore._api", True),
+        ({"REQUESTS_CA_BUNDLE": "/custom/ca.pem"}, "ssl", "/custom/ca.pem"),
+        ({"SSL_CERT_FILE": "/custom/ca.pem"}, "ssl", "/custom/ca.pem"),
     ],
 )
 def test_skill_search_uses_os_truststore_unless_ca_bundle_pinned(
     extra_env: dict[str, str],
     expected_module: str,
+    expected_verify: bool | str,
 ) -> None:
-    """search.main() activates truststore unless the caller pinned a CA bundle."""
+    """search.main() activates truststore unless a CA bundle is pinned, and forwards SSL_CERT_FILE to requests."""
     env = {
         k: v
         for k, v in os.environ.items()
@@ -119,13 +125,16 @@ def test_skill_search_uses_os_truststore_unless_ca_bundle_pinned(
 
     # Run in an isolated Python process so ssl.SSLContext mutation stays local.
     driver = (
-        "import ssl, sys, search\n"
+        "import json, requests, ssl, sys, search\n"
         "sys.argv = ['search.py', '--provider', 'claude', 'telomeres']\n"
         "try:\n"
         "    search.main()\n"
         "except SystemExit:\n"
         "    pass\n"
-        "print(ssl.SSLContext.__module__)\n"
+        "verify = requests.Session().merge_environment_settings(\n"
+        "    'https://example.com', {}, None, None, None\n"
+        ")['verify']\n"
+        "print(json.dumps({'module': ssl.SSLContext.__module__, 'verify': verify}))\n"
     )
     completed = subprocess.run(
         [sys.executable, "-c", driver],
@@ -134,7 +143,9 @@ def test_skill_search_uses_os_truststore_unless_ca_bundle_pinned(
         text=True,
         check=True,
     )
-    assert completed.stdout.strip() == expected_module
+    result = json.loads(completed.stdout.strip())
+    assert result["module"] == expected_module
+    assert result["verify"] == expected_verify
 
 
 @pytest.mark.skipif(os.name == "nt", reason="run.sh is the POSIX launcher")
@@ -150,10 +161,13 @@ def test_run_sh_handles_readonly_home_system_python_and_tls_certs(
     uv_supports_system_certs: bool,
     expected_tls_var: str,
 ) -> None:
-    """run.sh redirects unwritable uv dirs, prefers system Python, and enables system certs."""
+    """run.sh redirects unwritable uv dirs into a UID-scoped 0700 dir, prefers system Python, and enables system certs."""
     readonly_home = tmp_path / "readonly-home"
     readonly_home.mkdir()
     readonly_home.chmod(0o555)
+    readonly_python = tmp_path / "readonly-python"
+    readonly_python.mkdir()
+    readonly_python.chmod(0o555)
     writable_tmp = tmp_path / "tmp"
     writable_tmp.mkdir()
     workspace = tmp_path / "workspace"
@@ -173,6 +187,10 @@ def test_run_sh_handles_readonly_home_system_python_and_tls_certs(
         "    ;;\n"
         "  cache)\n"
         '    printf "%s\\n" "${UV_CACHE_DIR:-$HOME/.cache/uv}"\n'
+        "    exit 0\n"
+        "    ;;\n"
+        "  python)\n"
+        f'    printf "%s\\n" "${{UV_PYTHON_INSTALL_DIR:-{readonly_python}}}"\n'
         "    exit 0\n"
         "    ;;\n"
         "  sync)\n"
@@ -213,10 +231,13 @@ def test_run_sh_handles_readonly_home_system_python_and_tls_certs(
     finally:
         # Restore permissions so pytest can clean up tmp_path cleanly.
         readonly_home.chmod(0o755)
+        readonly_python.chmod(0o755)
 
     assert completed.returncode == 0, completed.stderr
     captured_env = json.loads(recorded_env.read_text(encoding="utf-8"))
-    expected_root = str(writable_tmp / "librarian-uv")
+    expected_root = writable_tmp / f"librarian-uv-{os.getuid()}"
+    assert expected_root.is_dir()
+    assert stat.S_IMODE(expected_root.stat().st_mode) == 0o700
     assert captured_env["UV_CACHE_DIR"] == f"{expected_root}/cache"
     assert captured_env["UV_PYTHON_INSTALL_DIR"] == f"{expected_root}/python"
     assert captured_env["UV_PROJECT_ENVIRONMENT"].startswith(f"{expected_root}/cache/librarian/")
@@ -249,6 +270,7 @@ def test_run_sh_falls_back_to_workspace_when_home_and_tmp_are_readonly(
         'case "${1:-}" in\n'
         '  --help) printf "  --system-certs\\n"; exit 0 ;;\n'
         '  cache) printf "%s\\n" "${UV_CACHE_DIR:-$HOME/.cache/uv}"; exit 0 ;;\n'
+        '  python) printf "%s\\n" "${UV_PYTHON_INSTALL_DIR:-$HOME/.local/share/uv/python}"; exit 0 ;;\n'
         f'  sync) printf "%s\\n" "$UV_CACHE_DIR" > "{recorded_cache}"; exit 0 ;;\n'
         "  run) exit 0 ;;\n"
         "esac\n"
@@ -279,3 +301,112 @@ def test_run_sh_falls_back_to_workspace_when_home_and_tmp_are_readonly(
     assert recorded_cache.read_text(encoding="utf-8").strip() == str(
         workspace / ".librarian-uv" / "cache"
     )
+
+
+@pytest.mark.skipif(os.name == "nt", reason="run.sh is the POSIX launcher")
+def test_run_sh_rejects_symlink_in_tmp_fallback(tmp_path: Path) -> None:
+    """run.sh refuses a pre-existing symlink at the UID-scoped TMPDIR fallback path."""
+    readonly_home = tmp_path / "readonly-home"
+    readonly_home.mkdir()
+    readonly_home.chmod(0o555)
+    writable_tmp = tmp_path / "tmp"
+    writable_tmp.mkdir()
+    trap_dir = tmp_path / "trap"
+    trap_dir.mkdir()
+    (writable_tmp / f"librarian-uv-{os.getuid()}").symlink_to(trap_dir)
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    recorded_cache = tmp_path / "recorded-cache.txt"
+
+    stub_uv = bin_dir / "uv"
+    stub_uv.write_text(
+        "#!/usr/bin/env bash\n"
+        'case "${1:-}" in\n'
+        '  --help) printf "  --system-certs\\n"; exit 0 ;;\n'
+        '  cache) printf "%s\\n" "${UV_CACHE_DIR:-$HOME/.cache/uv}"; exit 0 ;;\n'
+        '  python) printf "%s\\n" "${UV_PYTHON_INSTALL_DIR:-$HOME/.local/share/uv/python}"; exit 0 ;;\n'
+        f'  sync) printf "%s\\n" "$UV_CACHE_DIR" > "{recorded_cache}"; exit 0 ;;\n'
+        "  run) exit 0 ;;\n"
+        "esac\n"
+        "exit 1\n",
+        encoding="utf-8",
+    )
+    stub_uv.chmod(0o755)
+
+    env = {
+        "PATH": f"{bin_dir}{os.pathsep}/usr/bin{os.pathsep}/bin",
+        "HOME": str(readonly_home),
+        "TMPDIR": str(writable_tmp),
+    }
+    try:
+        completed = subprocess.run(
+            ["bash", str(SCRIPTS_DIR / "run.sh"), "search", "--provider", "claude", "telomeres"],
+            cwd=workspace,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    finally:
+        readonly_home.chmod(0o755)
+
+    assert completed.returncode == 0, completed.stderr
+    assert recorded_cache.read_text(encoding="utf-8").strip() == str(
+        workspace / ".librarian-uv" / "cache"
+    )
+
+
+@pytest.mark.skipif(os.name == "nt", reason="run.sh is the POSIX launcher")
+def test_run_sh_exits_nonzero_when_linux_tls_retry_also_fails(tmp_path: Path) -> None:
+    """When both the initial uv sync and its Linux TLS retry fail, run.sh exits non-zero."""
+    home = tmp_path / "home"
+    home.mkdir()
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    sync_calls = tmp_path / "sync-calls.txt"
+
+    # Simulate Linux so run.sh enters the TLS-retry branch even when run on macOS.
+    stub_uname = bin_dir / "uname"
+    stub_uname.write_text("#!/usr/bin/env bash\necho Linux\n", encoding="utf-8")
+    stub_uname.chmod(0o755)
+
+    stub_uv = bin_dir / "uv"
+    stub_uv.write_text(
+        "#!/usr/bin/env bash\n"
+        'case "${1:-}" in\n'
+        '  --help) printf "  --system-certs\\n"; exit 0 ;;\n'
+        '  cache) printf "%s\\n" "${UV_CACHE_DIR:-$HOME/.cache/uv}"; exit 0 ;;\n'
+        '  python) printf "%s\\n" "${UV_PYTHON_INSTALL_DIR:-$HOME/.local/share/uv/python}"; exit 0 ;;\n'
+        "  sync)\n"
+        f'    echo "${{UV_SYSTEM_CERTS:-unset}}" >> "{sync_calls}"\n'
+        '    echo "error: invalid peer certificate: UnknownIssuer" >&2\n'
+        "    exit 2\n"
+        "    ;;\n"
+        "esac\n"
+        "exit 1\n",
+        encoding="utf-8",
+    )
+    stub_uv.chmod(0o755)
+
+    env = {
+        "PATH": f"{bin_dir}{os.pathsep}/usr/bin{os.pathsep}/bin",
+        "HOME": str(home),
+        "TMPDIR": str(tmp_path),
+    }
+    completed = subprocess.run(
+        ["bash", str(SCRIPTS_DIR / "run.sh"), "search", "--provider", "claude", "telomeres"],
+        cwd=workspace,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert completed.returncode == 2
+    assert sync_calls.read_text(encoding="utf-8").splitlines() == ["unset", "true"]
+    assert "retrying once with system TLS certificates" in completed.stderr
+    assert "Python setup failed" in completed.stderr

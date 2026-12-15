@@ -85,8 +85,13 @@ def _configure_tls() -> None:
     # scanning) unless the caller pinned an explicit CA bundle.
     if any(
         os.environ.get(var, "").strip()
-        for var in ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_FILE")
+        for var in ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE")
     ):
+        return
+    ssl_cert_file = os.environ.get("SSL_CERT_FILE", "").strip()
+    if ssl_cert_file:
+        # requests ignores SSL_CERT_FILE and would fall back to certifi.
+        os.environ["REQUESTS_CA_BUNDLE"] = ssl_cert_file
         return
     try:
         import truststore
