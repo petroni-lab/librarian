@@ -16,6 +16,7 @@
 -->
 <!-- <img src="assets/PLACEHOLDER-demo.gif" alt="Demo: a natural-language question going in, ranked evidence passages coming out" width="90%"> -->
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-blueviolet.svg?style=for-the-badge)](https://arxiv.org/abs/2607.28229)
 [![Paper](https://img.shields.io/badge/arXiv-2607.28229-b31b1b.svg?style=for-the-badge)](https://arxiv.org/abs/2607.28229)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg?style=for-the-badge)](https://www.python.org/)
 ![Visitors](https://hits.sh/github.com/petroni-lab/librarian.svg?style=for-the-badge&label=visitors&color=44cc11)
@@ -52,6 +53,8 @@ Librarian improves results over strong published baselines and over web search.
 
 ## 📰 News
 
+* **[2026.12.18]** The EMBL AI Librarian [paper](https://arxiv.org/abs/2607.28229) has been
+  accepted at **ICLR 2027**!
 * **[2026.12.14]** **v2.0.0** — major release with iterative retrieval, richer full-text
   and supplementary-material reading, synthesis routing & scope control, full-text
   caching, thread-safe concurrent runs, and a faster agent skill:
