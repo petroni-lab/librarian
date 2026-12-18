@@ -1,7 +1,8 @@
 # LitQA2, on an unmodified AstaBench
 
-The paper's LitQA2 row: Coverage 95.6 / Precision 82.6 / Accuracy 78.9 over the
-91-question `europepmc_fulltext` split, judged by `gpt-4o-2024-11-20`.
+The paper's LitQA2 row: Coverage 94.5 / Precision 82.6 / Accuracy 78.0 (GLM-5;
+96.7 / 76.5 / 74.0 with GLM-5.3-Flash) over the 91-question `europepmc_fulltext`
+split, judged by `gpt-4o-2024-11-20`.
 
 Normally you do not call anything here directly:
 

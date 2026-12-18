@@ -1,9 +1,10 @@
 """The ProClaim + librarian verification path.
 
 ProClaim retrieves with PubMed and Semantic Scholar. The paper's "ProClaim
-0.80" row retrieves with the librarian instead, through a single-pass path that
-exists nowhere upstream: one librarian search, fact extraction, a bounded
-sparse-evidence recovery loop, and a verdict emitted on the outer-agent model.
+adapted to Librarian" (0.84) row retrieves with the librarian instead, through a
+single-pass path that exists nowhere upstream: one librarian search, fact
+extraction, a bounded sparse-evidence recovery loop, and a verdict emitted on
+the outer-agent model.
 
 GPL-3.0, a derived work of ProClaim; see ../NOTICE for why it lives here rather
 than in the clone.

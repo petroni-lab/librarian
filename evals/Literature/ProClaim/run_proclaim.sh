@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# run_proclaim.sh — ProClaim, +Librarian rows: Verifier Agent 0.66, ProClaim 0.80
-# (AGR over 419 claims: 101 SIGNOR + 318 ConnectomeDB).
+# run_proclaim.sh — ProClaim, +Librarian rows: Verifier Agent 0.68, ProClaim adapted 0.84
+# (ICLR 2027 paper over 406 claims; pinned ProClaim_src commit 6316258 ships 419 rows: 101 SIGNOR + 318 ConnectomeDB).
 #
 # Two arms, both run by default; --only verifier | --only proclaim picks one.
 #   verifier  one-prompt Verifier Agent, librarian retrieval, Sonnet 4.6 verdict
@@ -286,7 +286,7 @@ config._self_check()
     preflight_endpoint "$PROCLAIM_SUBAGENT_URL" "$PROCLAIM_SUBAGENT_MODEL" "proclaim evidence subagent"
 fi
 
-# ── Arm 1: one-prompt Verifier Agent (0.66) ──────────────────────────────────
+# ── Arm 1: one-prompt Verifier Agent (0.68) ──────────────────────────────────
 if want verifier; then
     # --resume and --cache key off this directory, so the transport is in the
     # path: the two must not reuse each other's verdicts.
@@ -316,7 +316,7 @@ if want verifier; then
     fi
 fi
 
-# ── Arm 2: full ProClaim pipeline on the librarian backend (0.80) ────────────
+# ── Arm 2: full ProClaim pipeline on the librarian backend (0.84) ────────────
 if want proclaim; then
     # No VIA_API_SUFFIX: this arm is driven by a YAML config and never receives
     # --via-api, so it retrieves in-process whatever the transport is.

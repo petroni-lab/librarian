@@ -33,7 +33,9 @@ a downloaded `<task>-v1-public.jsonl` instead.
 
 ## Reproduce the paper's +Librarian row
 
-SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, CloningScenarios 48.5.
+SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, CloningScenarios 45.5 (Table 16;
+evaluated as a negative control in the ICLR 2027 paper, where the prompt-only
+control in Table 15 shows retrieved literature adds nothing over the prompt alone).
 
 ```bash
 ./evals/Literature/literature_eval.sh --bench labbench \

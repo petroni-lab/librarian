@@ -16,6 +16,7 @@
 -->
 <!-- <img src="assets/PLACEHOLDER-demo.gif" alt="Demo: a natural-language question going in, ranked evidence passages coming out" width="90%"> -->
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-blueviolet.svg?style=for-the-badge)](https://arxiv.org/abs/2607.28229)
 [![Paper](https://img.shields.io/badge/arXiv-2607.28229-b31b1b.svg?style=for-the-badge)](https://arxiv.org/abs/2607.28229)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg?style=for-the-badge)](https://www.python.org/)
 ![Visitors](https://hits.sh/github.com/petroni-lab/librarian.svg?style=for-the-badge&label=visitors&color=44cc11)
@@ -31,7 +32,7 @@
 
 </div>
 
-<div align="center"><img src="assets/benchmark_summary.png" alt="Benchmark results: Librarian vs. baselines on ScholarQA-Bench, ProClaim-eval, open-form LitQA2, and LAB-Bench" width="80%"></div>
+<div align="center"><img src="assets/benchmark_summary.png" alt="Benchmark results: Librarian vs. baselines on open-form LitQA2, ScholarQABench, and ProClaim-eval" width="85%"></div>
 
 **EMBL AI Librarian** is a knowledge layer that upgrades Europe PMC for AI agents. Its
 40M+ records were built for people: they expect keywords and fielded query syntax, and
@@ -39,8 +40,9 @@ return whole papers. With Librarian, an agent asks in natural language and gets 
 the evidence that answers it: the relevant passages, each with its citation. A single
 LLM plans complementary sub-queries against the live Europe PMC search, reads the
 papers they return, and locates the evidence. Across literature synthesis, claim
-verification, open-domain QA and downstream biology tasks, grounding agents in
-Librarian improves results over strong published baselines and over web search.
+verification, and open-form QA, grounding agents in Librarian matches or outperforms
+dense retrieval pipelines, web search, and direct Europe PMC API search — without
+building an embedding index.
 
 <div align="center">
 
@@ -52,6 +54,8 @@ Librarian improves results over strong published baselines and over web search.
 
 ## 📰 News
 
+* **[2026.12.18]** The EMBL AI Librarian [paper](https://arxiv.org/abs/2607.28229) has been
+  accepted at **ICLR 2027**!
 * **[2026.12.14]** **v2.0.0** — major release with iterative retrieval, richer full-text
   and supplementary-material reading, synthesis routing & scope control, full-text
   caching, thread-safe concurrent runs, and a faster agent skill:
@@ -400,12 +404,13 @@ curl localhost:8080/run-agent -H 'content-type: application/json' \
 interactive docs are at `/docs`.
 
 > **The paper's numbers.** All reported results were measured before this release, with
-> **GLM-5** (`glm-5-fp8`) served through [vLLM](https://github.com/vllm-project/vllm)
-> for every LLM stage. [`evals/Literature`](evals/Literature/README.md) holds the harness
-> they were measured with and the
-> [limits of re-running it](evals/Literature/README.md#limits-of-a-rerun). Librarian runs
-> with any OpenAI-compatible endpoint, but weaker models give noticeably different
-> evidence quality — the planner has to emit valid Europe PMC fielded syntax.
+> self-hosted models from the **GLM-5 family** (**GLM-5** (`glm-5-fp8`) and
+> **GLM-5.3-Flash**) served through [vLLM](https://github.com/vllm-project/vllm) for
+> Librarian's LLM stages (with 8 sub-queries and `supplementary_stage = false`).
+> [`evals/Literature`](evals/Literature/README.md) holds the harness they were measured
+> with and the [limits of re-running it](evals/Literature/README.md#limits-of-a-rerun).
+> Librarian runs with any OpenAI-compatible endpoint, but weaker models give noticeably
+> different evidence quality — the planner has to emit valid Europe PMC fielded syntax.
 
 ---
 
@@ -428,25 +433,40 @@ deterministic and cheap (query validation, search, full-text fetch, BM25 paragra
 ranking, hierarchical dedup). A single batched LLM pass then filters, re-ranks, and
 extracts the final evidence sentences.
 
-### 📈 Consistent gains across four benchmark suites
+### 📈 Consistent gains across three scientific benchmarks
 
-Equipping life-science agents with the Librarian knowledge layer helps on all four
-suites we evaluate:
+Equipping life-science agents with the Librarian knowledge layer improves results across
+all three literature-grounded benchmarks we evaluate — without building or hosting a
+dense embedding index:
 
-| Benchmark | Metric | Baseline | + Librarian |
+| Benchmark | Metric | Controlled baseline | + Librarian |
 |---|---|---|---|
-| ScholarQA-Bench (Bio) | Citation F1 | 56.7 (PaperQA2) / 67.0 (same agent, BM25 on OSDS) | **73.8** |
-| ScholarQA-Bench (Neu) | Citation F1 | 63.1 (OpenScholar-70B) / 68.5 (same agent, BM25 on OSDS) | **79.4** |
-| ProClaim-eval | Agreement w/ expert consensus | 0.75 | **0.80** |
-| Open-form LitQA2 | Accuracy | 70.3 (GPT-5.4 + web search) | **78.9** |
-| LAB-Bench | Macro accuracy (GPT-5.4) | 50.5 | **54.6** (+11.3 on SeqQA) |
+| **Open-form LitQA2** (GPT-5.4) | Accuracy | 17.6 (no retrieval) / 44.0 (Europe PMC API) / 70.3 (web search) | **78.0** (GLM-5) / 74.0 (GLM-5.3-Flash) |
+| **ScholarQABench — Bio** (GLM-5.3-Flash) | Citation F1 | 68.8 (BM25) / 70.6 (Dense) / 74.2 (Dense + reranker, OSDS) | **74.8** (OSDS) / **74.4** (live Europe PMC) |
+| **ScholarQABench — Neu** (GLM-5.3-Flash) | Citation F1 | 68.5 (BM25) / 69.2 (Dense) / 73.0 (Dense + reranker, OSDS) | **77.2** (OSDS) / **76.2** (live Europe PMC) |
+| **ScholarQABench — Bio / Neu** (GLM-5) | Citation F1 | 67.0 / 68.5 (same agent, BM25 on OSDS) | **73.8 / 79.4** (Multi LLM: **4.91** vs. 4.10) |
+| **ProClaim-eval** (Verifier Agent, Claude Sonnet 4.6) | Agreement w/ expert consensus | 0.53 (PubMed + Semantic Scholar) | **0.68** (+15 pts; adapted ProClaim: **0.84** vs. 0.79 reported) |
 
-Two comparisons matter and they answer different questions. Against **strong published
-baselines**, Librarian is more than **+16 Citation F1** on ScholarQA-Bench — but part of
-that gap comes from our synthesis agent's larger backbone (GLM-5, ~700B, vs. ~70B),
-not from retrieval. The controlled comparison — same agent, same prompt, swapping a BM25
-index over the OpenScholar Data Store for Librarian — isolates the knowledge layer and
-gives **+6.8 Bio / +10.9 Neu**. See the paper for the full evaluation and ablations.
+- **Dense-level synthesis quality with no index:** With the corpus (OSDS) and Synthesis
+  Agent (GLM-5.3-Flash) held fixed, Librarian beats BM25 by **+6.0 Bio / +8.7 Neu**
+  Citation F1, matches OpenScholar's dense retriever and reranker on Bio, and exceeds it
+  on Neu (**+4.2** on OSDS; **+3.1** on live Europe PMC) without hosting a 365 GB
+  half-precision (728 GB full-precision) embedding index. At GLM-5.3-Flash rates,
+  retrieval costs ~$0.0088 per query (median latency 23.2 s).
+- **Beats direct API and web search:** On open-form LitQA2, a GPT-5.4 agent scores
+  **+28.6 points** higher with Librarian than when calling the Europe PMC API itself
+  (same seed: 72.5 vs. 44.0, using 612 vs. 11.1K retrieved tokens) and **+7.7 points**
+  higher than web search (78.0 vs. 70.3). On ProClaim-eval, it raises the one-prompt
+  Verifier Agent by **+15 points** over PubMed + Semantic Scholar (0.68 vs. 0.53);
+  adapting ProClaim's pipeline to Librarian's pre-selected evidence reaches **0.84**
+  (vs. 0.79 reported), while inside ProClaim's unchanged loop it performs on par with
+  PubMed + S2.
+- **Negative control (LAB-Bench):** On four biology workflow categories whose answers
+  are not in the literature (`DbQA`, `SeqQA`, `ProtocolQA`, `Cloning Scenarios`), a
+  prompt-only control shows that retrieved literature adds nothing over the prompt alone
+  (54.2% vs. 55.7% for GPT-5.4, p = 0.22), contrasting with the +60-point gain on LitQA2
+  (17.6% → 78.0%). See the [paper](https://arxiv.org/abs/2607.28229) for full tables,
+  component ablations, and cost analysis.
 
 ---
 
@@ -657,8 +677,9 @@ The result is a list of passage dicts:
 
 Retrieval knobs live in [`librarian/config.toml`](librarian/config.toml), parsed into
 the frozen `LibrarianRuntimeConfig` dataclass in `librarian/config.py`. The shipped
-core retrieval knobs match the settings used in the paper; `supplementary_stage` is
-now enabled by default (the paper ran with it off).
+core retrieval knobs closely follow the paper (Table 5 uses 8 sub-queries and
+`supplementary_stage = false`; `supplementary_stage` is now enabled by default in
+`config.toml`).
 
 The file is self-contained and every knob is required — there is no fallback and no
 env-var override. A knob missing from the TOML, or a `num_subqueries` below 3, fails

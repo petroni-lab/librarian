@@ -27,10 +27,10 @@ does not pass those fields to the librarian.
 
 `run_proclaim.sh` runs both by default; `--only` picks one.
 
-- **`verifier`** (0.66) — the one-prompt Verifier Agent. Needs the librarian
+- **`verifier`** (0.68 in the ICLR 2027 paper) — the one-prompt Verifier Agent. Needs the librarian
   endpoint and a verdict model, and nothing else: it ports the retrieval
   primitives it needs rather than importing ProClaim.
-- **`proclaim`** (0.80) — the full ProClaim pipeline, cloned by `../setup.sh` to
+- **`proclaim`** (0.84 adapted in the ICLR 2027 paper) — the full ProClaim pipeline, cloned by `../setup.sh` to
   `ProClaim_src/` from [saezlab/ProClaim](https://github.com/saezlab/ProClaim)
   (**GPL-3.0**). Our librarian retrieval backend lives in [`backend/`](NOTICE)
   and is grafted on at run time by `direct_entry.py`; the clone itself stays

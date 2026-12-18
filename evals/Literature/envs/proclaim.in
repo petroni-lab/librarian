@@ -1,4 +1,4 @@
-# ProClaim-eval, arm 1: the Verifier Agent (paper row 0.66).
+# ProClaim-eval, arm 1: the Verifier Agent (paper row 0.68).
 #
 # One prompt per claim: librarian retrieval, then a Sonnet verdict. It never
 # imports ProClaim, so it needs none of ProClaim's stack and installs anywhere.

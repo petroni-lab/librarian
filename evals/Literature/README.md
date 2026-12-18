@@ -148,9 +148,9 @@ from*, not one the runners share. Changing it rebuilds all of them.
 
 | bench | paper row | local GPU | other endpoints | API keys |
 |---|---|---|---|---|
-| `litqa2` | Cov 95.6 / Prec 82.6 / Acc 78.9 | none | — | `OPENAI_API_KEY` |
-| `labbench` | SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, Cloning 48.5 | none | — | `OPENAI_API_KEY` |
-| `proclaim` | Verifier 0.66, ProClaim 0.80 | none for `--only verifier`; 1 × ≥24 GB for `--only proclaim` | evidence subagent (arm 2 only) | `ANTHROPIC_API_KEY`, unless the verdict model is served locally |
+| `litqa2` | Cov 94.5 / Prec 82.6 / Acc 78.0 (GLM-5); 96.7 / 76.5 / 74.0 (GLM-5.3-Flash) | none | — | `OPENAI_API_KEY` |
+| `labbench` | SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, Cloning 45.5 (negative control; Sec. 3.4) | none | — | `OPENAI_API_KEY` |
+| `proclaim` | Verifier 0.68, ProClaim adapted 0.84 | none for `--only verifier`; 1 × ≥24 GB for `--only proclaim` | evidence subagent (arm 2 only) | `ANTHROPIC_API_KEY`, unless the verdict model is served locally |
 | `sqa` | Citation F1 (Bio, Neu) + Citation F1 & LLM (Multi) | 1 × ≥8 GB, or 4 × H100 for `--only multi` | 2 × Prometheus judge for `multi` | none |
 
 Every bench needs the librarian endpoint on top of that. The GPUs are for
@@ -161,7 +161,10 @@ would have needed.
 
 ## LAB-Bench
 
-Paper row: SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, CloningScenarios 48.5.
+Paper row (Table 16, GLM-5): SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2,
+CloningScenarios 45.5. In the ICLR 2027 paper these four tasks serve as a
+negative control (the prompt-only control in Table 15 shows retrieved literature
+adds nothing over the prompt alone).
 
 No GPU and no clone. The dataset streams from the public
 [`futurehouse/lab-bench`](https://huggingface.co/datasets/futurehouse/lab-bench)
@@ -176,11 +179,12 @@ runner but is not in the paper table, so it is excluded unless asked for. See
 
 ## Reference results
 
-The paper's numbers are GLM-5 (`zai-org/GLM-5-FP8`, served as `glm-5-fp8`) with
-the core retrieval knobs in `librarian/config.toml` and `supplementary_stage =
+The paper's numbers are from the GLM-5 family (`zai-org/GLM-5-FP8`, served as
+`glm-5-fp8`, and `GLM-5.3-Flash`) with 8 sub-queries and `supplementary_stage =
 false`. These scripts pass no knob overrides, so a rerun measures the agent as
-currently configured: expect close, not identical. Say which librarian model you
-used — a different one makes a result incomparable rather than wrong.
+currently configured in `librarian/config.toml`: expect close, not identical.
+Say which librarian model you used — a different one makes a result incomparable
+rather than wrong.
 
 ### Limits of a rerun
 
@@ -191,14 +195,17 @@ promise the same digits:
   release, with an earlier, unreleased form of this harness and an earlier
   version of the librarian. No row has been re-measured end to end with the
   released code.
-- **`supplementary_stage` is now on by default.** `librarian/config.toml`
-  enables Stage 3b/3c out of the box; the paper's numbers were measured with it
-  off (`supplementary_stage = false`).
+- **Retrieval knobs differ slightly.** `librarian/config.toml` ships with
+  `num_subqueries = 7` and `supplementary_stage = true` (Stage 3b/3c on by
+  default); the ICLR 2027 paper's numbers were measured with 8 sub-queries and
+  `supplementary_stage = false`.
 - **GLM-5 ran with thinking off**, a switch in its chat template that GLM-5.3
   and later no longer have: they always reason, and `low` is the least. The
   client here sends `reasoning_effort: low` on every call unless
   `LLM_REASONING_EFFORT` sets another level or is set empty to omit it.
-- **ProClaim 0.80 was measured on ProClaim's pre-release tree.** See
+- **ProClaim pinned commit vs. paper dataset.** The harness pins ProClaim at
+  commit `6316258` (419 CSV rows), whereas the ICLR 2027 paper reports 0.68
+  (Verifier) and 0.84 (ProClaim adapted) over the 406-claim benchmark. See
   REPRODUCIBILITY in [`ProClaim/NOTICE`](ProClaim/NOTICE).
 - **The data moves.** Europe PMC adds and corrects records every day, so the
   evidence retrieved for a question can differ between two runs months apart.

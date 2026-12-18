@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# run_labbench.sh — LAB-Bench, +Librarian row: SeqQA 63.8, ProtocolQA 73.1,
-# DbQA 36.2, CloningScenarios 48.5.
+# run_labbench.sh — LAB-Bench, +Librarian row (Table 16): SeqQA 63.8,
+# ProtocolQA 73.1, DbQA 36.2, CloningScenarios 45.5 (negative control).
 #
 # Normally invoked through ../literature_eval.sh --bench labbench; also runs
 # standalone with LIBRARIAN_URL set.
