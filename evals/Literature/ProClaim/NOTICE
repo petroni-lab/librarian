@@ -19,9 +19,9 @@ under. The full licence text arrives with the clone, at
 WHAT WE ADDED
 
 ProClaim retrieves with PubMed and Semantic Scholar. The paper's "ProClaim
-0.80" row retrieves with the librarian instead, and **that backend exists
-nowhere upstream** — the word "librarian" does not appear in any branch of the
-ProClaim repository. It is this repository's contribution.
+adapted to Librarian" (0.84) row retrieves with the librarian instead, and **that
+backend exists nowhere upstream** — the word "librarian" does not appear in any
+branch of the ProClaim repository. It is this repository's contribution.
 
   - `backend/librarian_search.py`, `backend/librarian_query_generator.py` —
     the backend itself: it runs an in-process `LibrarianAgent` and adds the
@@ -67,11 +67,12 @@ something else.
 
 REPRODUCIBILITY
 
-The "ProClaim 0.80" row was measured against the project's pre-release tree,
-under its old package name `pkevolve`, before this public release existed. The
-integration above is ported onto the release. The authors describe the release
-as the cleaned-up version of that code, and nothing here depends on behaviour
-the port changed — but the row has not yet been re-measured on it.
+The initial ProClaim + librarian integration was built against ProClaim's
+pre-release tree (under its old package name `pkevolve`) and ported onto the
+pinned public commit `6316258` (419 CSV rows). The ICLR 2027 paper reports 0.68
+(Verifier Agent) and 0.84 (ProClaim adapted to Librarian) over the updated
+406-claim benchmark. Nothing here depends on behaviour the port changed — but
+the paper row has not been re-measured directly on this pinned commit.
 
 One difference is known. That tree extracted facts with a prompt written for
 librarian evidence; here ProClaim's own extraction prompt is used, with our

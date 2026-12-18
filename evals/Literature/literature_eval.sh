@@ -11,15 +11,15 @@
 # the librarian model. Nothing here starts a model server, and nothing here
 # needs a scheduler — it all runs from a plain shell.
 #
-# Expected numbers (paper, +Librarian row):
-#   litqa2    Cov 95.6 / Prec 82.6 / Acc 78.9
-#   labbench  SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, Cloning 48.5
-#   proclaim  Verifier 0.66, ProClaim 0.80
+# Expected numbers (ICLR 2027 paper, +Librarian row, GLM-5):
+#   litqa2    Cov 94.5 / Prec 82.6 / Acc 78.0  (GLM-5.3-Flash: 96.7 / 76.5 / 74.0)
+#   labbench  SeqQA 63.8, ProtocolQA 73.1, DbQA 36.2, Cloning 45.5 (negative control)
+#   proclaim  Verifier 0.68, ProClaim adapted 0.84
 #   sqa       Citation F1 (Bio, Neu) + Citation F1 & LLM (Multi)
 #
-# Those are GLM-5 numbers, produced with the retrieval knobs now in
-# librarian/config.toml. These scripts pass no knob overrides, so a rerun
-# measures the agent as currently configured: expect close, not identical.
+# Those are GLM-5-family numbers (8 sub-queries, supplementary_stage = false).
+# These scripts pass no knob overrides, so a rerun measures the agent as
+# currently configured in librarian/config.toml: expect close, not identical.
 #
 # START HERE — a smoke run: three questions, no scoring model to download.
 #

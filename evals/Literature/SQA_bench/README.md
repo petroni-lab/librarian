@@ -116,6 +116,7 @@ applies it.
 `--no-librarian` answers from the model alone, with no retrieval — the
 parametric row the librarian is compared against.
 
-The paper's other comparison row, the OpenScholar-style BM25 baseline, is not
-reproducible here: it read chunks from an OpenScholar datastore Elasticsearch
-index that is not part of this repository, so no flag for it is offered.
+The paper's OSDS comparison rows (BM25, dense, dense + reranker, and hybrid) are
+not reproducible here: they read chunks and embeddings from the OpenScholar
+datastore, which is not part of this repository, so no flags for them are
+offered.

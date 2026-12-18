@@ -1,5 +1,5 @@
 # ProClaim-eval, arm 2: the full ProClaim pipeline on the librarian backend
-# (paper row 0.80).
+# (paper row 0.84).
 #
 # This is ProClaim's own dependency set plus the librarian's. The list is
 # transcribed from ProClaim's pyproject.toml at the pinned commit

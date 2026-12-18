@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_litqa2.sh — LitQA2 open-judge, +Librarian row: Cov 95.6 / Prec 82.6 / Acc 78.9.
+# run_litqa2.sh — LitQA2 open-judge, +Librarian row: Cov 94.5 / Prec 82.6 / Acc 78.0.
 #
 # Normally invoked through ../literature_eval.sh --bench litqa2, which does the
 # endpoint preflight; it also runs standalone with LIBRARIAN_URL set.
@@ -8,7 +8,7 @@
 # The full split is the default: --limit is what shrinks a run, and run_evals.py's
 # --max-samples is Inspect's *concurrency*, not a question count.
 # No librarian knob overrides: librarian/config.toml is the single source of truth (7 / 50
-# / 16 / 128 as checked in today; the paper ran 7 sub-queries, pre-111039b).
+# / 16 / 128 as checked in today; the ICLR 2027 paper ran 8 sub-queries with supplementary_stage = false).
 #
 # Baseline rows are the same command with one flag changed:
 #   --solver llm_only          Parametric
