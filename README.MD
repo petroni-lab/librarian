@@ -871,14 +871,14 @@ Issues and pull requests are welcome.
 If you use EMBL AI Librarian in your research, please cite:
 
 ```bibtex
-@misc{sigillo2026emblailibrarianlifesciences,
-      title={EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents}, 
+@misc{sigillo2026agentsdontneednew,
+      title={Agents Don't Need a New Index: A Scientific Knowledge Layer over Lexical Search},
       author={Luigi Sigillo and Matteo Silvestri and Francesco Tabaro and Rajat Bhatnagar and Syed Irtaza Mubashar and Matt Jeffryes and Daljit Nijjer and Vittorio Perera and Ola Spjuth and Julio Saez-Rodriguez and Melissa Harrison and Fabio Petroni},
       year={2026},
       eprint={2607.28229},
       archivePrefix={arXiv},
       primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2607.28229}, 
+      url={https://arxiv.org/abs/2607.28229},
 }
 ```
 
