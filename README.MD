@@ -1,10 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/embl-logo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/embl-logo.png">
-  <img src="assets/embl-logo.png" alt="EMBL logo" width="250">
-</picture>
+<img src="assets/embl-logo.png" alt="EMBL logo" width="260">
 <h1>AI Librarian</h1>
 
 <h3>The life-sciences knowledge layer for AI agents</h3>
