@@ -5,12 +5,19 @@ All notable changes to **EMBL AI Librarian** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Shorter `README.MD`:** the usage, configuration, pipeline, agent-skill and migration
+  reference now lives in `docs/`, and testing and repository layout in `CONTRIBUTING.md`.
+
 ## [2.0.1] - 2026-12-22
 
 First tagged v2 release, covering all changes since `v1.0.0` (superseding the untagged
 `2.0.0` version bump in #130 and including the subsequent `2.0.1` skill hardening,
 `ResearchLoop` lifecycle events, and ICLR 2027 documentation updates). See
-[Migrating from 1.0.0 to 2.0.0](README.MD#migrating-from-100-to-200) for upgrade
+[Migrating from 1.0.0 to 2.0.0](docs/migration.md) for upgrade
 examples.
 
 ### Breaking Changes

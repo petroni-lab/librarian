@@ -8,12 +8,13 @@ this repository. `CLAUDE.md` imports this file; edit this one.
 EMBL AI Librarian: a natural-language question goes in, ranked Europe PMC evidence
 passages with citations come out. It ships as a Python library, a CLI (`main.py`), an
 HTTP server (`orchestrator.py`), an agent skill (`skills/librarian/`) and a benchmark
-harness (`evals/Literature/`). Usage, configuration and layout are in `README.MD`; read
-it before a non-trivial change.
+harness (`evals/Literature/`). `README.MD` is the overview, `docs/` holds the usage,
+configuration and pipeline reference, and `CONTRIBUTING.md` the layout; read the relevant
+one before a non-trivial change.
 
 Other projects embed Librarian by installing a commit tarball and plugging their own
-pieces into its constructor and `run()`. Treat everything `README.MD` documents for
-them as a public contract (see "Public contract").
+pieces into its constructor and `run()`. Treat everything `README.MD` and
+`docs/` document for them as a public contract (see "Public contract").
 
 ## Start here by task
 
@@ -40,21 +41,20 @@ uv run main.py "<question>"              # one real run; needs LLM_* in .env
 ```
 
 Re-recording a fixture needs a live LLM endpoint and Europe PMC; the command is in
-`README.MD`, "Testing", and the mechanics in `tests/RECORDED_FIXTURE_FLOW.md`.
+`CONTRIBUTING.md`, "Testing", and the mechanics in `tests/RECORDED_FIXTURE_FLOW.md`.
 
 Only document commands that a file in this repo supports. Never report a check as run
 or passing when it did not run; a skipped test checked nothing.
 
 ## Public contract
 
-- The public surface is what `README.MD` documents: the constructor arguments, `run()`
-  and its result types, the injectable `llm_client=`, `literature_source=`, `tracer=`
+- The public surface is what `README.MD` and `docs/` document: the constructor arguments,
+  `run()` and its result types, the injectable `llm_client=`, `literature_source=`, `tracer=`
   and `scope_guard=`, the CLI flags, the HTTP routes, the `config.toml` knobs, and the
   skill's behaviour.
 - Embedders pin a commit and move forward automatically when their own tests pass. A
   change that breaks the public surface must say so in its PR title or body and add a
-  migration note to `README.MD` (see "Migrating from 1.0.0 to 2.0.0"). Prefer an
-  additive change (a new optional argument, a new hook) to a breaking one.
+  migration note to `docs/migration.md`. Prefer an additive change (a new optional argument, a new hook) to a breaking one.
 - Embedders customise Librarian by injecting dependencies and overriding hooks, never by
   copying `run()`. When someone needs different behaviour, add a no-op hook or an
   injectable dependency upstream rather than a flag that only one caller uses.
@@ -123,8 +123,8 @@ or passing when it did not run; a skipped test checked nothing.
 - Don't copy a value that code or config sets (a limit, a default, a model name) into
   prose; name the file and the key.
 - A PR that changes documented behaviour (a flag, a route, a knob, an env var, a stage,
-  an install step) updates `README.MD`, `skills/librarian/SKILL.md` or the relevant
-  README in the same PR.
+  an install step) updates `README.MD`, the guide in `docs/`, `skills/librarian/SKILL.md`
+  or the relevant README in the same PR. Keep `README.MD` short: detail goes in `docs/`.
 - Draw diagrams in Mermaid or as a text tree, not as an image, unless the picture is the
   content. Images are files in `assets/`, referenced by relative path.
 

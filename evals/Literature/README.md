@@ -191,10 +191,11 @@ rather than wrong.
 This harness is the method the paper's numbers were measured with. It does not
 promise the same digits:
 
-- **The numbers were not produced by this tree.** They were measured before the
-  release, with an earlier, unreleased form of this harness and an earlier
-  version of the librarian. No row has been re-measured end to end with the
-  released code.
+- **The numbers come from `v1.0.0`, not from this tree.** They were measured with
+  the [v1.0.0 release](https://github.com/petroni-lab/librarian/tree/v1.0.0) and
+  8 sub-queries. To rerun as close to the paper as possible, check out `v1.0.0`
+  and set `num_subqueries = 8` in `librarian/config.toml` (it ships with 7). No
+  row has been re-measured with v2.
 - **Retrieval knobs differ slightly.** `librarian/config.toml` ships with
   `num_subqueries = 7` and `supplementary_stage = true` (Stage 3b/3c on by
   default); the ICLR 2027 paper's numbers were measured with 8 sub-queries and
