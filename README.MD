@@ -54,6 +54,11 @@ building an embedding index.
 
 ## 📰 News
 
+* **[2026.12.22]** **v2.0.1** — first tagged v2 release, adding structured
+  `ResearchLoop` lifecycle events (`on_event=`), hardened sandbox/TLS agent-skill
+  bootstrap (`truststore` + `references/troubleshooting.md`), and the ICLR 2027
+  documentation refresh on top of the 2.0.0 pipeline overhaul. See the full
+  [CHANGELOG.md](CHANGELOG.md).
 * **[2026.12.18]** The EMBL AI Librarian [paper](https://arxiv.org/abs/2607.28229) has been
   accepted at **ICLR 2027**!
 * **[2026.12.14]** **v2.0.0** — major release with iterative retrieval, richer full-text
@@ -752,6 +757,7 @@ to retrieval tuning:
 
 ```
 pyproject.toml                 project metadata + dependencies (managed by uv)
+CHANGELOG.md                   release history since v1.0.0
 AGENTS.md                      working contract and repo rules for coding agents (imported by CLAUDE.md)
 main.py                        CLI entrypoint (synthesis by default, --retrieval-only, --no-supplementary, --research-loop)
 orchestrator.py                minimal FastAPI server (blocking + SSE endpoints)
