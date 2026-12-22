@@ -78,4 +78,4 @@ from `.env`. Set an override to an empty value to restore the CLI's default.
 | `LIBRARIAN_ANTIGRAVITY_MODEL` | `gemini-3.7-flash-low` | Tier is in the slug; set `gemini-3.7-flash-high` for a fuller evidence sweep (~2x slower, higher recall). |
 | `LIBRARIAN_ANTIGRAVITY_EFFORT` | unset | Optional effort flag for slugs without a tier suffix. |
 | `LIBRARIAN_CLI_PATH` | unset | Full path to a custom provider CLI executable. |
-| `LIBRARIAN_CACHE_DIR` | unset | Cache fetched full texts and extracted supplementary records on disk across runs (see `README.MD`). |
+| `LIBRARIAN_CACHE_DIR` | unset | Cache fetched full texts and extracted supplementary records on disk across runs (see `docs/configuration.md`). |
